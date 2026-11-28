@@ -232,6 +232,24 @@ function radarSlug(s) {
       toastTimer = setTimeout(function () { toastEl.hidden = true; }, 3200);
     }
     /* ---- Supabase prefs ---- */
+    /* v50 fix: Supabase can return interests/use_case as text ('["a","b"]' or
+       '{a,b}') instead of arrays; that crashed the feed after a refresh.
+       Normalise every row to arrays, and keep a per-user copy in
+       localStorage so the feed paints instantly on reload. */
+    function toArr(v) {
+      if (Array.isArray(v)) return v.map(String);
+      if (v == null || v === "") return [];
+      var t = String(v).trim();
+      if (t.charAt(0) === "[") { try { var j = JSON.parse(t); if (Array.isArray(j)) return j.map(String); } catch (e) {} }
+      if (t.charAt(0) === "{" && t.charAt(t.length - 1) === "}") t = t.slice(1, -1);
+      return t.split(",").map(function (x) { return x.trim().replace(/^"(.*)"$/, "$1").replace(/\\"/g, '"'); }).filter(Boolean);
+    }
+    function rowToPrefs(row) {
+      return { country: row.country || "", interests: toArr(row.interests), use_case: toArr(row.use_case), budget: row.budget || "", referral_source: row.referral_source || "" };
+    }
+    function cacheKey() { var u = curUser(); return u && u.id ? "air_prefs_" + u.id : ""; }
+    function cacheSave(done) { var k = cacheKey(); if (!k || !prefs) return; try { localStorage.setItem(k, JSON.stringify({ p: prefs, done: !!done })); } catch (e) {} }
+    function cacheRead() { var k = cacheKey(); if (!k) return null; try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v && v.p ? v : null; } catch (e) { return null; } }
     function loadPrefs(cb) {
       var c = client(), u = curUser();
       if (!c || !u || !u.id) return cb(null);
@@ -251,10 +269,12 @@ function radarSlug(s) {
         referral_source: prefs.referral_source || null,
         onboarding_done: !!done
       };
+      if (done) cacheSave(true);
       c.from("user_preferences").upsert(row, { onConflict: "user_id" })
         .then(function (r) { if (cb) cb(!r.error); }, function () { if (cb) cb(false); });
     }
     function publish() {
+      if (prefs) { prefs.interests = toArr(prefs.interests); prefs.use_case = toArr(prefs.use_case); }
       window.__radarPrefs = prefs;
       try { d.dispatchEvent(new CustomEvent("airadar:prefs", { detail: prefs })); } catch (e) {}
       renderPrefsPage();
@@ -389,11 +409,13 @@ function radarSlug(s) {
       var u = curUser();
       if (!u || !u.id) return;
       shownOnce = true;
+      var cached = cacheRead();
+      if (cached && cached.done) { prefs = cached.p; publish(); }
       loadPrefs(function (row) {
         if (row) {
-          prefs = { country: row.country || "", interests: row.interests || [], use_case: row.use_case || [], budget: row.budget || "", referral_source: row.referral_source || "" };
+          prefs = rowToPrefs(row);
           publish();
-          if (row.onboarding_done) return;
+          if (row.onboarding_done) { cacheSave(true); return; }
         } else prefs = { country: "", interests: [], use_case: [], budget: "", referral_source: "" };
         setTimeout(function () { if (curUser()) open("onboard"); }, 900);
       });
@@ -412,7 +434,7 @@ function radarSlug(s) {
         var u = curUser();
         if (!u) { toast("Sign in to change your preferences."); return; }
         loadPrefs(function (row) {
-          if (row) prefs = { country: row.country || "", interests: row.interests || [], use_case: row.use_case || [], budget: row.budget || "", referral_source: row.referral_source || "" };
+          if (row) prefs = rowToPrefs(row);
           open("edit");
         });
       },
