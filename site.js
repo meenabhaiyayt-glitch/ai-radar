@@ -1876,27 +1876,46 @@ function radarSlug(s) {
               return '<article class="x-card x-rv"><div class="x-top"><div><h3>' + esc(name) + '</h3><p class="x-co">' + esc(sub) + "</p></div></div>" + (desc ? "<p>" + esc(desc) + "</p>" : "") + '<a class="x-open" href="' + esc(link) + '"' + (/^https?:/.test(link) ? ' target="_blank" rel="noopener"' : "") + ">" + esc(linkText || "Open") + " ↗</a></article>";
             }
             function aaScore(m) { var s = (m[4] || []).filter(function (x) { return (x[1] || "").indexOf("AA Index") > -1; })[0]; return s ? parseFloat(s[0]) || 0 : 0; }
-            (p.interests || []).forEach(function (it) {
+            var _ints = p.interests || [], _per = _ints.length <= 3 ? 2 : 1;
+            var _ucAlt = { "Coding": ["code", "coding", "cursor", "copilot", "dev", "ide"], "Images / Video": ["image", "video", "midjourney", "design", "photo"], "Writing": ["writ", "chatgpt", "grammar", "content"], "Business": ["meeting", "notion", "business", "chatgpt"], "Study": ["study", "notebook", "chatgpt", "research"] };
+            var _ucPrompt = { "Coding": ["Coding"], "Images / Video": ["Image", "Video"], "Writing": ["Content"], "Business": ["Business", "Career"], "Study": ["Study"] };
+            function _ucHit(hay, map) { var h = String(hay || "").toLowerCase(), n = 0; (p.use_case || []).forEach(function (u) { (map[u] || []).forEach(function (w) { if (h.indexOf(String(w).toLowerCase()) > -1) n++; }); }); return n; }
+            _ints.forEach(function (it) {
               if (it === "Free Offers") {
                 var live = OFFERS.filter(function (o) { return o[0]; });
                 live.sort(function (a, b) {
                   var am = ((a[6] || "Global") === p.country) ? 1 : 0, bm = ((b[6] || "Global") === p.country) ? 1 : 0;
                   return bm - am;
                 });
-                live.slice(0, 2).forEach(function (o) { cards.push(fyCard(o[1], o[2] + " · Free offer", o[3], o[5] ? "https://" + o[5] : "offers", o[5] ? "Claim" : "See offer")); });
+                live.slice(0, _per).forEach(function (o) { cards.push(fyCard(o[1], o[2] + " · Free offer", o[3], o[5] ? "https://" + o[5] : "offers", o[5] ? "Claim" : "See offer")); });
               } else if (it === "Best AI Models") {
-                MODELS.slice().sort(function (a, b) { return aaScore(b) - aaScore(a); }).slice(0, 2).forEach(function (m) { cards.push(fyCard(m[0], m[1] + " · AA Index " + (aaScore(m) || "—"), m[2], "models", "See model")); });
+                MODELS.slice().sort(function (a, b) { return aaScore(b) - aaScore(a); }).slice(0, _per).forEach(function (m) { cards.push(fyCard(m[0], m[1] + " · AA Index " + (aaScore(m) || "—"), m[2], "models", "See model")); });
               } else if (it === "New Tools") {
                 var catMap = { "Coding": "dev", "Images / Video": "creative", "Writing": "apps", "Business": "apps", "Study": "study" };
                 var want = (p.use_case || []).map(function (u) { return catMap[u]; }).filter(Boolean);
                 var apps = APPS.filter(function (a) { return !want.length || want.indexOf(NGROUP[a[4]] || a[4]) > -1; });
-                (apps.length ? apps : APPS).slice(0, 2).forEach(function (a) { cards.push(fyCard(a[0], (a[1] ? a[1] + " · " : "") + appDate(a[2]), a[5], "apps", "See launch")); });
+                (apps.length ? apps : APPS).slice(0, _per).forEach(function (a) { cards.push(fyCard(a[0], (a[1] ? a[1] + " · " : "") + appDate(a[2]), a[5], "apps", "See launch")); });
               } else if (it === "Free Alternatives") {
-                cards.push(fyCard("Free alternatives", "Claude Code, Cursor, Midjourney and more", "Paid tools you use daily — free ways to do the same job.", "alternatives", "Browse alternatives"));
+                /* v49: real free alternatives, the ones matching the user's use case first */
+                var _alts = [];
+                (window.SWAPS || []).forEach(function (g, gi) { (g.alts || []).forEach(function (a, ai) { _alts.push({ g: g, a: a, i: gi * 100 + ai, s: _ucHit(g.paid + " " + a.name + " " + (a.category || "") + " " + (a.tagline || ""), _ucAlt) }); }); });
+                var _seenPaid = {};
+                _alts.sort(function (x, y) { return y.s - x.s || x.i - y.i; }).filter(function (x) { if (_seenPaid[x.g.paid]) return false; _seenPaid[x.g.paid] = 1; return true; })
+                  .slice(0, _per).forEach(function (x) { var yr = (String(x.g.price || "").split("·")[1] || "").trim(); cards.push(fyCard(x.a.name, "Free alternative to " + x.g.paid + (yr ? " · save " + yr : ""), x.a.tagline || x.a.description || "", x.a.site || "alternatives", x.a.site ? "Open" : "See alternative")); });
+                if (!_alts.length) cards.push(fyCard("Free alternatives", "Free ways to do the same job", "Paid tools you use daily — free ways to do the same job.", "alternatives", "Browse alternatives"));
               } else if (it === "Prompts & Tricks") {
-                cards.push(fyCard("Prompt Vault", "Copy-paste prompts that work", "Ready prompts for ChatGPT, Gemini, Claude and more.", "prompts", "Browse prompts"));
+                /* v49: real prompts from the vault, matching the user's use case first */
+                var _pr = (window.PROMPTS || []).map(function (q, i) { var cats = []; (p.use_case || []).forEach(function (u) { cats = cats.concat(_ucPrompt[u] || []); }); return { q: q, i: i, s: cats.indexOf(q[0]) > -1 ? 1 : 0 }; });
+                _pr.sort(function (x, y) { return y.s - x.s || x.i - y.i; }).slice(0, _per).forEach(function (x) { var t = String(x.q[3] || ""); cards.push(fyCard(x.q[1], (x.q[2] ? x.q[2] + " · " : "") + x.q[0] + " prompt", t.length > 140 ? t.slice(0, 137) + "…" : t, "prompts", "Open prompt")); });
+                if (!_pr.length) cards.push(fyCard("Prompt Vault", "Copy-paste prompts that work", "Ready prompts for ChatGPT, Gemini, Claude and more.", "prompts", "Browse prompts"));
               }
             });
+            /* v49: "Just exploring" / no interests still gets a real feed */
+            if (!cards.length && (window.__radarAuth && window.__radarAuth.getUser())) {
+              MODELS.slice().sort(function (a, b) { return aaScore(b) - aaScore(a); }).slice(0, 2).forEach(function (m) { cards.push(fyCard(m[0], m[1] + " · AA Index " + (aaScore(m) || "—"), m[2], "models", "See model")); });
+              OFFERS.filter(function (o) { return o[0]; }).slice(0, 2).forEach(function (o) { cards.push(fyCard(o[1], o[2] + " · Free offer", o[3], o[5] ? "https://" + o[5] : "offers", o[5] ? "Claim" : "See offer")); });
+              APPS.slice(0, 2).forEach(function (a) { cards.push(fyCard(a[0], (a[1] ? a[1] + " · " : "") + appDate(a[2]), a[5], "apps", "See launch")); });
+            }
             if (cards.length) { fyg.innerHTML = cards.slice(0, 6).join(""); fy.hidden = false; }
             else fy.hidden = true;
             /* Phase 1 fix — quiz CTA: signed-in users who skipped or never
@@ -1918,15 +1937,26 @@ function radarSlug(s) {
           /* home section order: the user's interests first */
           var main = $(".main");
           if (main && $("#foryou")) {
+            /* v49: picked sections first (in pick order), then an "Everything else"
+               divider, then the rest. New Tools now lifts the Tools grid (and the
+               release log), not just the log. Nothing is removed. */
             var order = [];
+            function _push(sel) { if (order.indexOf(sel) === -1) order.push(sel); }
             (p.interests || []).forEach(function (it) {
-              if (it === "Best AI Models") order.push("#models");
-              else if (it === "Free Offers") order.push("#free");
-              else if (it === "New Tools") order.push("#log");
+              if (it === "Best AI Models") { _push("#models"); _push("#picks-sec"); }
+              else if (it === "Free Offers") _push("#free");
+              else if (it === "New Tools") { _push("#tools"); _push("#log"); }
             });
-            ["#log", "#models", "#tools", "#free"].forEach(function (s) { if (order.indexOf(s) === -1) order.push(s); });
+            var picked = order.length;
+            ["#log", "#models", "#picks-sec", "#tools", "#free"].forEach(_push);
+            var div = d.getElementById("x-rest");
+            if (!div) { div = d.createElement("div"); div.id = "x-rest"; div.className = "x-rest"; div.innerHTML = "<span>Everything else on AI Radar</span>"; }
             var ref = $("#foryou");
-            order.forEach(function (s) { var el = $(s); if (el && ref.parentNode === el.parentNode) { ref.parentNode.insertBefore(el, ref.nextSibling); ref = el; } });
+            order.forEach(function (sel, k) {
+              if (k === picked && picked > 0) { ref.parentNode.insertBefore(div, ref.nextSibling); ref = div; }
+              var el = $(sel); if (el && ref.parentNode === el.parentNode) { ref.parentNode.insertBefore(el, ref.nextSibling); ref = el; }
+            });
+            if (!picked && div.parentNode) div.remove();
           }
           /* offers re-render for the country order + badge, then repaint saves */
           if (typeof renderOfferGrid === "function" && $("#offer-grid")) { renderOfferGrid(); tickOffers(); }

@@ -247,3 +247,7 @@ li.is-done .x-build__dot::before { content: "✓"; }
 @media (prefers-reduced-motion: reduce) {
   #x-quiz .x-quiz__chip, #x-quiz .x-qanim, .x-build, .x-build__ring, .x-build__sat, li.is-on .x-build__dot, #x-quiz.x-cmodal::before { animation: none; }
 }
+
+/* v49: divider between the user's picked sections and the rest */
+.x-rest { display: flex; align-items: center; gap: 14px; margin: 28px 0 4px; font: 400 11.5px/1 var(--x-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-secondary); }
+.x-rest::before, .x-rest::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--x-line), transparent); }
