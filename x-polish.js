@@ -23,30 +23,52 @@
   }, true);
 })();
 
-/* "Make your own feed": chips hop to new spots around the button every few seconds. */
+/* "Make your own feed": chips hop to new spots around the button every few seconds,
+   never overlapping each other or the button. */
 (function () {
   var stage = document.querySelector("#quiz-promo .x-feed__stage");
   if (!stage) return;
   var chips = [].slice.call(stage.querySelectorAll(".x-feed__chips li"));
-  /* spots around the centre button (x%, y%), never on top of it */
-  var spots = [[18, 16], [50, 12], [82, 16], [12, 50], [88, 50], [18, 84], [50, 88], [82, 84]];
-  var narrow = matchMedia("(max-width: 520px)");
-  function pool() { return narrow.matches ? [[22, 14], [50, 8], [78, 14], [22, 86], [50, 92], [78, 86]] : spots; }
-  function place() {
-    var p = pool().slice();
-    for (var i = p.length - 1; i > 0; i--) { var k = Math.floor(Math.random() * (i + 1)), t = p[i]; p[i] = p[k]; p[k] = t; }
-    chips.forEach(function (li, i) {
-      var s = p[i % p.length], jx = (Math.random() * 6 - 3), jy = (Math.random() * 6 - 3);
-      li.style.setProperty("--x", (s[0] + jx) + "%");
-      li.style.setProperty("--y", (s[1] + jy) + "%");
-      li.style.setProperty("--s", (0.92 + Math.random() * 0.16).toFixed(2));
-    });
+  var btn = stage.querySelector(".x-feed__wrap");
+  function hit(a, b, g) { return a.l < b.r + g && a.r + g > b.l && a.t < b.b + g && a.b + g > b.t; }
+  function layout() {
+    var W = stage.clientWidth, H = stage.clientHeight, pad = 8;
+    if (!W || !H) return null;
+    var br = btn.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+    var bx = { l: br.left - sr.left, r: br.right - sr.left, t: br.top - sr.top, b: br.bottom - sr.top };
+    var placed = [], out = [];
+    for (var i = 0; i < chips.length; i++) {
+      var w = chips[i].offsetWidth, h = chips[i].offsetHeight, ok = false;
+      for (var n = 0; n < 80 && !ok; n++) {
+        var x = pad + Math.random() * Math.max(0, W - w - pad * 2), y = pad + Math.random() * Math.max(0, H - h - pad * 2);
+        var r = { l: x, r: x + w, t: y, b: y + h };
+        if (hit(r, bx, 14)) continue;
+        ok = true;
+        for (var k = 0; k < placed.length; k++) if (hit(r, placed[k], 10)) { ok = false; break; }
+        if (ok) { placed.push(r); out.push([x + w / 2, y + h / 2]); }
+      }
+      if (!ok) return null;
+    }
+    return out;
   }
-  place();
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var timer = setInterval(place, 2600);
-  document.addEventListener("visibilitychange", function () {
-    clearInterval(timer); if (!document.hidden) timer = setInterval(place, 2600);
-  });
-  narrow.addEventListener && narrow.addEventListener("change", place);
+  function place() {
+    var pos = null;
+    for (var tries = 0; tries < 30 && !pos; tries++) pos = layout();
+    if (!pos) return; /* keep the last good layout */
+    chips.forEach(function (li, i) {
+      li.style.setProperty("--x", pos[i][0] + "px");
+      li.style.setProperty("--y", pos[i][1] + "px");
+    });
+    stage.classList.add("is-ready");
+  }
+  function start() {
+    place();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var timer = setInterval(place, 2600);
+    document.addEventListener("visibilitychange", function () {
+      clearInterval(timer); if (!document.hidden) timer = setInterval(place, 2600);
+    });
+    var rt; addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(place, 150); });
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
 })();

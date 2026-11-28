@@ -35,6 +35,8 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
   background-image: radial-gradient(light-dark(rgb(15 23 42 / 0.16), rgb(255 255 255 / 0.12)) 1px, transparent 1px); background-size: 18px 18px;
   -webkit-mask-image: radial-gradient(65% 65% at 50% 50%, #000, transparent); mask-image: radial-gradient(65% 65% at 50% 50%, #000, transparent); }
 .x-feed__stage { position: relative; height: 260px; display: grid; place-items: center; }
+@media (max-width: 520px) { .x-feed__stage { height: 320px; } }
+.x-feed__stage:not(.is-ready) .x-feed__chips li { opacity: 0; }
 
 /* the button: rotating edge glow */
 .x-feed__wrap { position: relative; z-index: 2; display: inline-block; border-radius: 999px; padding: 1.5px; --x-ang: 0deg;
@@ -64,8 +66,8 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 .x-feed__chips li { position: absolute; left: var(--x, 50%); top: var(--y, 50%); translate: -50% -50%; white-space: nowrap;
   display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px; font: 500 13px/1 var(--sans); letter-spacing: -0.01em;
   color: var(--text-primary); background: var(--x-glass-2); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
-  box-shadow: 0 0 18px -6px var(--c); opacity: var(--o, 1); scale: var(--s, 1);
-  transition: left 1.1s cubic-bezier(0.65, 0, 0.35, 1), top 1.1s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.6s, scale 0.6s; }
+  box-shadow: 0 0 18px -6px var(--c);
+  transition: left 1.1s cubic-bezier(0.65, 0, 0.35, 1), top 1.1s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.6s; }
 .x-feed__chips li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
 .x-feed__orb { position: absolute; z-index: -1; width: 180px; height: 180px; border-radius: 50%; filter: blur(50px); opacity: 0.35; pointer-events: none; animation: x-orb 12s ease-in-out infinite alternate; }
 .x-feed__orb--a { background: var(--x-violet); top: -60px; left: -40px; }
