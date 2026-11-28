@@ -34,12 +34,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=Geist+Mono:wght@400&display=swap"
     />
     <link rel="stylesheet" href="hark.css" />
     <link rel="stylesheet" href="hark-hero.css" />
     <link rel="stylesheet" href="hark-charts.css" />
     <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="x-polish.css" />
     <script>
       (function () {
         var r = document.documentElement, t = null;
@@ -79,8 +80,15 @@
           </div>
           <div class="x-grid" id="foryou-grid"></div>
         </section>
-<section class="section" id="quiz-promo" style="text-align:center">
-          <button type="button" class="x-cbtn x-cbtn--main" id="quiz-promo-btn">Make your own feed</button>
+<section class="section x-feed" id="quiz-promo">
+          <div class="x-feed__card">
+            <span class="x-feed__orb x-feed__orb--a" aria-hidden="true"></span><span class="x-feed__orb x-feed__orb--b" aria-hidden="true"></span>
+            <div class="x-feed__grid" aria-hidden="true"></div>
+            <div class="x-feed__stage">
+              <ul class="x-feed__chips" aria-hidden="true"><li style="--c:#8b5cf6">New apps</li><li style="--c:#22d3ee">Best models</li><li style="--c:#e879f9">AI tools</li><li style="--c:#7ef0c3">Free offers</li><li style="--c:#fbbf24">Free alternatives</li></ul>
+              <span class="x-feed__wrap"><button type="button" class="x-cbtn x-cbtn--main x-feed__btn" id="quiz-promo-btn"><span class="x-feed__t1">Make your own</span> <span class="x-feed__t2">feed</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></span>
+            </div>
+          </div>
         </section>
 <section class="section" id="log" data-nav="Releases">
           <div class="head">
@@ -315,6 +323,7 @@
     <script src="hark-charts.js"></script>
     <script src="logos.js"></script>
     <script src="site.js"></script>
+    <script src="x-polish.js"></script>
   <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
 </body>
 </html>
