@@ -1,0 +1,19 @@
+done hark: 1rchD68yjCuwUkIyWpBWxt7U9p1FEAF0X
+done wajo: 13yJCe4pvS9sa_YwkStUeziQ3cyWviE0p
+done wabi: 1iRmQUgheIFOlUMNQslJ2O5e4C5ZL4LZs
+done manus: 1svl8lBDyMS6NCU7BzLimUbcDBJBkmRT7
+done zai: 1PDVQ1qipRQJIFinf7eelHD4dT5aKBcQc
+done lmarena: 1Uqg2E2q3kAlVn4DcmKad5ouQqrHQpetE
+done ideogram: 1C1zMnDroiCZSiz4EBHnKJVYQWMVZ5i_p
+done devin: 1e-NI_C89iYcBZht9pz86Ao0e9Kt5UBsx
+done zhipu: 1wEc23JicQRahdvDDmtmtCWqw2qDpgtEg
+done gauth: 1cenRHpHEBUyFd9D9vFDdZalCYrSP9BHP
+Traceback (most recent call last):
+  File "/home/hatch/workspace/ai-radar/logo-source/upload_drive.py", line 78, in <module>
+    run(["drive", "permissions", "create",
+  File "/home/hatch/workspace/ai-radar/logo-source/upload_drive.py", line 52, in run
+    raise RuntimeError(f"CLI failed: {' '.join(args)}\n{out.stdout}\n{out.stderr}")
+RuntimeError: CLI failed: drive permissions create --params {"fileId": "1HqyndJPG-2GRZ-kau1qOo8M8DUo13siu"} --json {"type": "anyone", "role": "reader"}
+
+Error: {"error":"approval_denied","approval_id":"connector-attempt-868d1a665d9a90b036dada5c567d17c6290bb8c4c79dd2d39c0ab3ff4c283d16","tool_call_id":"call_01a20e4ea54176f8b116ba1e2366c543","message_id":"5756b877-bf7b-f76e-8508-a6ecfd7966e8","agent_id":"2c302c4b-947e-42d3-a3ea-a0954e4a7f5f","run_id":null,"connector":"google_drive","method":"permissions.create","message":"user declined the approval prompt for this connector action"}
+
