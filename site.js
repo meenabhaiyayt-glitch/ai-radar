@@ -362,7 +362,10 @@ function radarSlug(s) {
          background; if the save fails, say so instead of trapping the user. */
       close();
       publish();
-      toast(mode === "edit" ? "Preferences saved." : "Done — your home is now personalised.");
+      /* v48: full-screen "Creating your feed" moment (x-polish.js); falls back to the toast */
+      var _intro = false;
+      try { if (window.__radarFeedIntro) _intro = window.__radarFeedIntro(prefs, mode) === true; } catch (e) {}
+      if (!_intro) toast(mode === "edit" ? "Preferences saved." : "Done — your home is now personalised.");
       savePrefs(true, function (ok) { if (!ok) toast("Couldn't save — please try again."); });
     }
     function skipAll() {
