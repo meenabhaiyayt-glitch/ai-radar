@@ -40,6 +40,7 @@
     <link rel="stylesheet" href="hark-hero.css" />
     <link rel="stylesheet" href="hark-charts.css" />
     <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="x-polish.css" />
     <script>
       (function () {
         var r = document.documentElement, t = null;
@@ -79,8 +80,17 @@
           </div>
           <div class="x-grid" id="foryou-grid"></div>
         </section>
-<section class="section" id="quiz-promo" style="text-align:center">
-          <button type="button" class="x-cbtn x-cbtn--main" id="quiz-promo-btn">Make your own feed</button>
+<section class="section x-feed" id="quiz-promo">
+          <div class="x-feed__card">
+            <span class="x-feed__orb x-feed__orb--a" aria-hidden="true"></span><span class="x-feed__orb x-feed__orb--b" aria-hidden="true"></span>
+            <div class="x-feed__grid" aria-hidden="true"></div>
+            <span class="x-feed__badge"><span class="x-pulse"></span>Personal feed</span>
+            <h2 class="x-feed__title">Your AI radar, tuned to you.</h2>
+            <p class="x-feed__sub">Sign in with Google, answer a quick quiz, and see only the models, tools and free offers you care about.</p>
+            <span class="x-feed__wrap"><button type="button" class="x-cbtn x-cbtn--main x-feed__btn" id="quiz-promo-btn"><svg class="x-feed__spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Make your own feed<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></span>
+            <ul class="x-feed__chips" aria-hidden="true"><li><i style="--c:#8b5cf6"></i>New models</li><li><i style="--c:#22d3ee"></i>AI tools</li><li><i style="--c:#7ef0c3"></i>Free offers</li><li><i style="--c:#e879f9"></i>New apps</li><li><i style="--c:#fbbf24"></i>Benchmarks</li></ul>
+            <p class="x-feed__note">Free · takes under a minute</p>
+          </div>
         </section>
 <section class="section" id="log" data-nav="Releases">
           <div class="head">
@@ -315,6 +325,7 @@
     <script src="hark-charts.js"></script>
     <script src="logos.js"></script>
     <script src="site.js"></script>
+    <script src="x-polish.js"></script>
   <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
 </body>
 </html>
