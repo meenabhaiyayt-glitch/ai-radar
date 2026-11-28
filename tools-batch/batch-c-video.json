@@ -1,0 +1,1964 @@
+[
+  {
+    "name": "Runway",
+    "domain": "runwayml.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Text-to-video and AI video editing studio",
+    "tags": "text-to-video, gen-4, editor",
+    "company": "Runway AI"
+  },
+  {
+    "name": "Pika",
+    "domain": "pika.art",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Turn text and images into short AI videos",
+    "tags": "text-to-video, image-to-video",
+    "company": "Pika Labs"
+  },
+  {
+    "name": "Luma Dream Machine",
+    "domain": "lumalabs.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Generate realistic videos from text and images",
+    "tags": "text-to-video, dream-machine",
+    "company": "Luma AI"
+  },
+  {
+    "name": "Kling AI",
+    "domain": "klingai.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI video generator for cinematic text-to-video clips",
+    "tags": "text-to-video, cinematic",
+    "company": "Kuaishou"
+  },
+  {
+    "name": "Sora",
+    "domain": "sora.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "OpenAI text-to-video model for realistic scenes",
+    "tags": "text-to-video, openai",
+    "company": "OpenAI"
+  },
+  {
+    "name": "Hailuo AI",
+    "domain": "hailuoai.video",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "MiniMax video generator from text and images",
+    "tags": "text-to-video, minimax",
+    "company": "MiniMax"
+  },
+  {
+    "name": "Vidu",
+    "domain": "vidu.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Text-to-video generator with realistic motion and style",
+    "tags": "text-to-video, image-to-video",
+    "company": "Shengshu Technology"
+  },
+  {
+    "name": "LTX Studio",
+    "domain": "ltx.io",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI filmmaking platform for storyboards and video",
+    "tags": "filmmaking, storyboard, text-to-video",
+    "company": "Lightricks"
+  },
+  {
+    "name": "Kaiber",
+    "domain": "kaiber.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Turn images and music into AI-generated videos",
+    "tags": "image-to-video, music-video",
+    "company": "Kaiber"
+  },
+  {
+    "name": "Genmo",
+    "domain": "genmo.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Create videos and 3D scenes from text prompts",
+    "tags": "text-to-video, 3d",
+    "company": "Genmo"
+  },
+  {
+    "name": "Moonvalley",
+    "domain": "moonvalley.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Cinematic AI video generator for filmmakers",
+    "tags": "text-to-video, cinematic",
+    "company": "Moonvalley"
+  },
+  {
+    "name": "Haiper",
+    "domain": "haiper.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Free AI video generator from text and images",
+    "tags": "text-to-video, image-to-video",
+    "company": "Haiper"
+  },
+  {
+    "name": "PixVerse",
+    "domain": "pixverse.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI video generator with effects and templates",
+    "tags": "text-to-video, effects",
+    "company": "PixVerse"
+  },
+  {
+    "name": "Vivago",
+    "domain": "vivago.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI video generator for quick social media clips",
+    "tags": "text-to-video, social",
+    "company": "HiDream"
+  },
+  {
+    "name": "Deevid",
+    "domain": "deevid.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Text-to-video generator with cinematic camera moves",
+    "tags": "text-to-video, cinematic",
+    "company": "Deevid"
+  },
+  {
+    "name": "Pollo AI",
+    "domain": "pollo.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "All-in-one AI video generator with many models",
+    "tags": "text-to-video, multi-model",
+    "company": "Pollo AI"
+  },
+  {
+    "name": "Hotshot",
+    "domain": "hotshot.co",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI video generator for short cinematic clips",
+    "tags": "text-to-video, cinematic",
+    "company": "Hotshot"
+  },
+  {
+    "name": "Morph Studio",
+    "domain": "morphstudio.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI video generation with storyboard and editing",
+    "tags": "text-to-video, storyboard",
+    "company": "Morph Studio"
+  },
+  {
+    "name": "Dreamina",
+    "domain": "dreamina.capcut.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "CapCut AI video and image generation studio",
+    "tags": "text-to-video, capcut",
+    "company": "ByteDance"
+  },
+  {
+    "name": "Wan Video",
+    "domain": "wan.video",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Alibaba open video generation model and studio",
+    "tags": "text-to-video, open-model",
+    "company": "Alibaba"
+  },
+  {
+    "name": "Mootion",
+    "domain": "mootion.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI video generator for 3D animated stories",
+    "tags": "text-to-video, 3d-animation",
+    "company": "Mootion"
+  },
+  {
+    "name": "Veo 3",
+    "domain": "deepmind.google",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Google most realistic text-to-video model",
+    "tags": "text-to-video, google",
+    "company": "Google DeepMind"
+  },
+  {
+    "name": "Google Flow",
+    "domain": "labs.google",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Google AI filmmaking tool powered by Veo",
+    "tags": "filmmaking, veo",
+    "company": "Google"
+  },
+  {
+    "name": "Adobe Firefly Video",
+    "domain": "firefly.adobe.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Adobe AI video generator inside Firefly",
+    "tags": "text-to-video, adobe",
+    "company": "Adobe"
+  },
+  {
+    "name": "Krea",
+    "domain": "krea.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI video and image generation with live training",
+    "tags": "text-to-video, image-to-video",
+    "company": "Krea AI"
+  },
+  {
+    "name": "Freepik AI Video",
+    "domain": "freepik.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Generate videos from text and images on Freepik",
+    "tags": "text-to-video, stock",
+    "company": "Freepik"
+  },
+  {
+    "name": "Midjourney Video",
+    "domain": "midjourney.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Animate images into short AI video clips",
+    "tags": "image-to-video, animation",
+    "company": "Midjourney"
+  },
+  {
+    "name": "Synthesia",
+    "domain": "synthesia.io",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Create studio-quality videos with AI avatars",
+    "tags": "avatar, talking-head",
+    "company": "Synthesia"
+  },
+  {
+    "name": "Colossyan",
+    "domain": "colossyan.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "AI avatar videos for training and communication",
+    "tags": "avatar, training",
+    "company": "Colossyan"
+  },
+  {
+    "name": "D-ID",
+    "domain": "d-id.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Turn photos into talking avatar videos",
+    "tags": "avatar, talking-photo",
+    "company": "D-ID"
+  },
+  {
+    "name": "Elai",
+    "domain": "elai.io",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Generate presenter videos with AI avatars",
+    "tags": "avatar, presenter",
+    "company": "Elai"
+  },
+  {
+    "name": "Vidnoz",
+    "domain": "vidnoz.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Free AI avatar videos and talking photos",
+    "tags": "avatar, free",
+    "company": "Vidnoz"
+  },
+  {
+    "name": "Virbo",
+    "domain": "virbo.wondershare.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "AI avatar videos with templates and voices",
+    "tags": "avatar, templates",
+    "company": "Wondershare"
+  },
+  {
+    "name": "Hour One",
+    "domain": "hourone.ai",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Create videos with lifelike AI presenters",
+    "tags": "avatar, presenter",
+    "company": "Hour One"
+  },
+  {
+    "name": "DeepBrain AI Studios",
+    "domain": "deepbrain.io",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "AI Studios for avatar videos and dubbing",
+    "tags": "avatar, dubbing",
+    "company": "DeepBrain AI"
+  },
+  {
+    "name": "Yepic",
+    "domain": "yepic.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI video studio with avatars and translation",
+    "tags": "avatar, translation",
+    "company": "Yepic"
+  },
+  {
+    "name": "Fliki",
+    "domain": "fliki.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Turn text into videos with AI voices and avatars",
+    "tags": "text-to-video, voiceover",
+    "company": "Fliki"
+  },
+  {
+    "name": "Synthesys",
+    "domain": "synthesys.io",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "AI avatar and voiceover video studio",
+    "tags": "avatar, voiceover",
+    "company": "Synthesys"
+  },
+  {
+    "name": "Rephrase",
+    "domain": "rephrase.ai",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Personalized video messages with digital avatars",
+    "tags": "avatar, personalized",
+    "company": "Rephrase"
+  },
+  {
+    "name": "Tavus",
+    "domain": "tavus.io",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Personalized AI videos at scale with replicas",
+    "tags": "avatar, personalized",
+    "company": "Tavus"
+  },
+  {
+    "name": "Hedra",
+    "domain": "hedra.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Create talking character videos from text and audio",
+    "tags": "avatar, character",
+    "company": "Hedra"
+  },
+  {
+    "name": "KreadoAI",
+    "domain": "kreadoai.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI avatar videos with lip-sync and voices",
+    "tags": "avatar, lip-sync",
+    "company": "KreadoAI"
+  },
+  {
+    "name": "Akool",
+    "domain": "akool.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Face swap, avatars and AI video tools",
+    "tags": "face-swap, avatar",
+    "company": "Akool"
+  },
+  {
+    "name": "Magic Hour",
+    "domain": "magichour.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI video tools with face swap and animation",
+    "tags": "face-swap, animation",
+    "company": "Magic Hour"
+  },
+  {
+    "name": "UneeQ",
+    "domain": "uneeq.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Build interactive digital humans for support",
+    "tags": "digital-human, avatar",
+    "company": "UneeQ"
+  },
+  {
+    "name": "Soul Machines",
+    "domain": "soulmachines.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Create lifelike digital people for brands",
+    "tags": "digital-human, avatar",
+    "company": "Soul Machines"
+  },
+  {
+    "name": "Ready Player Me",
+    "domain": "readyplayer.me",
+    "category": "Video",
+    "pricing": "Free",
+    "description": "Create 3D avatars for games and apps",
+    "tags": "3d-avatar, avatar",
+    "company": "Ready Player Me"
+  },
+  {
+    "name": "VRoid Studio",
+    "domain": "vroid.com",
+    "category": "Video",
+    "pricing": "Free",
+    "description": "Make anime-style 3D characters for free",
+    "tags": "3d-avatar, anime",
+    "company": "pixiv"
+  },
+  {
+    "name": "Avaturn",
+    "domain": "avaturn.me",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Turn selfies into realistic 3D avatars",
+    "tags": "3d-avatar, selfie",
+    "company": "Avaturn"
+  },
+  {
+    "name": "Animaze",
+    "domain": "animaze.us",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Animate 3D avatars for streaming and chat",
+    "tags": "3d-avatar, streaming",
+    "company": "Animaze"
+  },
+  {
+    "name": "Live2D",
+    "domain": "live2d.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Animate 2D characters for VTubing and games",
+    "tags": "2d-animation, vtuber",
+    "company": "Live2D"
+  },
+  {
+    "name": "VidBoard",
+    "domain": "vidboard.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Turn scripts into videos with AI avatars",
+    "tags": "avatar, script-to-video",
+    "company": "VidBoard"
+  },
+  {
+    "name": "Descript",
+    "domain": "descript.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Edit video by editing its transcript text",
+    "tags": "transcript-editing, podcast",
+    "company": "Descript"
+  },
+  {
+    "name": "Riverside",
+    "domain": "riverside.fm",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Record studio-quality video podcasts and interviews",
+    "tags": "podcast, recording",
+    "company": "Riverside"
+  },
+  {
+    "name": "Veed",
+    "domain": "veed.io",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Online video editor with AI subtitles and tools",
+    "tags": "editor, subtitles",
+    "company": "VEED"
+  },
+  {
+    "name": "InVideo",
+    "domain": "invideo.io",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Make videos from prompts with AI templates",
+    "tags": "templates, text-to-video",
+    "company": "InVideo"
+  },
+  {
+    "name": "Pictory",
+    "domain": "pictory.ai",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Turn scripts and articles into short videos",
+    "tags": "script-to-video, shorts",
+    "company": "Pictory"
+  },
+  {
+    "name": "Lumen5",
+    "domain": "lumen5.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Turn blog posts into social videos with AI",
+    "tags": "blog-to-video, social",
+    "company": "Lumen5"
+  },
+  {
+    "name": "Animaker",
+    "domain": "animaker.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Create animated and live videos with AI",
+    "tags": "animation, explainer",
+    "company": "Animaker"
+  },
+  {
+    "name": "Vyond",
+    "domain": "vyond.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Make animated business videos with characters",
+    "tags": "animation, business",
+    "company": "Vyond"
+  },
+  {
+    "name": "Powtoon",
+    "domain": "powtoon.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Create animated explainer videos and presentations",
+    "tags": "animation, explainer",
+    "company": "Powtoon"
+  },
+  {
+    "name": "Renderforest",
+    "domain": "renderforest.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI video maker with intros, logos and slideshows",
+    "tags": "intros, templates",
+    "company": "Renderforest"
+  },
+  {
+    "name": "Biteable",
+    "domain": "biteable.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Make quick studio-style videos with templates",
+    "tags": "templates, social",
+    "company": "Biteable"
+  },
+  {
+    "name": "Wave.video",
+    "domain": "wave.video",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Online editor for social videos and live streams",
+    "tags": "editor, social",
+    "company": "Wave.video"
+  },
+  {
+    "name": "FlexClip",
+    "domain": "flexclip.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Easy online video editor with AI tools",
+    "tags": "editor, templates",
+    "company": "FlexClip"
+  },
+  {
+    "name": "Kapwing",
+    "domain": "kapwing.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Collaborative online video editor with AI features",
+    "tags": "editor, collaboration",
+    "company": "Kapwing"
+  },
+  {
+    "name": "Wisecut",
+    "domain": "wisecut.video",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Auto-edit talking videos by removing silences",
+    "tags": "auto-edit, silence-removal",
+    "company": "Wisecut"
+  },
+  {
+    "name": "Gling",
+    "domain": "gling.ai",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "AI editor that cuts silences and bad takes",
+    "tags": "auto-edit, silence-removal",
+    "company": "Gling"
+  },
+  {
+    "name": "Timebolt",
+    "domain": "timebolt.io",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Remove silences from videos automatically",
+    "tags": "silence-removal, auto-edit",
+    "company": "Timebolt"
+  },
+  {
+    "name": "Recast Studio",
+    "domain": "recast.studio",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Turn podcasts into video clips with AI",
+    "tags": "podcast-to-video, clips",
+    "company": "Recast Studio"
+  },
+  {
+    "name": "Podcastle",
+    "domain": "podcastle.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Record and edit podcasts and videos with AI",
+    "tags": "podcast, recording",
+    "company": "Podcastle"
+  },
+  {
+    "name": "Steve AI",
+    "domain": "steve.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Turn scripts into animated and live videos",
+    "tags": "script-to-video, animation",
+    "company": "Steve AI"
+  },
+  {
+    "name": "Raw Shorts",
+    "domain": "rawshorts.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "AI explainer video maker from text",
+    "tags": "explainer, script-to-video",
+    "company": "Raw Shorts"
+  },
+  {
+    "name": "Moovly",
+    "domain": "moovly.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Create animated videos with drag-and-drop tools",
+    "tags": "animation, templates",
+    "company": "Moovly"
+  },
+  {
+    "name": "Promo",
+    "domain": "promo.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Video maker for ads and social media posts",
+    "tags": "ads, social",
+    "company": "Promo"
+  },
+  {
+    "name": "Animoto",
+    "domain": "animoto.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Make slideshow and marketing videos fast",
+    "tags": "slideshow, marketing",
+    "company": "Animoto"
+  },
+  {
+    "name": "Magisto",
+    "domain": "magisto.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI video editor that cuts clips automatically",
+    "tags": "auto-edit, social",
+    "company": "Magisto"
+  },
+  {
+    "name": "Vimeo",
+    "domain": "vimeo.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Host, edit and share videos with AI tools",
+    "tags": "hosting, editor",
+    "company": "Vimeo"
+  },
+  {
+    "name": "Kinemaster",
+    "domain": "kinemaster.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Mobile video editor with AI effects and layers",
+    "tags": "mobile, editor",
+    "company": "KineMaster"
+  },
+  {
+    "name": "PowerDirector",
+    "domain": "cyberlink.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Video editor with AI effects and templates",
+    "tags": "editor, effects",
+    "company": "CyberLink"
+  },
+  {
+    "name": "Splice",
+    "domain": "spliceapp.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Mobile video editor with AI tools and music",
+    "tags": "mobile, editor",
+    "company": "Bending Spoons"
+  },
+  {
+    "name": "InShot",
+    "domain": "inshot.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Mobile video editor for reels and shorts",
+    "tags": "mobile, editor",
+    "company": "InShot"
+  },
+  {
+    "name": "Alight Motion",
+    "domain": "alightmotion.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Mobile motion graphics and video editor",
+    "tags": "mobile, motion-graphics",
+    "company": "Alight Motion"
+  },
+  {
+    "name": "Flixier",
+    "domain": "flixier.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Fast cloud video editor with AI features",
+    "tags": "editor, cloud",
+    "company": "Flixier"
+  },
+  {
+    "name": "WeVideo",
+    "domain": "wevideo.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Cloud video editor for schools and teams",
+    "tags": "editor, cloud",
+    "company": "WeVideo"
+  },
+  {
+    "name": "Movavi",
+    "domain": "movavi.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Video editor with AI background removal",
+    "tags": "editor, effects",
+    "company": "Movavi"
+  },
+  {
+    "name": "Filmora",
+    "domain": "filmora.wondershare.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Video editor with AI effects and templates",
+    "tags": "editor, effects",
+    "company": "Wondershare"
+  },
+  {
+    "name": "UniConverter",
+    "domain": "uniconverter.wondershare.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Convert, compress and edit videos with AI",
+    "tags": "converter, compressor",
+    "company": "Wondershare"
+  },
+  {
+    "name": "DemoCreator",
+    "domain": "democreator.wondershare.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Record screen and edit demos with AI",
+    "tags": "screen-recording, demo",
+    "company": "Wondershare"
+  },
+  {
+    "name": "Camtasia",
+    "domain": "techsmith.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Record screen and edit training videos",
+    "tags": "screen-recording, training",
+    "company": "TechSmith"
+  },
+  {
+    "name": "Snagit",
+    "domain": "techsmith.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Capture screen images and videos fast",
+    "tags": "screen-capture, recording",
+    "company": "TechSmith"
+  },
+  {
+    "name": "ScreenPal",
+    "domain": "screenpal.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Record screen and webcam with AI editing",
+    "tags": "screen-recording, webcam",
+    "company": "ScreenPal"
+  },
+  {
+    "name": "Simplified",
+    "domain": "simplified.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "All-in-one AI design and video tool",
+    "tags": "editor, design",
+    "company": "Simplified"
+  },
+  {
+    "name": "Designs.ai",
+    "domain": "designs.ai",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "AI video maker with voiceovers and templates",
+    "tags": "text-to-video, voiceover",
+    "company": "Designs.ai"
+  },
+  {
+    "name": "Offeo",
+    "domain": "offeo.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Animated video maker for social media ads",
+    "tags": "animation, ads",
+    "company": "Offeo"
+  },
+  {
+    "name": "Visla",
+    "domain": "visla.us",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Turn ideas into videos with AI",
+    "tags": "text-to-video, editor",
+    "company": "Visla"
+  },
+  {
+    "name": "Opus Clip",
+    "domain": "opus.pro",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Turn long videos into viral short clips",
+    "tags": "clips, shorts",
+    "company": "Opus Clip"
+  },
+  {
+    "name": "Vizard",
+    "domain": "vizard.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI clip maker for podcasts and talks",
+    "tags": "clips, shorts",
+    "company": "Vizard"
+  },
+  {
+    "name": "Klap",
+    "domain": "klap.app",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Turn YouTube videos into TikToks and Reels",
+    "tags": "clips, shorts",
+    "company": "Klap"
+  },
+  {
+    "name": "2short.ai",
+    "domain": "2short.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Create shorts from long videos automatically",
+    "tags": "clips, shorts",
+    "company": "2short.ai"
+  },
+  {
+    "name": "Chopcast",
+    "domain": "chopcast.io",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI clipping tool for podcasts and streams",
+    "tags": "clips, podcast",
+    "company": "Chopcast"
+  },
+  {
+    "name": "Quso",
+    "domain": "quso.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI social media manager with clip maker",
+    "tags": "clips, social",
+    "company": "Quso"
+  },
+  {
+    "name": "Munch",
+    "domain": "getmunch.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Repurpose long videos into social clips",
+    "tags": "clips, repurposing",
+    "company": "Munch"
+  },
+  {
+    "name": "Spikes Studio",
+    "domain": "spikes.studio",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI clip maker for streamers and creators",
+    "tags": "clips, streaming",
+    "company": "Spikes Studio"
+  },
+  {
+    "name": "Crayo AI",
+    "domain": "crayo.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI short video generator for faceless channels",
+    "tags": "shorts, faceless",
+    "company": "Crayo AI"
+  },
+  {
+    "name": "Submagic",
+    "domain": "submagic.co",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Add animated captions to short videos fast",
+    "tags": "captions, shorts",
+    "company": "Submagic"
+  },
+  {
+    "name": "Vsub",
+    "domain": "vsub.io",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Auto-generate subtitles for short videos",
+    "tags": "captions, shorts",
+    "company": "Vsub"
+  },
+  {
+    "name": "Zebracat",
+    "domain": "zebracat.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI video maker for viral short clips",
+    "tags": "shorts, text-to-video",
+    "company": "Zebracat"
+  },
+  {
+    "name": "Revid",
+    "domain": "revid.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Create viral short videos with AI",
+    "tags": "shorts, viral",
+    "company": "Revid"
+  },
+  {
+    "name": "Clipwise",
+    "domain": "clipwise.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Turn text ideas into viral short videos",
+    "tags": "text-to-video, shorts",
+    "company": "Clipwise"
+  },
+  {
+    "name": "Jupitrr",
+    "domain": "jupitrr.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI video maker for creators and coaches",
+    "tags": "b-roll, editor",
+    "company": "Jupitrr"
+  },
+  {
+    "name": "Typeframes",
+    "domain": "typeframes.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Turn text into faceless short videos",
+    "tags": "text-to-video, faceless",
+    "company": "Typeframes"
+  },
+  {
+    "name": "AutoShorts",
+    "domain": "autoshorts.ai",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Auto-generate faceless videos for YouTube",
+    "tags": "faceless, automation",
+    "company": "AutoShorts"
+  },
+  {
+    "name": "StoryShort",
+    "domain": "storyshort.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI story videos for faceless YouTube channels",
+    "tags": "faceless, stories",
+    "company": "StoryShort"
+  },
+  {
+    "name": "Faceless.video",
+    "domain": "faceless.video",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Automated faceless videos for YouTube",
+    "tags": "faceless, automation",
+    "company": "Faceless.video"
+  },
+  {
+    "name": "MakeUGC",
+    "domain": "makeugc.ai",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "AI UGC video ads from product links",
+    "tags": "ugc, ads",
+    "company": "MakeUGC"
+  },
+  {
+    "name": "Shorts Generator",
+    "domain": "shortsgenerator.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Generate faceless shorts with AI voices",
+    "tags": "shorts, faceless",
+    "company": "Shorts Generator"
+  },
+  {
+    "name": "Taja",
+    "domain": "taja.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI titles, descriptions and clips for YouTube",
+    "tags": "youtube, clips",
+    "company": "Taja"
+  },
+  {
+    "name": "ContentFries",
+    "domain": "contentfries.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Repurpose videos into clips and social posts",
+    "tags": "repurposing, clips",
+    "company": "ContentFries"
+  },
+  {
+    "name": "Repurpose.io",
+    "domain": "repurpose.io",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Auto-post videos across social platforms",
+    "tags": "repurposing, automation",
+    "company": "Repurpose.io"
+  },
+  {
+    "name": "Creatify",
+    "domain": "creatify.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Turn product links into video ads with AI",
+    "tags": "ads, product",
+    "company": "Creatify"
+  },
+  {
+    "name": "Arcads",
+    "domain": "arcads.ai",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "AI actors create video ads from scripts",
+    "tags": "ads, actors",
+    "company": "Arcads"
+  },
+  {
+    "name": "Topview",
+    "domain": "topview.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI video ads with avatars from links",
+    "tags": "ads, avatar",
+    "company": "Topview"
+  },
+  {
+    "name": "VidAU",
+    "domain": "vidau.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI video ads and avatars for e-commerce",
+    "tags": "ads, ecommerce",
+    "company": "VidAU"
+  },
+  {
+    "name": "Vmake",
+    "domain": "vmake.ai",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "AI video enhancer and background remover",
+    "tags": "enhancer, background-removal",
+    "company": "Vmake"
+  },
+  {
+    "name": "Vadoo",
+    "domain": "vadoo.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI video hosting, editing and shorts maker",
+    "tags": "hosting, shorts",
+    "company": "Vadoo"
+  },
+  {
+    "name": "GliaCloud",
+    "domain": "gliacloud.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Turn news and articles into videos",
+    "tags": "article-to-video, news",
+    "company": "GliaCloud"
+  },
+  {
+    "name": "Oxolo",
+    "domain": "oxolo.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "AI product videos with avatars for shops",
+    "tags": "product, avatar",
+    "company": "Oxolo"
+  },
+  {
+    "name": "Rask AI",
+    "domain": "rask.ai",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Dub and translate videos into 130 languages",
+    "tags": "dubbing, translation",
+    "company": "Rask AI"
+  },
+  {
+    "name": "Sync Labs",
+    "domain": "sync.so",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Lip-sync videos to any audio in any language",
+    "tags": "lip-sync, dubbing",
+    "company": "Sync Labs"
+  },
+  {
+    "name": "Vidby",
+    "domain": "vidby.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "AI video translation and dubbing service",
+    "tags": "dubbing, translation",
+    "company": "Vidby"
+  },
+  {
+    "name": "Dubverse",
+    "domain": "dubverse.ai",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Dub videos with AI voices in 30 languages",
+    "tags": "dubbing, translation",
+    "company": "Dubverse"
+  },
+  {
+    "name": "Camb.ai",
+    "domain": "camb.ai",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Translate and dub videos with AI voices",
+    "tags": "dubbing, translation",
+    "company": "Camb.ai"
+  },
+  {
+    "name": "Papercup",
+    "domain": "papercup.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "AI dubbing for broadcasters and media",
+    "tags": "dubbing, broadcast",
+    "company": "Papercup"
+  },
+  {
+    "name": "DeepSwap",
+    "domain": "deepswap.ai",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Face swap photos and videos with AI",
+    "tags": "face-swap, video",
+    "company": "DeepSwap"
+  },
+  {
+    "name": "Reface",
+    "domain": "reface.app",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Swap faces in videos and photos with AI",
+    "tags": "face-swap, fun",
+    "company": "Reface"
+  },
+  {
+    "name": "Remaker AI",
+    "domain": "remaker.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Face swap and unblur photos and videos",
+    "tags": "face-swap, enhancer",
+    "company": "Remaker AI"
+  },
+  {
+    "name": "Swapface",
+    "domain": "swapface.org",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Real-time face swap for video and streaming",
+    "tags": "face-swap, live",
+    "company": "Swapface"
+  },
+  {
+    "name": "Happy Scribe",
+    "domain": "happyscribe.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Transcribe and subtitle videos with AI",
+    "tags": "transcription, subtitles",
+    "company": "Happy Scribe"
+  },
+  {
+    "name": "Rev",
+    "domain": "rev.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Human and AI transcription and captions",
+    "tags": "transcription, captions",
+    "company": "Rev"
+  },
+  {
+    "name": "Sonix",
+    "domain": "sonix.ai",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Transcribe and translate audio and video",
+    "tags": "transcription, translation",
+    "company": "Sonix"
+  },
+  {
+    "name": "Trint",
+    "domain": "trint.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Transcribe interviews and videos with AI",
+    "tags": "transcription, editor",
+    "company": "Trint"
+  },
+  {
+    "name": "Amberscript",
+    "domain": "amberscript.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "AI transcription and subtitles for video",
+    "tags": "transcription, subtitles",
+    "company": "Amberscript"
+  },
+  {
+    "name": "Checksub",
+    "domain": "checksub.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Add subtitles and translate videos fast",
+    "tags": "subtitles, translation",
+    "company": "Checksub"
+  },
+  {
+    "name": "Maestra",
+    "domain": "maestra.ai",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Transcribe, subtitle and dub videos with AI",
+    "tags": "transcription, subtitles",
+    "company": "Maestra"
+  },
+  {
+    "name": "EasySub",
+    "domain": "easyssub.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Auto-generate subtitles for videos online",
+    "tags": "subtitles, captions",
+    "company": "EasySub"
+  },
+  {
+    "name": "SubtitleBee",
+    "domain": "subtitlebee.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Automatic subtitles for videos in minutes",
+    "tags": "subtitles, captions",
+    "company": "SubtitleBee"
+  },
+  {
+    "name": "Zubtitle",
+    "domain": "zubtitle.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Add captions to videos for social media",
+    "tags": "captions, social",
+    "company": "Zubtitle"
+  },
+  {
+    "name": "Topaz Video AI",
+    "domain": "topazlabs.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Upscale and enhance videos with AI",
+    "tags": "upscaler, enhancer",
+    "company": "Topaz Labs"
+  },
+  {
+    "name": "HitPaw Video Enhancer",
+    "domain": "hitpaw.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "AI video enhancer and upscaler software",
+    "tags": "enhancer, upscaler",
+    "company": "HitPaw"
+  },
+  {
+    "name": "AVCLabs Video Enhancer",
+    "domain": "avclabs.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Upscale videos to 4K with AI",
+    "tags": "upscaler, 4k",
+    "company": "AVCLabs"
+  },
+  {
+    "name": "TensorPix",
+    "domain": "tensorpix.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Enhance and upscale videos with AI online",
+    "tags": "enhancer, upscaler",
+    "company": "TensorPix"
+  },
+  {
+    "name": "Pixop",
+    "domain": "pixop.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Cloud AI video upscaling and restoration",
+    "tags": "upscaler, restoration",
+    "company": "Pixop"
+  },
+  {
+    "name": "Neural.love",
+    "domain": "neural.love",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Enhance videos and photos with AI",
+    "tags": "enhancer, upscaler",
+    "company": "Neural.love"
+  },
+  {
+    "name": "Cutout.Pro",
+    "domain": "cutout.pro",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Remove video backgrounds and enhance clips",
+    "tags": "background-removal, enhancer",
+    "company": "Cutout.Pro"
+  },
+  {
+    "name": "Video2X",
+    "domain": "video2x.org",
+    "category": "Video",
+    "pricing": "Free",
+    "description": "Free open-source video upscaling tool",
+    "tags": "upscaler, open-source",
+    "company": "Video2X"
+  },
+  {
+    "name": "Remini",
+    "domain": "remini.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Enhance photos and videos with AI",
+    "tags": "enhancer, restoration",
+    "company": "Remini"
+  },
+  {
+    "name": "Mango Animate",
+    "domain": "mangoanimate.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Create whiteboard and animated videos",
+    "tags": "animation, whiteboard",
+    "company": "Mango Animate"
+  },
+  {
+    "name": "Doratoon",
+    "domain": "doratoon.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Online animation maker for explainer videos",
+    "tags": "animation, explainer",
+    "company": "Doratoon"
+  },
+  {
+    "name": "Animotica",
+    "domain": "animotica.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Simple video editor and animation maker",
+    "tags": "animation, editor",
+    "company": "Animotica"
+  },
+  {
+    "name": "Wideo",
+    "domain": "wideo.co",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Create animated videos for business and marketing",
+    "tags": "animation, business",
+    "company": "Wideo"
+  },
+  {
+    "name": "Plotagon",
+    "domain": "plotagon.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Make animated movies with 3D characters",
+    "tags": "animation, 3d",
+    "company": "Plotagon"
+  },
+  {
+    "name": "Krikey AI",
+    "domain": "krikey.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI animation studio for 3D characters",
+    "tags": "animation, 3d",
+    "company": "Krikey AI"
+  },
+  {
+    "name": "Cascadeur",
+    "domain": "cascadeur.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI-assisted 3D character animation software",
+    "tags": "animation, 3d",
+    "company": "Cascadeur"
+  },
+  {
+    "name": "Wonder Studio",
+    "domain": "wonderdynamics.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Put CG characters into live video with AI",
+    "tags": "vfx, 3d",
+    "company": "Wonder Dynamics"
+  },
+  {
+    "name": "Rokoko",
+    "domain": "rokoko.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Motion capture tools for 3D animation",
+    "tags": "motion-capture, 3d",
+    "company": "Rokoko"
+  },
+  {
+    "name": "Move AI",
+    "domain": "move.ai",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Motion capture from video with AI",
+    "tags": "motion-capture, ai",
+    "company": "Move AI"
+  },
+  {
+    "name": "DeepMotion",
+    "domain": "deepmotion.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI motion capture and 3D animation",
+    "tags": "motion-capture, 3d",
+    "company": "DeepMotion"
+  },
+  {
+    "name": "Kinetix",
+    "domain": "kinetix.tech",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Create 3D animations from video and text",
+    "tags": "animation, 3d",
+    "company": "Kinetix"
+  },
+  {
+    "name": "Plask",
+    "domain": "plask.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI motion capture for 3D animation",
+    "tags": "motion-capture, 3d",
+    "company": "Plask"
+  },
+  {
+    "name": "Doodly",
+    "domain": "doodly.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Whiteboard animation videos with drag and drop",
+    "tags": "whiteboard, animation",
+    "company": "Doodly"
+  },
+  {
+    "name": "VideoScribe",
+    "domain": "videoscribe.co",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Hand-drawn whiteboard animation videos",
+    "tags": "whiteboard, animation",
+    "company": "VideoScribe"
+  },
+  {
+    "name": "Toonly",
+    "domain": "toonly.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Cartoon explainer videos with characters",
+    "tags": "cartoon, explainer",
+    "company": "Toonly"
+  },
+  {
+    "name": "CreateStudio",
+    "domain": "createstudio.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "2D animation and video software",
+    "tags": "animation, 2d",
+    "company": "CreateStudio"
+  },
+  {
+    "name": "Explaindio",
+    "domain": "explaindio.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Animation and video creation software",
+    "tags": "animation, explainer",
+    "company": "Explaindio"
+  },
+  {
+    "name": "Cartoon Animator",
+    "domain": "reallusion.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "2D animation software for characters",
+    "tags": "animation, 2d",
+    "company": "Reallusion"
+  },
+  {
+    "name": "Loom",
+    "domain": "loom.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Record and share quick video messages",
+    "tags": "screen-recording, async",
+    "company": "Loom"
+  },
+  {
+    "name": "Tella",
+    "domain": "tella.tv",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Record and edit screen videos with AI",
+    "tags": "screen-recording, editor",
+    "company": "Tella"
+  },
+  {
+    "name": "Screen Studio",
+    "domain": "screen.studio",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Beautiful screen recordings for Mac",
+    "tags": "screen-recording, mac",
+    "company": "Screen Studio"
+  },
+  {
+    "name": "Bubbles",
+    "domain": "bubblesapp.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Async video messages for teams",
+    "tags": "screen-recording, async",
+    "company": "Bubbles"
+  },
+  {
+    "name": "mmhmm",
+    "domain": "mmhmm.app",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Video presentations with virtual camera",
+    "tags": "presentations, virtual-camera",
+    "company": "mmhmm"
+  },
+  {
+    "name": "Zight",
+    "domain": "zight.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Capture screen and share videos fast",
+    "tags": "screen-capture, sharing",
+    "company": "Zight"
+  },
+  {
+    "name": "Droplr",
+    "domain": "droplr.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Screenshot and screen recording for teams",
+    "tags": "screen-capture, sharing",
+    "company": "Droplr"
+  },
+  {
+    "name": "Guidde",
+    "domain": "guidde.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Create how-to videos from screen recordings",
+    "tags": "how-to, screen-recording",
+    "company": "Guidde"
+  },
+  {
+    "name": "Trupeer",
+    "domain": "trupeer.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Turn screen recordings into docs and videos",
+    "tags": "screen-recording, docs",
+    "company": "Trupeer"
+  },
+  {
+    "name": "Arcade",
+    "domain": "arcade.software",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Interactive product demos from screen recordings",
+    "tags": "demos, screen-recording",
+    "company": "Arcade"
+  },
+  {
+    "name": "StreamYard",
+    "domain": "streamyard.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Live stream and record with studio tools",
+    "tags": "live-streaming, recording",
+    "company": "StreamYard"
+  },
+  {
+    "name": "Restream",
+    "domain": "restream.io",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Multistream live video to many platforms",
+    "tags": "live-streaming, multistream",
+    "company": "Restream"
+  },
+  {
+    "name": "Wistia",
+    "domain": "wistia.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Video hosting and marketing for business",
+    "tags": "hosting, marketing",
+    "company": "Wistia"
+  },
+  {
+    "name": "Hippo Video",
+    "domain": "hippovideo.io",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Video platform for sales and marketing",
+    "tags": "hosting, sales",
+    "company": "Hippo Video"
+  },
+  {
+    "name": "Vidyard",
+    "domain": "vidyard.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Video hosting for sales and marketing teams",
+    "tags": "hosting, sales",
+    "company": "Vidyard"
+  },
+  {
+    "name": "Sendspark",
+    "domain": "sendspark.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Personal video messages for sales outreach",
+    "tags": "video-messages, sales",
+    "company": "Sendspark"
+  },
+  {
+    "name": "Bonjoro",
+    "domain": "bonjoro.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Personal welcome videos for new customers",
+    "tags": "video-messages, onboarding",
+    "company": "Bonjoro"
+  },
+  {
+    "name": "Videoask",
+    "domain": "videoask.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Interactive video forms and surveys",
+    "tags": "interactive-video, forms",
+    "company": "Videoask"
+  },
+  {
+    "name": "Tolstoy",
+    "domain": "gotolstoy.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Interactive shoppable videos for e-commerce",
+    "tags": "interactive-video, ecommerce",
+    "company": "Tolstoy"
+  },
+  {
+    "name": "Mindstamp",
+    "domain": "mindstamp.io",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Interactive videos with buttons and questions",
+    "tags": "interactive-video, engagement",
+    "company": "Mindstamp"
+  },
+  {
+    "name": "Vocal Video",
+    "domain": "vocalvideo.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Collect video testimonials from customers",
+    "tags": "testimonials, reviews",
+    "company": "Vocal Video"
+  },
+  {
+    "name": "Testimonial",
+    "domain": "testimonial.to",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Collect and display video testimonials",
+    "tags": "testimonials, reviews",
+    "company": "Testimonial"
+  },
+  {
+    "name": "Trustmary",
+    "domain": "trustmary.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Video testimonials and reviews for business",
+    "tags": "testimonials, reviews",
+    "company": "Trustmary"
+  },
+  {
+    "name": "VideoPeel",
+    "domain": "videopeel.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Collect customer video testimonials easily",
+    "tags": "testimonials, reviews",
+    "company": "VideoPeel"
+  },
+  {
+    "name": "Boast",
+    "domain": "boast.io",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Video testimonials and customer stories",
+    "tags": "testimonials, reviews",
+    "company": "Boast"
+  },
+  {
+    "name": "Eightify",
+    "domain": "eightify.app",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Summarize YouTube videos with AI",
+    "tags": "summarizer, youtube",
+    "company": "Eightify"
+  },
+  {
+    "name": "Summarize.tech",
+    "domain": "summarize.tech",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Get summaries of any YouTube video",
+    "tags": "summarizer, youtube",
+    "company": "Summarize.tech"
+  },
+  {
+    "name": "NoteGPT",
+    "domain": "notegpt.io",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Summarize videos and take AI notes",
+    "tags": "summarizer, notes",
+    "company": "NoteGPT"
+  },
+  {
+    "name": "TLDV",
+    "domain": "tldv.io",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Record and summarize meetings with AI",
+    "tags": "meetings, summarizer",
+    "company": "TLDV"
+  },
+  {
+    "name": "Mindgrasp",
+    "domain": "mindgrasp.ai",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Summarize videos and documents with AI",
+    "tags": "summarizer, notes",
+    "company": "Mindgrasp"
+  },
+  {
+    "name": "ScreenApp",
+    "domain": "screenapp.io",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Record screen and summarize meetings",
+    "tags": "screen-recording, summarizer",
+    "company": "ScreenApp"
+  },
+  {
+    "name": "Glasp",
+    "domain": "glasp.co",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Summarize YouTube videos and highlight text",
+    "tags": "summarizer, youtube",
+    "company": "Glasp"
+  },
+  {
+    "name": "Fireflies",
+    "domain": "fireflies.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Transcribe and summarize video meetings",
+    "tags": "meetings, transcription",
+    "company": "Fireflies"
+  },
+  {
+    "name": "Fathom",
+    "domain": "fathom.video",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Free AI meeting notes and summaries",
+    "tags": "meetings, notes",
+    "company": "Fathom"
+  },
+  {
+    "name": "MeetGeek",
+    "domain": "meetgeek.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI meeting notes and video highlights",
+    "tags": "meetings, notes",
+    "company": "MeetGeek"
+  },
+  {
+    "name": "Read AI",
+    "domain": "read.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI summaries and highlights for meetings",
+    "tags": "meetings, summarizer",
+    "company": "Read AI"
+  },
+  {
+    "name": "Grain",
+    "domain": "grain.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Record meetings and share video highlights",
+    "tags": "meetings, highlights",
+    "company": "Grain"
+  },
+  {
+    "name": "Supernormal",
+    "domain": "supernormal.com",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI meeting notes from video calls",
+    "tags": "meetings, notes",
+    "company": "Supernormal"
+  },
+  {
+    "name": "Tactiq",
+    "domain": "tactiq.io",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Transcribe meetings with AI notes and summaries",
+    "tags": "meetings, transcription",
+    "company": "Tactiq"
+  },
+  {
+    "name": "Sembly",
+    "domain": "sembly.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "AI meeting assistant with notes and tasks",
+    "tags": "meetings, notes",
+    "company": "Sembly"
+  },
+  {
+    "name": "Avoma",
+    "domain": "avoma.com",
+    "category": "Video",
+    "pricing": "Paid",
+    "description": "Meeting intelligence with AI notes and coaching",
+    "tags": "meetings, coaching",
+    "company": "Avoma"
+  },
+  {
+    "name": "Notta",
+    "domain": "notta.ai",
+    "category": "Video",
+    "pricing": "Freemium",
+    "description": "Transcribe meetings and videos with AI",
+    "tags": "transcription, meetings",
+    "company": "Notta"
+  }
+]

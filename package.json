@@ -1,0 +1,1 @@
+{"dependencies":{"@supabase/supabase-js":"2.119.2","web-push":"4.0.0"},"description":"AI Radar — static site plus the Web Push sender (api/send-push.js).","name":"ai-radar","private":true,"version":"1.0.0"}
