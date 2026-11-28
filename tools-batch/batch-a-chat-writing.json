@@ -1,0 +1,2405 @@
+[
+  {
+    "name": "Grok",
+    "domain": "grok.com",
+    "category": "Chat",
+    "pricing": "Freemium",
+    "description": "Real-time AI chat with live X data",
+    "tags": "grok, xai, chatbot",
+    "company": "xAI"
+  },
+  {
+    "name": "Mistral Le Chat",
+    "domain": "chat.mistral.ai",
+    "category": "Chat",
+    "pricing": "Freemium",
+    "description": "European AI chat with web search",
+    "tags": "mistral, chat, assistant",
+    "company": "Mistral AI"
+  },
+  {
+    "name": "Poe",
+    "domain": "poe.com",
+    "category": "Chat",
+    "pricing": "Freemium",
+    "description": "Chat with many AI models in one place",
+    "tags": "chat, models, quora",
+    "company": "Quora"
+  },
+  {
+    "name": "Pi",
+    "domain": "pi.ai",
+    "category": "Chat",
+    "pricing": "Free",
+    "description": "Friendly AI companion for everyday conversation",
+    "tags": "companion, chat, voice",
+    "company": "Inflection"
+  },
+  {
+    "name": "Character.ai",
+    "domain": "character.ai",
+    "category": "Chat",
+    "pricing": "Freemium",
+    "description": "Chat with AI characters and personas",
+    "tags": "characters, roleplay, chat",
+    "company": "Character.AI"
+  },
+  {
+    "name": "Venice AI",
+    "domain": "venice.ai",
+    "category": "Chat",
+    "pricing": "Freemium",
+    "description": "Private AI chat with no data storage",
+    "tags": "privacy, chat, uncensored",
+    "company": "Venice"
+  },
+  {
+    "name": "Duck.ai",
+    "domain": "duck.ai",
+    "category": "Chat",
+    "pricing": "Free",
+    "description": "Private AI chat from DuckDuckGo",
+    "tags": "privacy, chat, free",
+    "company": "DuckDuckGo"
+  },
+  {
+    "name": "Brave Leo",
+    "domain": "brave.com",
+    "category": "Chat",
+    "pricing": "Freemium",
+    "description": "AI assistant built into Brave browser",
+    "tags": "browser, chat, privacy",
+    "company": "Brave"
+  },
+  {
+    "name": "Felo AI",
+    "domain": "felo.ai",
+    "category": "Chat",
+    "pricing": "Freemium",
+    "description": "AI search and chat with cited answers",
+    "tags": "search, chat, research",
+    "company": "Felo"
+  },
+  {
+    "name": "Vellum",
+    "domain": "vellum.ai",
+    "category": "Chat",
+    "pricing": "Freemium",
+    "description": "Personal AI assistant with persistent memory",
+    "tags": "assistant, memory, chat",
+    "company": "Vellum"
+  },
+  {
+    "name": "Monica",
+    "domain": "monica.im",
+    "category": "Chat",
+    "pricing": "Freemium",
+    "description": "All-in-one AI assistant in your browser",
+    "tags": "assistant, chat, sidebar",
+    "company": "Monica"
+  },
+  {
+    "name": "Replika",
+    "domain": "replika.com",
+    "category": "Chat",
+    "pricing": "Freemium",
+    "description": "AI companion that learns about you",
+    "tags": "companion, chat, friend",
+    "company": "Replika"
+  },
+  {
+    "name": "Chai",
+    "domain": "chai-research.com",
+    "category": "Chat",
+    "pricing": "Freemium",
+    "description": "Swipe through chats with AI characters",
+    "tags": "characters, chat, mobile",
+    "company": "Chai"
+  },
+  {
+    "name": "Talkie",
+    "domain": "talkie-ai.com",
+    "category": "Chat",
+    "pricing": "Freemium",
+    "description": "Voice and text roleplay with AI characters",
+    "tags": "roleplay, voice, characters",
+    "company": "MiniMax"
+  },
+  {
+    "name": "Janitor AI",
+    "domain": "janitorai.com",
+    "category": "Chat",
+    "pricing": "Freemium",
+    "description": "Create and chat with custom AI characters",
+    "tags": "roleplay, characters, chat",
+    "company": "Janitor AI"
+  },
+  {
+    "name": "Kindroid",
+    "domain": "kindroid.ai",
+    "category": "Chat",
+    "pricing": "Freemium",
+    "description": "Custom AI companion with long memory",
+    "tags": "companion, memory, chat",
+    "company": "Kindroid"
+  },
+  {
+    "name": "Nomi",
+    "domain": "nomi.ai",
+    "category": "Chat",
+    "pricing": "Freemium",
+    "description": "AI companions with memory and personality",
+    "tags": "companion, chat, memory",
+    "company": "Nomi"
+  },
+  {
+    "name": "PolyBuzz",
+    "domain": "polybuzz.ai",
+    "category": "Chat",
+    "pricing": "Freemium",
+    "description": "Chat with millions of AI characters",
+    "tags": "characters, chat, roleplay",
+    "company": "PolyBuzz"
+  },
+  {
+    "name": "AI Dungeon",
+    "domain": "aidungeon.com",
+    "category": "Chat",
+    "pricing": "Freemium",
+    "description": "AI-powered text adventures and stories",
+    "tags": "adventure, stories, roleplay",
+    "company": "Latitude"
+  },
+  {
+    "name": "HakkoAI",
+    "domain": "hakko.ai",
+    "category": "Chat",
+    "pricing": "Freemium",
+    "description": "Real-time voice roleplay with AI characters",
+    "tags": "roleplay, voice, characters",
+    "company": "HakkoAI"
+  },
+  {
+    "name": "Anima",
+    "domain": "anima.ai",
+    "category": "Chat",
+    "pricing": "Freemium",
+    "description": "AI friend that chats and roleplays",
+    "tags": "companion, chat, friend",
+    "company": "Anima"
+  },
+  {
+    "name": "Kajiwoto",
+    "domain": "kajiwoto.com",
+    "category": "Chat",
+    "pricing": "Freemium",
+    "description": "Build custom AI companions and chat",
+    "tags": "companion, custom, chat",
+    "company": "Kajiwoto"
+  },
+  {
+    "name": "Botify AI",
+    "domain": "botify.ai",
+    "category": "Chat",
+    "pricing": "Freemium",
+    "description": "Chat with AI characters and friends",
+    "tags": "characters, chat, companion",
+    "company": "Botify AI"
+  },
+  {
+    "name": "Moemate",
+    "domain": "moemate.io",
+    "category": "Chat",
+    "pricing": "Freemium",
+    "description": "AI companions with voice and screen sharing",
+    "tags": "companion, voice, chat",
+    "company": "Moemate"
+  },
+  {
+    "name": "Kuki",
+    "domain": "kuki.ai",
+    "category": "Chat",
+    "pricing": "Free",
+    "description": "Award-winning AI chatbot for conversation",
+    "tags": "chatbot, chat, fun",
+    "company": "Pandorabots"
+  },
+  {
+    "name": "Cleverbot",
+    "domain": "cleverbot.com",
+    "category": "Chat",
+    "pricing": "Free",
+    "description": "Classic AI that learns from conversation",
+    "tags": "chatbot, chat, classic",
+    "company": "Cleverbot"
+  },
+  {
+    "name": "SimSimi",
+    "domain": "simsimi.com",
+    "category": "Chat",
+    "pricing": "Free",
+    "description": "Fun AI chatbot trained by its users",
+    "tags": "chatbot, fun, chat",
+    "company": "SimSimi"
+  },
+  {
+    "name": "Paradot",
+    "domain": "paradot.ai",
+    "category": "Chat",
+    "pricing": "Freemium",
+    "description": "AI companion with memory and feelings",
+    "tags": "companion, memory, chat",
+    "company": "Paradot"
+  },
+  {
+    "name": "TextSynth",
+    "domain": "textsynth.com",
+    "category": "Chat",
+    "pricing": "Free",
+    "description": "Free playground for open AI models",
+    "tags": "llm, playground, chat",
+    "company": "TextSynth"
+  },
+  {
+    "name": "OpenRouter",
+    "domain": "openrouter.ai",
+    "category": "Chat",
+    "pricing": "Free",
+    "description": "Chat with hundreds of AI models",
+    "tags": "models, chat, api",
+    "company": "OpenRouter"
+  },
+  {
+    "name": "LM Studio",
+    "domain": "lmstudio.ai",
+    "category": "Chat",
+    "pricing": "Free",
+    "description": "Run AI models locally on your computer",
+    "tags": "local, llm, offline",
+    "company": "LM Studio"
+  },
+  {
+    "name": "Jan",
+    "domain": "jan.ai",
+    "category": "Chat",
+    "pricing": "Free",
+    "description": "Open-source app for local AI chat",
+    "tags": "local, llm, opensource",
+    "company": "Jan"
+  },
+  {
+    "name": "GPT4All",
+    "domain": "gpt4all.io",
+    "category": "Chat",
+    "pricing": "Free",
+    "description": "Private local AI chat on your device",
+    "tags": "local, privacy, chat",
+    "company": "Nomic"
+  },
+  {
+    "name": "Ollama",
+    "domain": "ollama.com",
+    "category": "Chat",
+    "pricing": "Free",
+    "description": "Run large language models locally",
+    "tags": "local, llm, models",
+    "company": "Ollama"
+  },
+  {
+    "name": "TypingMind",
+    "domain": "typingmind.com",
+    "category": "Chat",
+    "pricing": "Paid",
+    "description": "Polished chat app for AI models",
+    "tags": "chat, app, models",
+    "company": "TypingMind"
+  },
+  {
+    "name": "LibreChat",
+    "domain": "librechat.ai",
+    "category": "Chat",
+    "pricing": "Free",
+    "description": "Open-source chat app for AI models",
+    "tags": "opensource, chat, models",
+    "company": "LibreChat"
+  },
+  {
+    "name": "Big-AGI",
+    "domain": "big-agi.com",
+    "category": "Chat",
+    "pricing": "Free",
+    "description": "Advanced AI chat app for power users",
+    "tags": "chat, app, models",
+    "company": "big-AGI"
+  },
+  {
+    "name": "BoltAI",
+    "domain": "boltai.com",
+    "category": "Chat",
+    "pricing": "Paid",
+    "description": "Native Mac app for AI chat",
+    "tags": "mac, chat, app",
+    "company": "BoltAI"
+  },
+  {
+    "name": "ChatHub",
+    "domain": "chathub.gg",
+    "category": "Chat",
+    "pricing": "Free",
+    "description": "Chat with several AI bots side by side",
+    "tags": "multi-model, chat, extension",
+    "company": "ChatHub"
+  },
+  {
+    "name": "Merlin AI",
+    "domain": "getmerlin.in",
+    "category": "Chat",
+    "pricing": "Freemium",
+    "description": "AI assistant for your browser and apps",
+    "tags": "assistant, browser, chat",
+    "company": "Merlin"
+  },
+  {
+    "name": "MaxAI.me",
+    "domain": "maxai.me",
+    "category": "Chat",
+    "pricing": "Freemium",
+    "description": "AI sidebar for browsing and writing",
+    "tags": "sidebar, assistant, chat",
+    "company": "MaxAI"
+  },
+  {
+    "name": "Sider",
+    "domain": "sider.ai",
+    "category": "Chat",
+    "pricing": "Freemium",
+    "description": "AI assistant in your browser sidebar",
+    "tags": "sidebar, assistant, chat",
+    "company": "Sider"
+  },
+  {
+    "name": "Harpa AI",
+    "domain": "harpa.ai",
+    "category": "Chat",
+    "pricing": "Freemium",
+    "description": "AI copilot for web pages and search",
+    "tags": "browser, assistant, chat",
+    "company": "Harpa AI"
+  },
+  {
+    "name": "TinaMind",
+    "domain": "tinamind.com",
+    "category": "Chat",
+    "pricing": "Freemium",
+    "description": "AI sidebar for chat and writing",
+    "tags": "sidebar, chat, writing",
+    "company": "TinaMind"
+  },
+  {
+    "name": "Luzia",
+    "domain": "luzia.com",
+    "category": "Chat",
+    "pricing": "Free",
+    "description": "WhatsApp AI assistant for daily tasks",
+    "tags": "whatsapp, assistant, chat",
+    "company": "Luzia"
+  },
+  {
+    "name": "Aria",
+    "domain": "opera.com",
+    "category": "Chat",
+    "pricing": "Free",
+    "description": "AI assistant built into Opera browser",
+    "tags": "browser, chat, assistant",
+    "company": "Opera"
+  },
+  {
+    "name": "My AI",
+    "domain": "snapchat.com",
+    "category": "Chat",
+    "pricing": "Free",
+    "description": "AI chatbot inside Snapchat",
+    "tags": "social, chat, assistant",
+    "company": "Snap"
+  },
+  {
+    "name": "Zapier Central",
+    "domain": "zapier.com",
+    "category": "Chat",
+    "pricing": "Freemium",
+    "description": "Workspace for building AI agents",
+    "tags": "agents, automation, chat",
+    "company": "Zapier"
+  },
+  {
+    "name": "ClickUp Brain",
+    "domain": "clickup.com",
+    "category": "Chat",
+    "pricing": "Freemium",
+    "description": "AI assistant inside ClickUp workspace",
+    "tags": "productivity, assistant, chat",
+    "company": "ClickUp"
+  },
+  {
+    "name": "Jotform AI Agents",
+    "domain": "jotform.com",
+    "category": "Chat",
+    "pricing": "Freemium",
+    "description": "Build AI agents for forms and support",
+    "tags": "agents, forms, chat",
+    "company": "Jotform"
+  },
+  {
+    "name": "ERNIE Bot",
+    "domain": "yiyan.baidu.com",
+    "category": "Chat",
+    "pricing": "Free",
+    "description": "Baidu AI chatbot for Chinese users",
+    "tags": "chatbot, chinese, baidu",
+    "company": "Baidu"
+  },
+  {
+    "name": "Doubao",
+    "domain": "doubao.com",
+    "category": "Chat",
+    "pricing": "Free",
+    "description": "ByteDance AI assistant and chatbot",
+    "tags": "chatbot, assistant, bytedance",
+    "company": "ByteDance"
+  },
+  {
+    "name": "Tongyi Qianwen",
+    "domain": "tongyi.aliyun.com",
+    "category": "Chat",
+    "pricing": "Free",
+    "description": "Alibaba AI chatbot and assistant",
+    "tags": "chatbot, assistant, alibaba",
+    "company": "Alibaba"
+  },
+  {
+    "name": "Yuanbao",
+    "domain": "yuanbao.tencent.com",
+    "category": "Chat",
+    "pricing": "Free",
+    "description": "Tencent AI chatbot and assistant",
+    "tags": "chatbot, assistant, tencent",
+    "company": "Tencent"
+  },
+  {
+    "name": "Spark",
+    "domain": "xinghuo.xfyun.cn",
+    "category": "Chat",
+    "pricing": "Free",
+    "description": "iFlytek AI chatbot for Chinese users",
+    "tags": "chatbot, chinese, voice",
+    "company": "iFlytek"
+  },
+  {
+    "name": "ChatGLM",
+    "domain": "chatglm.cn",
+    "category": "Chat",
+    "pricing": "Free",
+    "description": "Zhipu AI chatbot for everyday questions",
+    "tags": "chatbot, chinese, chat",
+    "company": "Zhipu"
+  },
+  {
+    "name": "Ecosia AI Chat",
+    "domain": "ecosia.org",
+    "category": "Chat",
+    "pricing": "Free",
+    "description": "AI chat in a tree-planting search engine",
+    "tags": "search, chat, eco",
+    "company": "Ecosia"
+  },
+  {
+    "name": "Wolfram Alpha",
+    "domain": "wolframalpha.com",
+    "category": "Chat",
+    "pricing": "Freemium",
+    "description": "Computational answers for math and facts",
+    "tags": "math, answers, research",
+    "company": "Wolfram"
+  },
+  {
+    "name": "You.com",
+    "domain": "you.com",
+    "category": "Search",
+    "pricing": "Freemium",
+    "description": "AI search with chat and cited answers",
+    "tags": "search, chat, ai",
+    "company": "You.com"
+  },
+  {
+    "name": "Brave Search",
+    "domain": "search.brave.com",
+    "category": "Search",
+    "pricing": "Free",
+    "description": "Private search with AI answer summaries",
+    "tags": "search, privacy, ai",
+    "company": "Brave"
+  },
+  {
+    "name": "Andi",
+    "domain": "andisearch.com",
+    "category": "Search",
+    "pricing": "Free",
+    "description": "AI search that answers like a chat",
+    "tags": "search, chat, answers",
+    "company": "Andi"
+  },
+  {
+    "name": "Komo",
+    "domain": "komo.ai",
+    "category": "Search",
+    "pricing": "Free",
+    "description": "Fast AI search with instant answers",
+    "tags": "search, answers, ai",
+    "company": "Komo"
+  },
+  {
+    "name": "Phind",
+    "domain": "phind.com",
+    "category": "Search",
+    "pricing": "Freemium",
+    "description": "AI search built for developers",
+    "tags": "search, code, answers",
+    "company": "Phind"
+  },
+  {
+    "name": "Exa",
+    "domain": "exa.ai",
+    "category": "Search",
+    "pricing": "Freemium",
+    "description": "AI search engine for the web",
+    "tags": "search, ai, answers",
+    "company": "Exa"
+  },
+  {
+    "name": "Genspark",
+    "domain": "genspark.ai",
+    "category": "Search",
+    "pricing": "Freemium",
+    "description": "AI search with agent-built pages",
+    "tags": "search, agents, answers",
+    "company": "Genspark"
+  },
+  {
+    "name": "Elicit",
+    "domain": "elicit.com",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "AI research assistant for academic papers",
+    "tags": "research, papers, ai",
+    "company": "Elicit"
+  },
+  {
+    "name": "Consensus",
+    "domain": "consensus.app",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "AI search over scientific research papers",
+    "tags": "research, science, papers",
+    "company": "Consensus"
+  },
+  {
+    "name": "Semantic Scholar",
+    "domain": "semanticscholar.org",
+    "category": "Research",
+    "pricing": "Free",
+    "description": "Free AI search for scientific literature",
+    "tags": "research, science, papers",
+    "company": "Allen Institute for AI"
+  },
+  {
+    "name": "Scite",
+    "domain": "scite.ai",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "See how papers cite each other",
+    "tags": "research, citations, papers",
+    "company": "Scite"
+  },
+  {
+    "name": "Litmaps",
+    "domain": "litmaps.com",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "Visual maps of research paper citations",
+    "tags": "research, citations, maps",
+    "company": "Litmaps"
+  },
+  {
+    "name": "Undermind",
+    "domain": "undermind.ai",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "AI agent for deep literature research",
+    "tags": "research, papers, agent",
+    "company": "Undermind"
+  },
+  {
+    "name": "OpenRead",
+    "domain": "openread.academy",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "AI research hub for papers and notes",
+    "tags": "research, papers, ai",
+    "company": "OpenRead"
+  },
+  {
+    "name": "Explainpaper",
+    "domain": "explainpaper.com",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "Plain-English explanations of research papers",
+    "tags": "research, papers, explain",
+    "company": "Explainpaper"
+  },
+  {
+    "name": "Humata",
+    "domain": "humata.ai",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "Ask questions about your documents",
+    "tags": "documents, qa, research",
+    "company": "Humata"
+  },
+  {
+    "name": "ChatPDF",
+    "domain": "chatpdf.com",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "Chat with any PDF document",
+    "tags": "pdf, chat, documents",
+    "company": "ChatPDF"
+  },
+  {
+    "name": "PDF.ai",
+    "domain": "pdf.ai",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "Chat with PDFs and extract answers",
+    "tags": "pdf, chat, documents",
+    "company": "PDF.ai"
+  },
+  {
+    "name": "AskYourPDF",
+    "domain": "askyourpdf.com",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "AI chat for PDFs and documents",
+    "tags": "pdf, chat, documents",
+    "company": "AskYourPDF"
+  },
+  {
+    "name": "Sharly AI",
+    "domain": "sharly.ai",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "Summarize and chat with documents",
+    "tags": "documents, summarize, chat",
+    "company": "Sharly"
+  },
+  {
+    "name": "Unriddle",
+    "domain": "unriddle.ai",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "AI research assistant for complex topics",
+    "tags": "research, documents, ai",
+    "company": "Unriddle"
+  },
+  {
+    "name": "Scholarcy",
+    "domain": "scholarcy.com",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "Turn research papers into summaries",
+    "tags": "research, summarize, papers",
+    "company": "Scholarcy"
+  },
+  {
+    "name": "Genei",
+    "domain": "genei.io",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "AI research and summarization workspace",
+    "tags": "research, summarize, papers",
+    "company": "Genei"
+  },
+  {
+    "name": "SciSpace",
+    "domain": "scispace.com",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "AI workspace for reading research papers",
+    "tags": "research, papers, writing",
+    "company": "SciSpace"
+  },
+  {
+    "name": "Wiseone",
+    "domain": "wiseone.io",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "AI reading assistant for web articles",
+    "tags": "reading, summarize, research",
+    "company": "Wiseone"
+  },
+  {
+    "name": "Glasp",
+    "domain": "glasp.co",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "Highlight and summarize web content with AI",
+    "tags": "highlights, summarize, research",
+    "company": "Glasp"
+  },
+  {
+    "name": "Recall",
+    "domain": "getrecall.ai",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "Summarize and save what you read",
+    "tags": "summarize, save, research",
+    "company": "Recall"
+  },
+  {
+    "name": "Jasper",
+    "domain": "jasper.ai",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "AI marketing writer with brand voice",
+    "tags": "marketing, copy, teams",
+    "company": "Jasper"
+  },
+  {
+    "name": "Copy.ai",
+    "domain": "copy.ai",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI copywriter for marketing and sales",
+    "tags": "copy, marketing, sales",
+    "company": "Copy.ai"
+  },
+  {
+    "name": "Writesonic",
+    "domain": "writesonic.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI writer for blogs, ads and SEO",
+    "tags": "writing, seo, blogs",
+    "company": "Writesonic"
+  },
+  {
+    "name": "Rytr",
+    "domain": "rytr.me",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Affordable AI writer for everyday content",
+    "tags": "writing, copy, affordable",
+    "company": "Rytr"
+  },
+  {
+    "name": "Anyword",
+    "domain": "anyword.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "Data-driven copy that predicts performance",
+    "tags": "copy, marketing, data",
+    "company": "Anyword"
+  },
+  {
+    "name": "GravityWrite",
+    "domain": "gravitywrite.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI writer for blogs and marketing",
+    "tags": "writing, blogs, marketing",
+    "company": "GravityWrite"
+  },
+  {
+    "name": "Hypotenuse AI",
+    "domain": "hypotenuse.ai",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "AI copy for ecommerce product pages",
+    "tags": "ecommerce, copy, products",
+    "company": "Hypotenuse AI"
+  },
+  {
+    "name": "ClosersCopy",
+    "domain": "closerscopy.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "AI copywriting with sales frameworks",
+    "tags": "copy, sales, marketing",
+    "company": "ClosersCopy"
+  },
+  {
+    "name": "NeuralText",
+    "domain": "neuraltext.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "AI copywriter with SEO keyword tools",
+    "tags": "copy, seo, keywords",
+    "company": "NeuralText"
+  },
+  {
+    "name": "Frase",
+    "domain": "frase.io",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "SEO content research and AI drafting",
+    "tags": "seo, briefs, writing",
+    "company": "Frase"
+  },
+  {
+    "name": "Surfer",
+    "domain": "surferseo.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "Optimize content to rank on Google",
+    "tags": "seo, optimize, writing",
+    "company": "Surfer"
+  },
+  {
+    "name": "Scalenut",
+    "domain": "scalenut.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "Plan clusters and draft SEO articles",
+    "tags": "seo, clusters, writing",
+    "company": "Scalenut"
+  },
+  {
+    "name": "Clearscope",
+    "domain": "clearscope.io",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "Content briefs and optimization grades",
+    "tags": "seo, briefs, optimize",
+    "company": "Clearscope"
+  },
+  {
+    "name": "NeuronWriter",
+    "domain": "neuronwriter.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "Budget SEO content editor and writer",
+    "tags": "seo, writing, optimize",
+    "company": "NeuronWriter"
+  },
+  {
+    "name": "MarketMuse",
+    "domain": "marketmuse.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Content planning and optimization platform",
+    "tags": "seo, planning, content",
+    "company": "MarketMuse"
+  },
+  {
+    "name": "KoalaWriter",
+    "domain": "koala.sh",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "One-click SEO articles from keywords",
+    "tags": "seo, articles, blogs",
+    "company": "Koala AI"
+  },
+  {
+    "name": "SEOwriting.ai",
+    "domain": "seowriting.ai",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Bulk SEO articles with images",
+    "tags": "seo, articles, bulk",
+    "company": "SEOwriting.ai"
+  },
+  {
+    "name": "Byword",
+    "domain": "byword.ai",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "Bulk AI articles for programmatic SEO",
+    "tags": "seo, bulk, articles",
+    "company": "Byword"
+  },
+  {
+    "name": "AirOps",
+    "domain": "airops.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "AI workflows for content at scale",
+    "tags": "content, workflows, seo",
+    "company": "AirOps"
+  },
+  {
+    "name": "Outrank",
+    "domain": "outrank.so",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "Hands-off daily SEO article publishing",
+    "tags": "seo, articles, autopilot",
+    "company": "Outrank"
+  },
+  {
+    "name": "HypeSuite",
+    "domain": "hypesuite.ai",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "Keyword-to-published-post SEO platform",
+    "tags": "seo, content, publish",
+    "company": "HypeSuite"
+  },
+  {
+    "name": "Okara",
+    "domain": "okara.ai",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "Strategy-led AI blog writing agent",
+    "tags": "seo, blogs, agent",
+    "company": "Okara"
+  },
+  {
+    "name": "RivalFlow",
+    "domain": "rivalflow.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "Optimize content against ranking rivals",
+    "tags": "seo, optimize, content",
+    "company": "RivalFlow"
+  },
+  {
+    "name": "ContentShake AI",
+    "domain": "semrush.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Semrush AI writer for SEO content",
+    "tags": "seo, writing, semrush",
+    "company": "Semrush"
+  },
+  {
+    "name": "HubSpot Breeze",
+    "domain": "hubspot.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI writing inside HubSpot CRM",
+    "tags": "crm, marketing, writing",
+    "company": "HubSpot"
+  },
+  {
+    "name": "Notion AI",
+    "domain": "notion.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI writing help inside Notion docs",
+    "tags": "notes, writing, docs",
+    "company": "Notion"
+  },
+  {
+    "name": "INK",
+    "domain": "inkforall.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI writer with SEO optimization",
+    "tags": "seo, writing, copy",
+    "company": "INK"
+  },
+  {
+    "name": "LongShot AI",
+    "domain": "longshot.ai",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "Fact-checked AI writer for long-form",
+    "tags": "writing, facts, longform",
+    "company": "LongShot AI"
+  },
+  {
+    "name": "AISEO",
+    "domain": "aiseo.ai",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI writer with humanizer and paraphraser",
+    "tags": "writing, paraphrase, seo",
+    "company": "AISEO"
+  },
+  {
+    "name": "Texta.ai",
+    "domain": "texta.ai",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI writer for blogs and social posts",
+    "tags": "writing, blogs, social",
+    "company": "Texta"
+  },
+  {
+    "name": "Wordplay",
+    "domain": "wordplay.ai",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "Long-form AI writer for articles",
+    "tags": "writing, longform, articles",
+    "company": "Wordplay"
+  },
+  {
+    "name": "ZimmWriter",
+    "domain": "zimmwriter.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "AI writer for SEO blog posts",
+    "tags": "seo, writing, blogs",
+    "company": "ZimmWriter"
+  },
+  {
+    "name": "Article Fiesta",
+    "domain": "articlefiesta.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "SEO articles with royalty-free images",
+    "tags": "seo, articles, images",
+    "company": "Article Fiesta"
+  },
+  {
+    "name": "Agility Writer",
+    "domain": "agilitywriter.ai",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "One-click SEO articles and outlines",
+    "tags": "seo, articles, writing",
+    "company": "Agility Writer"
+  },
+  {
+    "name": "Autoblogging.ai",
+    "domain": "autoblogging.ai",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "Auto-publish AI blogs on autopilot",
+    "tags": "seo, blogs, autopilot",
+    "company": "Autoblogging.ai"
+  },
+  {
+    "name": "ContentBot",
+    "domain": "contentbot.ai",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI writer for blogs and landing pages",
+    "tags": "writing, blogs, copy",
+    "company": "ContentBot"
+  },
+  {
+    "name": "Writecream",
+    "domain": "writecream.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI writer for emails and cold outreach",
+    "tags": "writing, emails, outreach",
+    "company": "Writecream"
+  },
+  {
+    "name": "Nichesss",
+    "domain": "nichesss.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "AI writer for niche content ideas",
+    "tags": "writing, niches, ideas",
+    "company": "Nichesss"
+  },
+  {
+    "name": "Peppertype",
+    "domain": "peppertype.ai",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI copy for ads and social media",
+    "tags": "copy, ads, social",
+    "company": "Peppertype"
+  },
+  {
+    "name": "Copysmith",
+    "domain": "copysmith.ai",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "AI copy for ecommerce and ads",
+    "tags": "ecommerce, copy, ads",
+    "company": "Copysmith"
+  },
+  {
+    "name": "Headlime",
+    "domain": "headlime.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI landing page copy in minutes",
+    "tags": "copy, landing, pages",
+    "company": "Headlime"
+  },
+  {
+    "name": "Paragraph AI",
+    "domain": "paragraphai.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI writer for paragraphs and replies",
+    "tags": "writing, paragraphs, replies",
+    "company": "Paragraph AI"
+  },
+  {
+    "name": "Kafkai",
+    "domain": "kafkai.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "AI writer trained for niche articles",
+    "tags": "writing, niches, articles",
+    "company": "Kafkai"
+  },
+  {
+    "name": "Article Forge",
+    "domain": "articleforge.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "Auto-generate full articles in one click",
+    "tags": "articles, auto, writing",
+    "company": "Article Forge"
+  },
+  {
+    "name": "Copymatic",
+    "domain": "copymatic.ai",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "AI copywriter for websites and ads",
+    "tags": "copy, websites, ads",
+    "company": "Copymatic"
+  },
+  {
+    "name": "StoryLab.ai",
+    "domain": "storylab.ai",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI writer for stories and marketing",
+    "tags": "stories, marketing, writing",
+    "company": "StoryLab"
+  },
+  {
+    "name": "Text Blaze",
+    "domain": "blaze.today",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI text snippets and templates anywhere",
+    "tags": "snippets, productivity, writing",
+    "company": "Text Blaze"
+  },
+  {
+    "name": "Magical",
+    "domain": "getmagical.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI text expander for repetitive typing",
+    "tags": "snippets, productivity, writing",
+    "company": "Magical"
+  },
+  {
+    "name": "Type",
+    "domain": "type.ai",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI-first document editor for writers",
+    "tags": "writing, editor, docs",
+    "company": "Type"
+  },
+  {
+    "name": "Lex",
+    "domain": "lex.page",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Minimal AI word processor for writers",
+    "tags": "writing, editor, docs",
+    "company": "Lex"
+  },
+  {
+    "name": "Essaybot",
+    "domain": "essaybot.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI essay writer with citation finder",
+    "tags": "essays, writing, students",
+    "company": "Essaybot"
+  },
+  {
+    "name": "EssayGenius",
+    "domain": "essaygenius.ai",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI essay writer and editor",
+    "tags": "essays, writing, students",
+    "company": "EssayGenius"
+  },
+  {
+    "name": "Good AI",
+    "domain": "goodai.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Free AI essay writer for students",
+    "tags": "essays, writing, students",
+    "company": "Good AI"
+  },
+  {
+    "name": "Textero.ai",
+    "domain": "textero.ai",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI essay writer with research tools",
+    "tags": "essays, writing, students",
+    "company": "Textero"
+  },
+  {
+    "name": "EduWriter.ai",
+    "domain": "eduwriter.ai",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI essay writer for college students",
+    "tags": "essays, writing, students",
+    "company": "EduWriter"
+  },
+  {
+    "name": "PerfectEssayWriter.ai",
+    "domain": "perfectessaywriter.ai",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI essay writer with humanizer",
+    "tags": "essays, writing, students",
+    "company": "PerfectEssayWriter"
+  },
+  {
+    "name": "MyEssayWriter.ai",
+    "domain": "myessaywriter.ai",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI essay writer and paraphraser",
+    "tags": "essays, writing, students",
+    "company": "MyEssayWriter"
+  },
+  {
+    "name": "CollegeEssay.org",
+    "domain": "collegeessay.org",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI essay writer with outline tools",
+    "tags": "essays, writing, students",
+    "company": "CollegeEssay"
+  },
+  {
+    "name": "Topic",
+    "domain": "usetopic.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "Content briefs from top-ranking pages",
+    "tags": "seo, briefs, content",
+    "company": "Topic"
+  },
+  {
+    "name": "Content Harmony",
+    "domain": "contentharmony.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "Content briefs and workflow for teams",
+    "tags": "seo, briefs, teams",
+    "company": "Content Harmony"
+  },
+  {
+    "name": "Dashword",
+    "domain": "dashword.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "Content optimization and brief builder",
+    "tags": "seo, briefs, optimize",
+    "company": "Dashword"
+  },
+  {
+    "name": "WriterZen",
+    "domain": "writerzen.net",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "Keyword research and AI content writer",
+    "tags": "seo, keywords, writing",
+    "company": "WriterZen"
+  },
+  {
+    "name": "GrowthBar",
+    "domain": "growthbarseo.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "AI writing with SEO keyword data",
+    "tags": "seo, writing, keywords",
+    "company": "GrowthBar"
+  },
+  {
+    "name": "Zupyak",
+    "domain": "zupyak.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI writer for SEO blog posts",
+    "tags": "seo, blogs, writing",
+    "company": "Zupyak"
+  },
+  {
+    "name": "Penfriend",
+    "domain": "penfriend.ai",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "SEO articles with human editing",
+    "tags": "seo, articles, editing",
+    "company": "Penfriend"
+  },
+  {
+    "name": "Journalist AI",
+    "domain": "tryjournalist.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "Auto-generate and publish SEO articles",
+    "tags": "seo, articles, autopilot",
+    "company": "Journalist AI"
+  },
+  {
+    "name": "BlogSEO AI",
+    "domain": "blogseo.ai",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "AI blog writer with auto-publishing",
+    "tags": "seo, blogs, autopilot",
+    "company": "BlogSEO AI"
+  },
+  {
+    "name": "SEO.ai",
+    "domain": "seo.ai",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI SEO writer and keyword tools",
+    "tags": "seo, writing, keywords",
+    "company": "SEO.ai"
+  },
+  {
+    "name": "Bramework",
+    "domain": "bramework.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "AI blog writer with SEO research",
+    "tags": "seo, blogs, writing",
+    "company": "Bramework"
+  },
+  {
+    "name": "Brandwell",
+    "domain": "brandwell.ai",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "AI content platform for brands",
+    "tags": "content, seo, brands",
+    "company": "Brandwell"
+  },
+  {
+    "name": "Grammarly",
+    "domain": "grammarly.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Grammar, tone and clarity writing assistant",
+    "tags": "grammar, editing, writing",
+    "company": "Grammarly"
+  },
+  {
+    "name": "QuillBot",
+    "domain": "quillbot.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Paraphraser, summarizer and grammar checker",
+    "tags": "paraphrase, summarize, grammar",
+    "company": "QuillBot"
+  },
+  {
+    "name": "Wordtune",
+    "domain": "wordtune.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Rewrite sentences in the right tone",
+    "tags": "rewrite, tone, editing",
+    "company": "Wordtune"
+  },
+  {
+    "name": "ProWritingAid",
+    "domain": "prowritingaid.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "In-depth style reports for long-form writing",
+    "tags": "style, editing, fiction",
+    "company": "ProWritingAid"
+  },
+  {
+    "name": "LanguageTool",
+    "domain": "languagetool.org",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Grammar checker in 30+ languages",
+    "tags": "grammar, multilingual, editing",
+    "company": "LanguageTool"
+  },
+  {
+    "name": "Hemingway Editor",
+    "domain": "hemingwayapp.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Make writing bold, clear and simple",
+    "tags": "readability, editing, style",
+    "company": "Hemingway"
+  },
+  {
+    "name": "Ginger",
+    "domain": "gingersoftware.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Grammar checker with translation tools",
+    "tags": "grammar, translation, esl",
+    "company": "Ginger"
+  },
+  {
+    "name": "Sapling",
+    "domain": "sapling.ai",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI writing assistant for support teams",
+    "tags": "grammar, support, writing",
+    "company": "Sapling"
+  },
+  {
+    "name": "TextCortex",
+    "domain": "textcortex.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI writing and paraphrasing in 25+ languages",
+    "tags": "writing, paraphrase, multilingual",
+    "company": "TextCortex"
+  },
+  {
+    "name": "Compose AI",
+    "domain": "compose.ai",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Autocomplete and rewrite in any textbox",
+    "tags": "autocomplete, rewrite, extension",
+    "company": "Compose AI"
+  },
+  {
+    "name": "SlickWrite",
+    "domain": "slickwrite.com",
+    "category": "Writing",
+    "pricing": "Free",
+    "description": "Free grammar and style checker",
+    "tags": "grammar, style, free",
+    "company": "SlickWrite"
+  },
+  {
+    "name": "WhiteSmoke",
+    "domain": "whitesmoke.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "Grammar checker with translator and templates",
+    "tags": "grammar, translation, editing",
+    "company": "WhiteSmoke"
+  },
+  {
+    "name": "Scribens",
+    "domain": "scribens.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Free grammar checker with corrections",
+    "tags": "grammar, editing, free",
+    "company": "Scribens"
+  },
+  {
+    "name": "Writer",
+    "domain": "writer.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "AI writing with brand voice controls",
+    "tags": "writing, brand, teams",
+    "company": "Writer"
+  },
+  {
+    "name": "Undetectable AI",
+    "domain": "undetectable.ai",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Humanize AI text and check detection",
+    "tags": "humanizer, ai-detect, writing",
+    "company": "Undetectable AI"
+  },
+  {
+    "name": "Wordvice AI",
+    "domain": "wordvice.ai",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI proofreader for students and researchers",
+    "tags": "proofreading, academic, esl",
+    "company": "Wordvice AI"
+  },
+  {
+    "name": "Revise",
+    "domain": "revise.io",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Whole-document AI proofreading with tracked changes",
+    "tags": "proofreading, editing, docs",
+    "company": "Revise"
+  },
+  {
+    "name": "Paraphraser.io",
+    "domain": "paraphraser.io",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Free AI paraphraser with multiple modes",
+    "tags": "paraphrase, rewrite, free",
+    "company": "Paraphraser.io"
+  },
+  {
+    "name": "WordAi",
+    "domain": "wordai.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "Bulk article rewriting with AI",
+    "tags": "rewrite, seo, bulk",
+    "company": "WordAi"
+  },
+  {
+    "name": "Spin Rewriter",
+    "domain": "spinrewriter.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "ENL article spinner for SEO content",
+    "tags": "rewrite, seo, spinner",
+    "company": "Spin Rewriter"
+  },
+  {
+    "name": "Chimp Rewriter",
+    "domain": "chimprewriter.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "Article rewriter with AI and thesaurus",
+    "tags": "rewrite, spinner, seo",
+    "company": "Chimp Rewriter"
+  },
+  {
+    "name": "CleverSpinner",
+    "domain": "cleverspinner.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "Cloud article spinner with AI rewriting",
+    "tags": "rewrite, spinner, seo",
+    "company": "CleverSpinner"
+  },
+  {
+    "name": "SpinnerChief",
+    "domain": "spinnerchief.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Article spinner for teams and SEO",
+    "tags": "rewrite, spinner, seo",
+    "company": "SpinnerChief"
+  },
+  {
+    "name": "Prepostseo",
+    "domain": "prepostseo.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Article rewriter and SEO tools suite",
+    "tags": "rewrite, seo, tools",
+    "company": "Prepostseo"
+  },
+  {
+    "name": "SmallSEOTools",
+    "domain": "smallseotools.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Free paraphraser and SEO tools",
+    "tags": "paraphrase, seo, tools",
+    "company": "SmallSEOTools"
+  },
+  {
+    "name": "SEO Magnifier",
+    "domain": "seomagnifier.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Free article rewriter and SEO tools",
+    "tags": "rewrite, seo, tools",
+    "company": "SEO Magnifier"
+  },
+  {
+    "name": "Rewriter.tools",
+    "domain": "rewriter.tools",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Free article spinner and paraphraser",
+    "tags": "rewrite, spinner, free",
+    "company": "Rewriter.tools"
+  },
+  {
+    "name": "Spinbot",
+    "domain": "spinbot.com",
+    "category": "Writing",
+    "pricing": "Free",
+    "description": "Free one-click text spinner",
+    "tags": "spinner, rewrite, free",
+    "company": "Spinbot"
+  },
+  {
+    "name": "Paraphrase Online",
+    "domain": "paraphrase-online.com",
+    "category": "Writing",
+    "pricing": "Free",
+    "description": "Free sentence rewriter with no limits",
+    "tags": "paraphrase, rewrite, free",
+    "company": "Paraphrase Online"
+  },
+  {
+    "name": "Smodin",
+    "domain": "smodin.io",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Paragraph rewriter and plagiarism checker",
+    "tags": "rewrite, plagiarism, writing",
+    "company": "Smodin"
+  },
+  {
+    "name": "Rewritify",
+    "domain": "rewritify.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Humanize AI drafts to sound natural",
+    "tags": "humanizer, rewrite, writing",
+    "company": "Rewritify"
+  },
+  {
+    "name": "HIX.AI",
+    "domain": "hix.ai",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI writer, paraphraser and chatbot suite",
+    "tags": "writing, paraphrase, chat",
+    "company": "HIX.AI"
+  },
+  {
+    "name": "Ref-N-Write",
+    "domain": "ref-n-write.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "Academic paraphrasing for researchers",
+    "tags": "academic, paraphrase, research",
+    "company": "Ref-N-Write"
+  },
+  {
+    "name": "Editpad",
+    "domain": "editpad.org",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Online text editor with AI tools",
+    "tags": "editor, paraphrase, summarize",
+    "company": "Editpad"
+  },
+  {
+    "name": "DupliChecker",
+    "domain": "duplichecker.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Plagiarism checker and paraphrasing tools",
+    "tags": "plagiarism, paraphrase, seo",
+    "company": "DupliChecker"
+  },
+  {
+    "name": "Jenni AI",
+    "domain": "jenni.ai",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Draft essays with inline citations",
+    "tags": "academic, citations, writing",
+    "company": "Jenni AI"
+  },
+  {
+    "name": "Paperpal",
+    "domain": "paperpal.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Academic editing for papers and theses",
+    "tags": "academic, editing, papers",
+    "company": "Paperpal"
+  },
+  {
+    "name": "Writefull",
+    "domain": "writefull.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Academic language feedback for researchers",
+    "tags": "academic, latex, editing",
+    "company": "Writefull"
+  },
+  {
+    "name": "Trinka",
+    "domain": "trinka.ai",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Grammar checks for academic and technical writing",
+    "tags": "academic, grammar, technical",
+    "company": "Trinka"
+  },
+  {
+    "name": "Yomu AI",
+    "domain": "yomu.ai",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Student writing workspace with AI feedback",
+    "tags": "academic, students, writing",
+    "company": "Yomu AI"
+  },
+  {
+    "name": "Aithor",
+    "domain": "aithor.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Essay writing with references and outlines",
+    "tags": "essays, references, academic",
+    "company": "Aithor"
+  },
+  {
+    "name": "Scribbr",
+    "domain": "scribbr.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Paraphrasing and citation tools for students",
+    "tags": "academic, paraphrase, citations",
+    "company": "Scribbr"
+  },
+  {
+    "name": "Sudowrite",
+    "domain": "sudowrite.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "AI co-writer for fiction and novels",
+    "tags": "fiction, novels, writing",
+    "company": "Sudowrite"
+  },
+  {
+    "name": "NovelAI",
+    "domain": "novelai.net",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "Private AI storytelling and art",
+    "tags": "fiction, stories, privacy",
+    "company": "NovelAI"
+  },
+  {
+    "name": "NovelCrafter",
+    "domain": "novelcrafter.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "Story bible for series novelists",
+    "tags": "fiction, novels, planning",
+    "company": "NovelCrafter"
+  },
+  {
+    "name": "Squibler",
+    "domain": "squibler.io",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Generate and revise full-length books",
+    "tags": "books, novels, writing",
+    "company": "Squibler"
+  },
+  {
+    "name": "Plot Factory",
+    "domain": "plotfactory.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Plan and organize novels and universes",
+    "tags": "fiction, planning, novels",
+    "company": "Plot Factory"
+  },
+  {
+    "name": "DreamGen",
+    "domain": "dreamgen.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Interactive stories and world-building",
+    "tags": "stories, roleplay, fiction",
+    "company": "DreamGen"
+  },
+  {
+    "name": "Perchance",
+    "domain": "perchance.org",
+    "category": "Writing",
+    "pricing": "Free",
+    "description": "Free AI story generator, no sign-up",
+    "tags": "stories, free, generator",
+    "company": "Perchance"
+  },
+  {
+    "name": "Talefy",
+    "domain": "talefy.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Illustrated AI stories and tales",
+    "tags": "stories, illustrated, fiction",
+    "company": "Talefy"
+  },
+  {
+    "name": "Raptor Write",
+    "domain": "raptorwrite.com",
+    "category": "Writing",
+    "pricing": "Free",
+    "description": "Free prompt-driven AI story drafting",
+    "tags": "stories, free, fiction",
+    "company": "Raptor Write"
+  },
+  {
+    "name": "Toolsaday",
+    "domain": "toolsaday.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Quick AI stories and writing tools",
+    "tags": "stories, writing, tools",
+    "company": "Toolsaday"
+  },
+  {
+    "name": "Plottr",
+    "domain": "plottr.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "Visual plotting software for novelists",
+    "tags": "fiction, plotting, novels",
+    "company": "Plottr"
+  },
+  {
+    "name": "AutoCrit",
+    "domain": "autocrit.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "Editing software for fiction writers",
+    "tags": "fiction, editing, novels",
+    "company": "AutoCrit"
+  },
+  {
+    "name": "Fictionary",
+    "domain": "fictionary.co",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Story editing and manuscript analysis",
+    "tags": "fiction, editing, manuscripts",
+    "company": "Fictionary"
+  },
+  {
+    "name": "Subtxt",
+    "domain": "subtxt.app",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "AI story structure and development",
+    "tags": "fiction, structure, writing",
+    "company": "Subtxt"
+  },
+  {
+    "name": "LivingWriter",
+    "domain": "livingwriter.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Novel writing app with story templates",
+    "tags": "novels, writing, fiction",
+    "company": "LivingWriter"
+  },
+  {
+    "name": "Novlr",
+    "domain": "novlr.org",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Simple novel writing app for authors",
+    "tags": "novels, writing, fiction",
+    "company": "Novlr"
+  },
+  {
+    "name": "Reedsy",
+    "domain": "reedsy.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Book writing and publishing platform",
+    "tags": "books, writing, publishing",
+    "company": "Reedsy"
+  },
+  {
+    "name": "Campfire",
+    "domain": "campfirewriting.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Worldbuilding and writing for storytellers",
+    "tags": "worldbuilding, fiction, writing",
+    "company": "Campfire"
+  },
+  {
+    "name": "World Anvil",
+    "domain": "worldanvil.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Worldbuilding wiki for writers and GMs",
+    "tags": "worldbuilding, fiction, maps",
+    "company": "World Anvil"
+  },
+  {
+    "name": "Notebook.ai",
+    "domain": "notebook.ai",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Worldbuilding notebook for writers",
+    "tags": "worldbuilding, notes, fiction",
+    "company": "Notebook.ai"
+  },
+  {
+    "name": "Fantasy Name Generators",
+    "domain": "fantasynamegenerators.com",
+    "category": "Writing",
+    "pricing": "Free",
+    "description": "Name generator for characters and places",
+    "tags": "names, fiction, generator",
+    "company": "Fantasy Name Generators"
+  },
+  {
+    "name": "Dabble",
+    "domain": "dabblewriter.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "Novel writing software with plot tools",
+    "tags": "novels, writing, plotting",
+    "company": "Dabble"
+  },
+  {
+    "name": "TLDR This",
+    "domain": "tldrthis.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Summarize articles and web pages fast",
+    "tags": "summarize, articles, web",
+    "company": "TLDR This"
+  },
+  {
+    "name": "Resoomer",
+    "domain": "resoomer.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Free text summarizer for long articles",
+    "tags": "summarize, text, free",
+    "company": "Resoomer"
+  },
+  {
+    "name": "Get Digest",
+    "domain": "getdigest.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Summaries from URLs, PDFs and text",
+    "tags": "summarize, pdf, articles",
+    "company": "Get Digest"
+  },
+  {
+    "name": "SummaryGenerator.io",
+    "domain": "summarygenerator.io",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "One-click summaries in many languages",
+    "tags": "summarize, text, free",
+    "company": "SummaryGenerator.io"
+  },
+  {
+    "name": "SummarizingTool",
+    "domain": "summarizingtool.io",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Summarize long texts while keeping meaning",
+    "tags": "summarize, text, ai",
+    "company": "SummarizingTool"
+  },
+  {
+    "name": "Summarizer.org",
+    "domain": "summarizer.org",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "Summaries with adjustable output length",
+    "tags": "summarize, text, length",
+    "company": "Summarizer.org"
+  },
+  {
+    "name": "Summarify.me",
+    "domain": "summarify.me",
+    "category": "Writing",
+    "pricing": "Free",
+    "description": "Summarize blogs, PDFs, sites and videos",
+    "tags": "summarize, pdf, web",
+    "company": "Summarify.me"
+  },
+  {
+    "name": "RewordingTool.io",
+    "domain": "rewordingtool.io",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Summarizer and rewriter for articles",
+    "tags": "summarize, rewrite, articles",
+    "company": "RewordingTool.io"
+  },
+  {
+    "name": "PlagiarismDetector.net",
+    "domain": "plagiarismdetector.net",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Free summary maker and plagiarism checks",
+    "tags": "summarize, plagiarism, free",
+    "company": "PlagiarismDetector.net"
+  },
+  {
+    "name": "Gimme Summary AI",
+    "domain": "gimmesummary.ai",
+    "category": "Writing",
+    "pricing": "Free",
+    "description": "One-click article summaries in Chrome",
+    "tags": "summarize, articles, extension",
+    "company": "Gimme Summary AI"
+  },
+  {
+    "name": "NoteGPT",
+    "domain": "notegpt.io",
+    "category": "Writing",
+    "pricing": "Free",
+    "description": "Summarize notes, images and videos",
+    "tags": "summarize, notes, study",
+    "company": "NoteGPT"
+  },
+  {
+    "name": "Parafrasist",
+    "domain": "parafrasist.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Summarize documents and books in 8 languages",
+    "tags": "summarize, documents, multilingual",
+    "company": "Parafrasist"
+  },
+  {
+    "name": "SMMRY",
+    "domain": "smmry.com",
+    "category": "Writing",
+    "pricing": "Free",
+    "description": "Simple free text summarizer",
+    "tags": "summarize, text, free",
+    "company": "SMMRY"
+  },
+  {
+    "name": "DeepL",
+    "domain": "deepl.com",
+    "category": "Translation",
+    "pricing": "Freemium",
+    "description": "Natural-sounding translation in 30+ languages",
+    "tags": "translate, documents, accurate",
+    "company": "DeepL"
+  },
+  {
+    "name": "Google Translate",
+    "domain": "translate.google.com",
+    "category": "Translation",
+    "pricing": "Free",
+    "description": "Free translation in 130+ languages",
+    "tags": "translate, free, languages",
+    "company": "Google"
+  },
+  {
+    "name": "Microsoft Translator",
+    "domain": "translator.microsoft.com",
+    "category": "Translation",
+    "pricing": "Free",
+    "description": "Free text and speech translation",
+    "tags": "translate, free, speech",
+    "company": "Microsoft"
+  },
+  {
+    "name": "Lara Translate",
+    "domain": "laratranslate.com",
+    "category": "Translation",
+    "pricing": "Freemium",
+    "description": "AI translation with style control",
+    "tags": "translate, documents, privacy",
+    "company": "Lara Translate"
+  },
+  {
+    "name": "SYSTRAN",
+    "domain": "systran.net",
+    "category": "Translation",
+    "pricing": "Freemium",
+    "description": "Enterprise translation for regulated industries",
+    "tags": "translate, enterprise, secure",
+    "company": "SYSTRAN"
+  },
+  {
+    "name": "iTranslate",
+    "domain": "itranslate.com",
+    "category": "Translation",
+    "pricing": "Freemium",
+    "description": "Translate text, voice and camera",
+    "tags": "translate, voice, camera",
+    "company": "iTranslate"
+  },
+  {
+    "name": "JotMe",
+    "domain": "jotme.io",
+    "category": "Translation",
+    "pricing": "Freemium",
+    "description": "Translate text, files, audio and video",
+    "tags": "translate, files, audio",
+    "company": "JotMe"
+  },
+  {
+    "name": "MachineTranslation.com",
+    "domain": "machinetranslation.com",
+    "category": "Translation",
+    "pricing": "Freemium",
+    "description": "Compare translations from many AI engines",
+    "tags": "translate, compare, engines",
+    "company": "MachineTranslation.com"
+  },
+  {
+    "name": "Pairaphrase",
+    "domain": "pairaphrase.com",
+    "category": "Translation",
+    "pricing": "Paid",
+    "description": "Translation management for business teams",
+    "tags": "translate, teams, business",
+    "company": "Pairaphrase"
+  },
+  {
+    "name": "Smartling",
+    "domain": "smartling.com",
+    "category": "Translation",
+    "pricing": "Paid",
+    "description": "Enterprise localization and translation platform",
+    "tags": "translate, localization, enterprise",
+    "company": "Smartling"
+  },
+  {
+    "name": "Lokalise",
+    "domain": "lokalise.com",
+    "category": "Translation",
+    "pricing": "Paid",
+    "description": "Localization platform for product teams",
+    "tags": "translate, localization, dev",
+    "company": "Lokalise"
+  },
+  {
+    "name": "Phrase",
+    "domain": "phrase.com",
+    "category": "Translation",
+    "pricing": "Paid",
+    "description": "Translation management for global teams",
+    "tags": "translate, localization, teams",
+    "company": "Phrase"
+  },
+  {
+    "name": "Crowdin",
+    "domain": "crowdin.com",
+    "category": "Translation",
+    "pricing": "Freemium",
+    "description": "Crowdsourced localization for products",
+    "tags": "translate, localization, community",
+    "company": "Crowdin"
+  },
+  {
+    "name": "Smartcat",
+    "domain": "smartcat.com",
+    "category": "Translation",
+    "pricing": "Freemium",
+    "description": "AI translation platform for businesses",
+    "tags": "translate, localization, business",
+    "company": "Smartcat"
+  },
+  {
+    "name": "memoQ",
+    "domain": "memoq.com",
+    "category": "Translation",
+    "pricing": "Paid",
+    "description": "Translation management for professionals",
+    "tags": "translate, cat, professionals",
+    "company": "memoQ"
+  },
+  {
+    "name": "Yandex Translate",
+    "domain": "translate.yandex.com",
+    "category": "Translation",
+    "pricing": "Free",
+    "description": "Free translation in 100+ languages",
+    "tags": "translate, free, languages",
+    "company": "Yandex"
+  },
+  {
+    "name": "Papago",
+    "domain": "papago.naver.com",
+    "category": "Translation",
+    "pricing": "Free",
+    "description": "Naver translation for Asian languages",
+    "tags": "translate, asian, free",
+    "company": "Naver"
+  },
+  {
+    "name": "Reverso",
+    "domain": "reverso.net",
+    "category": "Translation",
+    "pricing": "Freemium",
+    "description": "Translation with context examples",
+    "tags": "translate, context, dictionary",
+    "company": "Reverso"
+  },
+  {
+    "name": "Linguee",
+    "domain": "linguee.com",
+    "category": "Translation",
+    "pricing": "Free",
+    "description": "Dictionary with translated example sentences",
+    "tags": "translate, dictionary, examples",
+    "company": "DeepL"
+  },
+  {
+    "name": "PROMT",
+    "domain": "promt.com",
+    "category": "Translation",
+    "pricing": "Freemium",
+    "description": "Translation with offline and business options",
+    "tags": "translate, offline, business",
+    "company": "PROMT"
+  },
+  {
+    "name": "Mate Translate",
+    "domain": "matetranslate.com",
+    "category": "Translation",
+    "pricing": "Freemium",
+    "description": "Translate text and web pages instantly",
+    "tags": "translate, browser, web",
+    "company": "Mate Translate"
+  },
+  {
+    "name": "Translate.com",
+    "domain": "translate.com",
+    "category": "Translation",
+    "pricing": "Freemium",
+    "description": "Human and machine translation services",
+    "tags": "translate, human, machine",
+    "company": "Translate.com"
+  },
+  {
+    "name": "Lavender",
+    "domain": "lavender.ai",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "AI email coach for better replies",
+    "tags": "email, sales, coach",
+    "company": "Lavender"
+  },
+  {
+    "name": "Mailbutler",
+    "domain": "mailbutler.io",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI writing help across email clients",
+    "tags": "email, writing, productivity",
+    "company": "Mailbutler"
+  },
+  {
+    "name": "Ellie",
+    "domain": "tryellie.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI email replies that sound like you",
+    "tags": "email, replies, writing",
+    "company": "Ellie"
+  },
+  {
+    "name": "Scribbly",
+    "domain": "scribbly.ai",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI email writer for busy professionals",
+    "tags": "email, writing, gmail",
+    "company": "Scribbly"
+  },
+  {
+    "name": "superReply",
+    "domain": "superreply.co",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Fast AI replies for support and sales",
+    "tags": "email, replies, support",
+    "company": "superReply"
+  },
+  {
+    "name": "Ghostwrite",
+    "domain": "ghostwrite.ai",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Draft emails inside Gmail with AI",
+    "tags": "email, gmail, drafting",
+    "company": "Ghostwrite"
+  },
+  {
+    "name": "Respondable",
+    "domain": "respondable.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Real-time feedback on email tone",
+    "tags": "email, tone, writing",
+    "company": "Boomerang"
+  },
+  {
+    "name": "AImReply",
+    "domain": "aimreply.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "Personalized AI email replies fast",
+    "tags": "email, replies, ai",
+    "company": "AImReply"
+  },
+  {
+    "name": "Flowrite",
+    "domain": "flowrite.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "Turn bullet points into polished emails",
+    "tags": "email, writing, productivity",
+    "company": "Flowrite"
+  },
+  {
+    "name": "HyperWrite",
+    "domain": "hyperwriteai.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI writing assistant for emails and docs",
+    "tags": "email, writing, assistant",
+    "company": "HyperWrite"
+  },
+  {
+    "name": "Shortwave",
+    "domain": "shortwave.com",
+    "category": "Writing",
+    "pricing": "Freemium",
+    "description": "AI-powered email client with summaries",
+    "tags": "email, inbox, ai",
+    "company": "Shortwave"
+  },
+  {
+    "name": "Superhuman",
+    "domain": "superhuman.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "Fast email client with AI writing",
+    "tags": "email, productivity, ai",
+    "company": "Superhuman"
+  },
+  {
+    "name": "Fyxer AI",
+    "domain": "fyxer.com",
+    "category": "Writing",
+    "pricing": "Paid",
+    "description": "AI executive assistant for your inbox",
+    "tags": "email, assistant, inbox",
+    "company": "Fyxer AI"
+  }
+]

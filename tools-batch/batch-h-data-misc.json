@@ -1,0 +1,1892 @@
+[
+  {
+    "name": "Julius AI",
+    "domain": "julius.ai",
+    "category": "Data",
+    "pricing": "Freemium",
+    "description": "Chat with spreadsheets and get charts instantly",
+    "tags": "data-analysis, spreadsheets, charts",
+    "company": "Julius AI"
+  },
+  {
+    "name": "Powerdrill AI",
+    "domain": "powerdrill.ai",
+    "category": "Data",
+    "pricing": "Freemium",
+    "description": "Ask questions across PDFs, sheets and datasets",
+    "tags": "data-analysis, documents, ai-agent",
+    "company": "Powerdrill"
+  },
+  {
+    "name": "Hex",
+    "domain": "hex.tech",
+    "category": "Data",
+    "pricing": "Freemium",
+    "description": "Collaborative notebooks with AI for data teams",
+    "tags": "notebooks, sql, python",
+    "company": "Hex"
+  },
+  {
+    "name": "Deepnote",
+    "domain": "deepnote.com",
+    "category": "Data",
+    "pricing": "Freemium",
+    "description": "Collaborative data notebooks with AI copilot",
+    "tags": "notebooks, collaboration, ai-copilot",
+    "company": "Deepnote"
+  },
+  {
+    "name": "Akkio",
+    "domain": "akkio.com",
+    "category": "Data",
+    "pricing": "Paid",
+    "description": "No-code predictive modeling and forecasting tool",
+    "tags": "predictive, forecasting, automl",
+    "company": "Akkio"
+  },
+  {
+    "name": "Coefficient",
+    "domain": "coefficient.io",
+    "category": "Data",
+    "pricing": "Freemium",
+    "description": "Live business data inside Google Sheets and Excel",
+    "tags": "spreadsheets, live-data, crm",
+    "company": "Coefficient"
+  },
+  {
+    "name": "Tableau",
+    "domain": "tableau.com",
+    "category": "Data",
+    "pricing": "Paid",
+    "description": "Enterprise dashboards with AI insights and predictions",
+    "tags": "dashboards, visualization, bi",
+    "company": "Salesforce"
+  },
+  {
+    "name": "ThoughtSpot",
+    "domain": "thoughtspot.com",
+    "category": "Data",
+    "pricing": "Paid",
+    "description": "Search your data in plain English with AI",
+    "tags": "bi, search, analytics",
+    "company": "ThoughtSpot"
+  },
+  {
+    "name": "Power BI",
+    "domain": "powerbi.microsoft.com",
+    "category": "Data",
+    "pricing": "Freemium",
+    "description": "Microsoft dashboards with AI Copilot summaries",
+    "tags": "dashboards, microsoft, bi",
+    "company": "Microsoft"
+  },
+  {
+    "name": "Databricks",
+    "domain": "databricks.com",
+    "category": "Data",
+    "pricing": "Paid",
+    "description": "Lakehouse platform for data and machine learning",
+    "tags": "lakehouse, ml, big-data",
+    "company": "Databricks"
+  },
+  {
+    "name": "Dataiku",
+    "domain": "dataiku.com",
+    "category": "Data",
+    "pricing": "Freemium",
+    "description": "Collaborative platform for data prep and AI",
+    "tags": "data-science, collaboration, mlops",
+    "company": "Dataiku"
+  },
+  {
+    "name": "Alteryx",
+    "domain": "alteryx.com",
+    "category": "Data",
+    "pricing": "Paid",
+    "description": "Drag-and-drop analytics and predictive workflows",
+    "tags": "analytics, etl, predictive",
+    "company": "Alteryx"
+  },
+  {
+    "name": "KNIME",
+    "domain": "knime.com",
+    "category": "Data",
+    "pricing": "Free",
+    "description": "Free visual workflows for data science and ML",
+    "tags": "visual, open-source, ml",
+    "company": "KNIME"
+  },
+  {
+    "name": "DataRobot",
+    "domain": "datarobot.com",
+    "category": "Data",
+    "pricing": "Paid",
+    "description": "Enterprise AutoML with model governance built in",
+    "tags": "automl, enterprise, mlops",
+    "company": "DataRobot"
+  },
+  {
+    "name": "H2O.ai",
+    "domain": "h2o.ai",
+    "category": "Data",
+    "pricing": "Freemium",
+    "description": "Open-source AutoML and agentic AI platform",
+    "tags": "automl, open-source, ai-agents",
+    "company": "H2O.ai"
+  },
+  {
+    "name": "Altair AI Studio",
+    "domain": "altair.com",
+    "category": "Data",
+    "pricing": "Freemium",
+    "description": "Visual machine learning studio, formerly RapidMiner",
+    "tags": "visual-ml, automl, analytics",
+    "company": "Altair"
+  },
+  {
+    "name": "Kaggle",
+    "domain": "kaggle.com",
+    "category": "Data",
+    "pricing": "Free",
+    "description": "Free datasets, notebooks and ML competitions",
+    "tags": "datasets, notebooks, competitions",
+    "company": "Google"
+  },
+  {
+    "name": "Polymer",
+    "domain": "polymer-search.com",
+    "category": "Data",
+    "pricing": "Freemium",
+    "description": "Turns spreadsheets into interactive AI dashboards",
+    "tags": "dashboards, spreadsheets, ai",
+    "company": "Polymer"
+  },
+  {
+    "name": "Elicit",
+    "domain": "elicit.com",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "Finds papers and extracts data for reviews",
+    "tags": "literature-review, papers, extraction",
+    "company": "Elicit"
+  },
+  {
+    "name": "Consensus",
+    "domain": "consensus.app",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "Evidence-based answers from peer-reviewed papers",
+    "tags": "papers, evidence, search",
+    "company": "Consensus"
+  },
+  {
+    "name": "Semantic Scholar",
+    "domain": "semanticscholar.org",
+    "category": "Research",
+    "pricing": "Free",
+    "description": "Free AI search across 200M academic papers",
+    "tags": "papers, search, citations",
+    "company": "Allen Institute for AI"
+  },
+  {
+    "name": "Connected Papers",
+    "domain": "connectedpapers.com",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "Visual graph of papers similar to one seed",
+    "tags": "citation-graph, discovery, papers",
+    "company": "Connected Papers"
+  },
+  {
+    "name": "Litmaps",
+    "domain": "litmaps.com",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "Maps citation networks and tracks new papers",
+    "tags": "citation-maps, alerts, papers",
+    "company": "Litmaps"
+  },
+  {
+    "name": "Research Rabbit",
+    "domain": "researchrabbit.ai",
+    "category": "Research",
+    "pricing": "Free",
+    "description": "Spotify-like discovery for academic papers",
+    "tags": "discovery, papers, collections",
+    "company": "Research Rabbit"
+  },
+  {
+    "name": "scite",
+    "domain": "scite.ai",
+    "category": "Research",
+    "pricing": "Paid",
+    "description": "Shows if papers were supported or contradicted",
+    "tags": "citations, verification, papers",
+    "company": "scite"
+  },
+  {
+    "name": "SciSpace",
+    "domain": "scispace.com",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "Read, explain and chat with research papers",
+    "tags": "paper-reading, pdf-chat, writing",
+    "company": "SciSpace"
+  },
+  {
+    "name": "Scholarcy",
+    "domain": "scholarcy.com",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "Summarizes papers into structured flashcards",
+    "tags": "summaries, papers, flashcards",
+    "company": "Scholarcy"
+  },
+  {
+    "name": "Paperpal",
+    "domain": "paperpal.com",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "Academic editing and journal readiness checks",
+    "tags": "academic-writing, editing, publishing",
+    "company": "Cactus Communications"
+  },
+  {
+    "name": "R Discovery",
+    "domain": "rdiscovery.com",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "AI literature search and reading recommendations",
+    "tags": "literature-search, papers, discovery",
+    "company": "Cactus Communications"
+  },
+  {
+    "name": "Undermind",
+    "domain": "undermind.ai",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "Deep, slow literature search for hard questions",
+    "tags": "literature-search, deep-research, papers",
+    "company": "Undermind"
+  },
+  {
+    "name": "Paperguide",
+    "domain": "paperguide.ai",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "AI research assistant for literature reviews",
+    "tags": "literature-review, papers, ai-assistant",
+    "company": "Paperguide"
+  },
+  {
+    "name": "ChatPDF",
+    "domain": "chatpdf.com",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "Chat with any PDF and get cited answers",
+    "tags": "pdf-chat, documents, qa",
+    "company": "ChatPDF"
+  },
+  {
+    "name": "Explainpaper",
+    "domain": "explainpaper.com",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "Explains dense research papers in plain words",
+    "tags": "paper-explainer, reading, students",
+    "company": "Explainpaper"
+  },
+  {
+    "name": "Humata",
+    "domain": "humata.ai",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "Ask questions across your documents and papers",
+    "tags": "document-qa, pdf-chat, research",
+    "company": "Humata"
+  },
+  {
+    "name": "Zotero",
+    "domain": "zotero.org",
+    "category": "Research",
+    "pricing": "Free",
+    "description": "Free reference manager for research libraries",
+    "tags": "references, citations, library",
+    "company": "Zotero"
+  },
+  {
+    "name": "Mendeley",
+    "domain": "mendeley.com",
+    "category": "Research",
+    "pricing": "Free",
+    "description": "Reference manager with PDF reader and groups",
+    "tags": "references, pdf-reader, collaboration",
+    "company": "Elsevier"
+  },
+  {
+    "name": "EndNote",
+    "domain": "endnote.com",
+    "category": "Research",
+    "pricing": "Paid",
+    "description": "Reference manager for large research libraries",
+    "tags": "references, citations, library",
+    "company": "Clarivate"
+  },
+  {
+    "name": "Dimensions",
+    "domain": "dimensions.ai",
+    "category": "Research",
+    "pricing": "Freemium",
+    "description": "Linked research database of papers and grants",
+    "tags": "research-database, grants, analytics",
+    "company": "Digital Science"
+  },
+  {
+    "name": "OpenAlex",
+    "domain": "openalex.org",
+    "category": "Research",
+    "pricing": "Free",
+    "description": "Free open catalog of scholarly works and authors",
+    "tags": "open-data, papers, api",
+    "company": "OpenAlex"
+  },
+  {
+    "name": "CORE",
+    "domain": "core.ac.uk",
+    "category": "Research",
+    "pricing": "Free",
+    "description": "Free access to millions of open-access papers",
+    "tags": "open-access, papers, search",
+    "company": "CORE"
+  },
+  {
+    "name": "Inciteful",
+    "domain": "inciteful.xyz",
+    "category": "Research",
+    "pricing": "Free",
+    "description": "Citation graphs to find important related papers",
+    "tags": "citation-graph, discovery, papers",
+    "company": "Inciteful"
+  },
+  {
+    "name": "Scinapse",
+    "domain": "scinapse.io",
+    "category": "Research",
+    "pricing": "Free",
+    "description": "Academic search with author and journal data",
+    "tags": "papers, search, authors",
+    "company": "Pluto Labs"
+  },
+  {
+    "name": "Khanmigo",
+    "domain": "khanacademy.org",
+    "category": "Education",
+    "pricing": "Freemium",
+    "description": "AI tutor that guides instead of giving answers",
+    "tags": "tutoring, k12, socratic",
+    "company": "Khan Academy"
+  },
+  {
+    "name": "Khan Academy",
+    "domain": "khanacademy.org",
+    "category": "Education",
+    "pricing": "Free",
+    "description": "Free courses in math, science and more",
+    "tags": "courses, k12, free-learning",
+    "company": "Khan Academy"
+  },
+  {
+    "name": "Duolingo",
+    "domain": "duolingo.com",
+    "category": "Education",
+    "pricing": "Freemium",
+    "description": "Gamified language lessons with AI speaking practice",
+    "tags": "language-learning, gamified, speaking",
+    "company": "Duolingo"
+  },
+  {
+    "name": "Photomath",
+    "domain": "photomath.com",
+    "category": "Education",
+    "pricing": "Freemium",
+    "description": "Scan math problems for step-by-step solutions",
+    "tags": "math, homework, step-by-step",
+    "company": "Photomath"
+  },
+  {
+    "name": "Quizlet",
+    "domain": "quizlet.com",
+    "category": "Education",
+    "pricing": "Freemium",
+    "description": "AI flashcards and practice tests from notes",
+    "tags": "flashcards, study, recall",
+    "company": "Quizlet"
+  },
+  {
+    "name": "Wolfram Alpha",
+    "domain": "wolframalpha.com",
+    "category": "Education",
+    "pricing": "Freemium",
+    "description": "Computational answers for math and science",
+    "tags": "math, computation, stem",
+    "company": "Wolfram Research"
+  },
+  {
+    "name": "Symbolab",
+    "domain": "symbolab.com",
+    "category": "Education",
+    "pricing": "Freemium",
+    "description": "Step-by-step solver for algebra to calculus",
+    "tags": "math, solver, step-by-step",
+    "company": "Symbolab"
+  },
+  {
+    "name": "Brainly",
+    "domain": "brainly.com",
+    "category": "Education",
+    "pricing": "Freemium",
+    "description": "Homework help with AI tutor and community",
+    "tags": "homework, q-and-a, students",
+    "company": "Brainly"
+  },
+  {
+    "name": "Chegg",
+    "domain": "chegg.com",
+    "category": "Education",
+    "pricing": "Paid",
+    "description": "College textbook solutions and study help",
+    "tags": "textbooks, homework, college",
+    "company": "Chegg"
+  },
+  {
+    "name": "Course Hero",
+    "domain": "coursehero.com",
+    "category": "Education",
+    "pricing": "Freemium",
+    "description": "Study resources and AI homework help",
+    "tags": "study-resources, homework, college",
+    "company": "Course Hero"
+  },
+  {
+    "name": "Mathway",
+    "domain": "mathway.com",
+    "category": "Education",
+    "pricing": "Freemium",
+    "description": "Instant math problem solver with steps",
+    "tags": "math, solver, homework",
+    "company": "Mathway"
+  },
+  {
+    "name": "Gauth",
+    "domain": "gauthmath.com",
+    "category": "Education",
+    "pricing": "Freemium",
+    "description": "AI homework helper across many school subjects",
+    "tags": "homework, math, tutor",
+    "company": "Gauth"
+  },
+  {
+    "name": "MagicSchool AI",
+    "domain": "magicschool.ai",
+    "category": "Education",
+    "pricing": "Freemium",
+    "description": "AI tools for teachers to plan lessons fast",
+    "tags": "teachers, lesson-planning, classroom",
+    "company": "MagicSchool"
+  },
+  {
+    "name": "Synthesis Tutor",
+    "domain": "synthesis.com",
+    "category": "Education",
+    "pricing": "Paid",
+    "description": "AI math tutor for kids aged 5 to 11",
+    "tags": "kids, math, tutoring",
+    "company": "Synthesis"
+  },
+  {
+    "name": "DataCamp",
+    "domain": "datacamp.com",
+    "category": "Education",
+    "pricing": "Freemium",
+    "description": "Interactive courses for data and AI skills",
+    "tags": "data-science, courses, coding",
+    "company": "DataCamp"
+  },
+  {
+    "name": "Brilliant",
+    "domain": "brilliant.org",
+    "category": "Education",
+    "pricing": "Freemium",
+    "description": "Interactive problem-solving in math and science",
+    "tags": "stem, interactive, problem-solving",
+    "company": "Brilliant"
+  },
+  {
+    "name": "Coursera",
+    "domain": "coursera.org",
+    "category": "Education",
+    "pricing": "Freemium",
+    "description": "University courses with AI learning features",
+    "tags": "courses, university, certificates",
+    "company": "Coursera"
+  },
+  {
+    "name": "Memrise",
+    "domain": "memrise.com",
+    "category": "Education",
+    "pricing": "Freemium",
+    "description": "Language learning with AI conversation practice",
+    "tags": "language-learning, speaking, vocabulary",
+    "company": "Memrise"
+  },
+  {
+    "name": "Busuu",
+    "domain": "busuu.com",
+    "category": "Education",
+    "pricing": "Freemium",
+    "description": "Structured language courses with AI feedback",
+    "tags": "language-learning, courses, feedback",
+    "company": "Busuu"
+  },
+  {
+    "name": "Babbel",
+    "domain": "babbel.com",
+    "category": "Education",
+    "pricing": "Paid",
+    "description": "Linguist-built language courses with AI speaking",
+    "tags": "language-learning, courses, speaking",
+    "company": "Babbel"
+  },
+  {
+    "name": "Rosetta Stone",
+    "domain": "rosettastone.com",
+    "category": "Education",
+    "pricing": "Paid",
+    "description": "Immersive language learning with speech recognition",
+    "tags": "language-learning, immersive, pronunciation",
+    "company": "Rosetta Stone"
+  },
+  {
+    "name": "ELSA Speak",
+    "domain": "elsaspeak.com",
+    "category": "Education",
+    "pricing": "Freemium",
+    "description": "AI coach for English pronunciation and fluency",
+    "tags": "english, pronunciation, speaking",
+    "company": "ELSA"
+  },
+  {
+    "name": "Speak",
+    "domain": "speak.com",
+    "category": "Education",
+    "pricing": "Freemium",
+    "description": "Speaking-first AI tutor for real conversations",
+    "tags": "language-learning, speaking, tutor",
+    "company": "Speak"
+  },
+  {
+    "name": "Praktika",
+    "domain": "praktika.ai",
+    "category": "Education",
+    "pricing": "Freemium",
+    "description": "AI avatar tutors for low-pressure speaking practice",
+    "tags": "language-learning, avatars, speaking",
+    "company": "Praktika"
+  },
+  {
+    "name": "Talkpal",
+    "domain": "talkpal.ai",
+    "category": "Education",
+    "pricing": "Freemium",
+    "description": "AI conversation tutor in 57-plus languages",
+    "tags": "language-learning, conversation, chat",
+    "company": "Talkpal"
+  },
+  {
+    "name": "Loora",
+    "domain": "loora.ai",
+    "category": "Education",
+    "pricing": "Freemium",
+    "description": "AI tutor for spoken business English fluency",
+    "tags": "english, speaking, business",
+    "company": "Loora"
+  },
+  {
+    "name": "Langua",
+    "domain": "languatalk.com",
+    "category": "Education",
+    "pricing": "Freemium",
+    "description": "AI conversations built from real stories",
+    "tags": "language-learning, conversation, stories",
+    "company": "Langua"
+  },
+  {
+    "name": "Anki",
+    "domain": "apps.ankiweb.net",
+    "category": "Education",
+    "pricing": "Free",
+    "description": "Spaced-repetition flashcards for long-term recall",
+    "tags": "flashcards, spaced-repetition, memory",
+    "company": "Anki"
+  },
+  {
+    "name": "Ada Health",
+    "domain": "ada.com",
+    "category": "Health",
+    "pricing": "Freemium",
+    "description": "AI symptom checker with clinical evidence",
+    "tags": "symptom-checker, triage, health",
+    "company": "Ada Health"
+  },
+  {
+    "name": "Buoy Health",
+    "domain": "buoyhealth.com",
+    "category": "Health",
+    "pricing": "Free",
+    "description": "Free AI symptom checker and care guidance",
+    "tags": "symptom-checker, triage, free",
+    "company": "Buoy Health"
+  },
+  {
+    "name": "K Health",
+    "domain": "khealth.com",
+    "category": "Health",
+    "pricing": "Paid",
+    "description": "AI care with real doctors and prescriptions",
+    "tags": "telehealth, symptoms, doctors",
+    "company": "K Health"
+  },
+  {
+    "name": "Woebot",
+    "domain": "woebothealth.com",
+    "category": "Health",
+    "pricing": "Free",
+    "description": "CBT chatbot for mood and anxiety support",
+    "tags": "mental-health, cbt, chatbot",
+    "company": "Woebot Health"
+  },
+  {
+    "name": "Wysa",
+    "domain": "wysa.com",
+    "category": "Health",
+    "pricing": "Freemium",
+    "description": "AI mental wellness coach with therapist access",
+    "tags": "mental-health, cbt, coaching",
+    "company": "Wysa"
+  },
+  {
+    "name": "Calm",
+    "domain": "calm.com",
+    "category": "Health",
+    "pricing": "Freemium",
+    "description": "Meditation, sleep stories and relaxation",
+    "tags": "meditation, sleep, mindfulness",
+    "company": "Calm"
+  },
+  {
+    "name": "Headspace",
+    "domain": "headspace.com",
+    "category": "Health",
+    "pricing": "Freemium",
+    "description": "Guided meditation and mindfulness with AI picks",
+    "tags": "meditation, mindfulness, sleep",
+    "company": "Headspace"
+  },
+  {
+    "name": "MyFitnessPal",
+    "domain": "myfitnesspal.com",
+    "category": "Health",
+    "pricing": "Freemium",
+    "description": "Calorie and macro tracking with AI suggestions",
+    "tags": "nutrition, calorie-tracking, macros",
+    "company": "MyFitnessPal"
+  },
+  {
+    "name": "MacroFactor",
+    "domain": "macrofactorapp.com",
+    "category": "Health",
+    "pricing": "Paid",
+    "description": "Adaptive nutrition coaching with smart TDEE tracking",
+    "tags": "nutrition, macros, coaching",
+    "company": "MacroFactor"
+  },
+  {
+    "name": "Fitbod",
+    "domain": "fitbod.me",
+    "category": "Health",
+    "pricing": "Freemium",
+    "description": "Adaptive workouts based on recovery and strength",
+    "tags": "workouts, strength, adaptive",
+    "company": "Fitbod"
+  },
+  {
+    "name": "Whoop",
+    "domain": "whoop.com",
+    "category": "Health",
+    "pricing": "Paid",
+    "description": "Recovery, sleep and strain coaching from biometrics",
+    "tags": "recovery, sleep, wearables",
+    "company": "Whoop"
+  },
+  {
+    "name": "Freeletics",
+    "domain": "freeletics.com",
+    "category": "Health",
+    "pricing": "Freemium",
+    "description": "AI personal trainer for home and gym workouts",
+    "tags": "workouts, training, coach",
+    "company": "Freeletics"
+  },
+  {
+    "name": "Juggernaut AI",
+    "domain": "juggernautai.app",
+    "category": "Health",
+    "pricing": "Paid",
+    "description": "AI powerlifting programs that adapt to progress",
+    "tags": "powerlifting, strength, programming",
+    "company": "Juggernaut AI"
+  },
+  {
+    "name": "FitnessAI",
+    "domain": "fitnessai.com",
+    "category": "Health",
+    "pricing": "Freemium",
+    "description": "AI workouts trained on millions of sessions",
+    "tags": "workouts, strength, adaptive",
+    "company": "FitnessAI"
+  },
+  {
+    "name": "BodBot",
+    "domain": "bodbot.com",
+    "category": "Health",
+    "pricing": "Freemium",
+    "description": "Digital trainer with workouts for any equipment",
+    "tags": "workouts, trainer, adaptive",
+    "company": "BodBot"
+  },
+  {
+    "name": "Dr. Muscle",
+    "domain": "dr-muscle.com",
+    "category": "Health",
+    "pricing": "Freemium",
+    "description": "AI strength plans that adjust every session",
+    "tags": "strength, workouts, adaptive",
+    "company": "Dr. Muscle"
+  },
+  {
+    "name": "BetterMe",
+    "domain": "betterme.world",
+    "category": "Health",
+    "pricing": "Freemium",
+    "description": "Personalized fitness, diet and mental health plans",
+    "tags": "fitness, diet, wellness",
+    "company": "BetterMe"
+  },
+  {
+    "name": "Noom",
+    "domain": "noom.com",
+    "category": "Health",
+    "pricing": "Paid",
+    "description": "Behavior-change weight loss coaching program",
+    "tags": "weight-loss, coaching, habits",
+    "company": "Noom"
+  },
+  {
+    "name": "HealthifyMe",
+    "domain": "healthifyme.com",
+    "category": "Health",
+    "pricing": "Freemium",
+    "description": "AI calorie tracking with diet and workout plans",
+    "tags": "nutrition, diet, fitness",
+    "company": "HealthifyMe"
+  },
+  {
+    "name": "Oura",
+    "domain": "ouraring.com",
+    "category": "Health",
+    "pricing": "Paid",
+    "description": "Smart ring tracking sleep, recovery and readiness",
+    "tags": "sleep, recovery, wearables",
+    "company": "Oura"
+  },
+  {
+    "name": "Cronometer",
+    "domain": "cronometer.com",
+    "category": "Health",
+    "pricing": "Freemium",
+    "description": "Detailed nutrition and micronutrient tracking",
+    "tags": "nutrition, tracking, macros",
+    "company": "Cronometer"
+  },
+  {
+    "name": "Lifesum",
+    "domain": "lifesum.com",
+    "category": "Health",
+    "pricing": "Freemium",
+    "description": "Meal plans and calorie tracking for goals",
+    "tags": "nutrition, meal-plans, tracking",
+    "company": "Lifesum"
+  },
+  {
+    "name": "Yazio",
+    "domain": "yazio.com",
+    "category": "Health",
+    "pricing": "Freemium",
+    "description": "Calorie counter with fasting and recipe tools",
+    "tags": "nutrition, fasting, recipes",
+    "company": "Yazio"
+  },
+  {
+    "name": "Daylio",
+    "domain": "daylio.net",
+    "category": "Health",
+    "pricing": "Freemium",
+    "description": "Mood and habit tracking with quick check-ins",
+    "tags": "mood-tracking, habits, journal",
+    "company": "Daylio"
+  },
+  {
+    "name": "Youper",
+    "domain": "youper.ai",
+    "category": "Health",
+    "pricing": "Freemium",
+    "description": "AI therapy exercises for anxiety and mood",
+    "tags": "mental-health, cbt, therapy",
+    "company": "Youper"
+  },
+  {
+    "name": "Talkspace",
+    "domain": "talkspace.com",
+    "category": "Health",
+    "pricing": "Paid",
+    "description": "Online therapy with AI-matched licensed therapists",
+    "tags": "therapy, telehealth, mental-health",
+    "company": "Talkspace"
+  },
+  {
+    "name": "Meshy",
+    "domain": "meshy.ai",
+    "category": "3D",
+    "pricing": "Freemium",
+    "description": "Text-to-3D models with PBR textures",
+    "tags": "text-to-3d, game-assets, textures",
+    "company": "Meshy"
+  },
+  {
+    "name": "Tripo",
+    "domain": "tripo3d.ai",
+    "category": "3D",
+    "pricing": "Freemium",
+    "description": "Fast text and image to 3D models",
+    "tags": "text-to-3d, image-to-3d, game-assets",
+    "company": "Tripo"
+  },
+  {
+    "name": "Luma Genie",
+    "domain": "lumalabs.ai",
+    "category": "3D",
+    "pricing": "Freemium",
+    "description": "Text-to-3D objects with photorealistic textures",
+    "tags": "text-to-3d, capture, nerf",
+    "company": "Luma AI"
+  },
+  {
+    "name": "Rodin",
+    "domain": "hyper3d.ai",
+    "category": "3D",
+    "pricing": "Freemium",
+    "description": "High-fidelity 3D generation with clean geometry",
+    "tags": "text-to-3d, pbr, api",
+    "company": "Hyper3D"
+  },
+  {
+    "name": "Spline",
+    "domain": "spline.design",
+    "category": "3D",
+    "pricing": "Freemium",
+    "description": "Browser 3D design with AI generation tools",
+    "tags": "3d-design, web, interactive",
+    "company": "Spline"
+  },
+  {
+    "name": "Kaedim",
+    "domain": "kaedim3d.com",
+    "category": "3D",
+    "pricing": "Paid",
+    "description": "Turns 2D concept art into production 3D",
+    "tags": "concept-to-3d, game-assets, production",
+    "company": "Kaedim"
+  },
+  {
+    "name": "Masterpiece Studio",
+    "domain": "masterpiecex.com",
+    "category": "3D",
+    "pricing": "Freemium",
+    "description": "Auto-rigged 3D characters ready to animate",
+    "tags": "characters, rigging, animation",
+    "company": "Masterpiece Studio"
+  },
+  {
+    "name": "3DAI Studio",
+    "domain": "3daistudio.com",
+    "category": "3D",
+    "pricing": "Freemium",
+    "description": "Multiple 3D AI engines under one subscription",
+    "tags": "text-to-3d, multi-engine, assets",
+    "company": "3DAI Studio"
+  },
+  {
+    "name": "Alpha3D",
+    "domain": "alpha3d.io",
+    "category": "3D",
+    "pricing": "Freemium",
+    "description": "Text-to-3D assets for games and AR",
+    "tags": "text-to-3d, game-assets, ar",
+    "company": "Alpha3D"
+  },
+  {
+    "name": "Avaturn",
+    "domain": "avaturn.me",
+    "category": "3D",
+    "pricing": "Freemium",
+    "description": "Realistic 3D avatars from a single selfie",
+    "tags": "avatars, 3d, selfie",
+    "company": "Avaturn"
+  },
+  {
+    "name": "Didimo",
+    "domain": "didimo.co",
+    "category": "3D",
+    "pricing": "Paid",
+    "description": "High-fidelity 3D digital humans from photos",
+    "tags": "digital-humans, avatars, 3d",
+    "company": "Didimo"
+  },
+  {
+    "name": "Polycam",
+    "domain": "poly.cam",
+    "category": "3D",
+    "pricing": "Freemium",
+    "description": "Scan rooms and objects into 3D models",
+    "tags": "3d-scan, photogrammetry, lidar",
+    "company": "Polycam"
+  },
+  {
+    "name": "Inworld AI",
+    "domain": "inworld.ai",
+    "category": "Gaming",
+    "pricing": "Freemium",
+    "description": "AI NPCs with memory, voice and personality",
+    "tags": "npc, dialogue, characters",
+    "company": "Inworld AI"
+  },
+  {
+    "name": "Convai",
+    "domain": "convai.com",
+    "category": "Gaming",
+    "pricing": "Freemium",
+    "description": "Real-time AI characters for Unity and Unreal",
+    "tags": "npc, voice, characters",
+    "company": "Convai"
+  },
+  {
+    "name": "Charisma",
+    "domain": "charisma.ai",
+    "category": "Gaming",
+    "pricing": "Freemium",
+    "description": "Branching interactive stories with AI characters",
+    "tags": "narrative, dialogue, storytelling",
+    "company": "Charisma"
+  },
+  {
+    "name": "Rosebud AI",
+    "domain": "rosebud.ai",
+    "category": "Gaming",
+    "pricing": "Freemium",
+    "description": "Turns text prompts into playable games",
+    "tags": "text-to-game, prototyping, games",
+    "company": "Rosebud AI"
+  },
+  {
+    "name": "Ludo.ai",
+    "domain": "ludo.ai",
+    "category": "Gaming",
+    "pricing": "Freemium",
+    "description": "Game ideation with market and trend analysis",
+    "tags": "game-design, ideation, market",
+    "company": "Ludo.ai"
+  },
+  {
+    "name": "Scenario",
+    "domain": "scenario.com",
+    "category": "Gaming",
+    "pricing": "Freemium",
+    "description": "AI game art generation in a consistent style",
+    "tags": "game-art, assets, style",
+    "company": "Scenario"
+  },
+  {
+    "name": "Promethean AI",
+    "domain": "promethean.ai",
+    "category": "Gaming",
+    "pricing": "Freemium",
+    "description": "AI assistant for building game environments",
+    "tags": "level-design, environments, worlds",
+    "company": "Promethean AI"
+  },
+  {
+    "name": "modl.ai",
+    "domain": "modl.ai",
+    "category": "Gaming",
+    "pricing": "Paid",
+    "description": "AI bots that playtest games like humans",
+    "tags": "playtesting, qa, bots",
+    "company": "modl.ai"
+  },
+  {
+    "name": "Unity AI",
+    "domain": "unity.com",
+    "category": "Gaming",
+    "pricing": "Freemium",
+    "description": "AI tools built into the Unity game engine",
+    "tags": "game-engine, ai-tools, development",
+    "company": "Unity"
+  },
+  {
+    "name": "NVIDIA ACE",
+    "domain": "nvidia.com",
+    "category": "Gaming",
+    "pricing": "Free",
+    "description": "AI suite for autonomous game characters",
+    "tags": "npc, avatars, rtx",
+    "company": "NVIDIA"
+  },
+  {
+    "name": "Cascadeur",
+    "domain": "cascadeur.com",
+    "category": "Gaming",
+    "pricing": "Freemium",
+    "description": "AI-assisted 3D character animation software",
+    "tags": "animation, characters, 3d",
+    "company": "Cascadeur"
+  },
+  {
+    "name": "Layer AI",
+    "domain": "layer.ai",
+    "category": "Gaming",
+    "pricing": "Freemium",
+    "description": "AI game art that matches your style",
+    "tags": "game-art, assets, style",
+    "company": "Layer AI"
+  },
+  {
+    "name": "Mindtrip",
+    "domain": "mindtrip.ai",
+    "category": "Travel",
+    "pricing": "Free",
+    "description": "Chat-based trip planner with maps and bookings",
+    "tags": "trip-planning, itinerary, maps",
+    "company": "Mindtrip"
+  },
+  {
+    "name": "Layla",
+    "domain": "layla.ai",
+    "category": "Travel",
+    "pricing": "Freemium",
+    "description": "AI travel agent for planning and booking trips",
+    "tags": "trip-planning, booking, chat",
+    "company": "Layla"
+  },
+  {
+    "name": "Wanderlog",
+    "domain": "wanderlog.com",
+    "category": "Travel",
+    "pricing": "Freemium",
+    "description": "Collaborative itineraries with maps and expenses",
+    "tags": "itinerary, maps, collaboration",
+    "company": "Wanderlog"
+  },
+  {
+    "name": "GuideGeek",
+    "domain": "guidegeek.com",
+    "category": "Travel",
+    "pricing": "Free",
+    "description": "Free travel advice inside WhatsApp and Instagram",
+    "tags": "travel-advice, chat, free",
+    "company": "Matador Network"
+  },
+  {
+    "name": "Wonderplan",
+    "domain": "wonderplan.ai",
+    "category": "Travel",
+    "pricing": "Free",
+    "description": "Fast personalized itineraries with budget breakdowns",
+    "tags": "itinerary, budget, planning",
+    "company": "Wonderplan"
+  },
+  {
+    "name": "Stippl",
+    "domain": "stippl.com",
+    "category": "Travel",
+    "pricing": "Freemium",
+    "description": "Plan and manage trips with friends together",
+    "tags": "trip-planning, collaboration, itinerary",
+    "company": "Stippl"
+  },
+  {
+    "name": "Wanderboat",
+    "domain": "wanderboat.ai",
+    "category": "Travel",
+    "pricing": "Freemium",
+    "description": "Quick trip ideas and spontaneous travel plans",
+    "tags": "trip-ideas, planning, spontaneous",
+    "company": "Wanderboat"
+  },
+  {
+    "name": "Stardrift",
+    "domain": "stardrift.ai",
+    "category": "Travel",
+    "pricing": "Free",
+    "description": "Preference-first planner for multi-city trips",
+    "tags": "multi-city, itinerary, planning",
+    "company": "Stardrift"
+  },
+  {
+    "name": "Vacay",
+    "domain": "vacay.app",
+    "category": "Travel",
+    "pricing": "Freemium",
+    "description": "AI trip planner with smart itinerary building",
+    "tags": "trip-planning, itinerary, ai",
+    "company": "Vacay"
+  },
+  {
+    "name": "Roam Around",
+    "domain": "roamaround.io",
+    "category": "Travel",
+    "pricing": "Freemium",
+    "description": "AI itineraries for destinations worldwide",
+    "tags": "itinerary, travel, planning",
+    "company": "Roam Around"
+  },
+  {
+    "name": "Zillow",
+    "domain": "zillow.com",
+    "category": "Real Estate",
+    "pricing": "Free",
+    "description": "Home search with AI-powered Zestimate values",
+    "tags": "home-search, valuation, listings",
+    "company": "Zillow"
+  },
+  {
+    "name": "Redfin",
+    "domain": "redfin.com",
+    "category": "Real Estate",
+    "pricing": "Free",
+    "description": "Home search with AI value estimates and tours",
+    "tags": "home-search, valuation, listings",
+    "company": "Redfin"
+  },
+  {
+    "name": "HouseCanary",
+    "domain": "housecanary.com",
+    "category": "Real Estate",
+    "pricing": "Paid",
+    "description": "AI valuations and analytics for property pros",
+    "tags": "valuation, analytics, investing",
+    "company": "HouseCanary"
+  },
+  {
+    "name": "Virtual Staging AI",
+    "domain": "virtualstagingai.app",
+    "category": "Real Estate",
+    "pricing": "Freemium",
+    "description": "Stages empty rooms with AI in seconds",
+    "tags": "virtual-staging, listings, photos",
+    "company": "Virtual Staging AI"
+  },
+  {
+    "name": "Restb.ai",
+    "domain": "restb.ai",
+    "category": "Real Estate",
+    "pricing": "Paid",
+    "description": "AI image tagging for property listing photos",
+    "tags": "image-recognition, listings, photos",
+    "company": "Restb.ai"
+  },
+  {
+    "name": "Rex",
+    "domain": "rex.com",
+    "category": "Real Estate",
+    "pricing": "Paid",
+    "description": "AI platform automating real estate transactions",
+    "tags": "transactions, crm, automation",
+    "company": "Rex"
+  },
+  {
+    "name": "SmartZip",
+    "domain": "smartzip.com",
+    "category": "Real Estate",
+    "pricing": "Paid",
+    "description": "Predicts which homeowners are likely to sell",
+    "tags": "lead-generation, predictive, agents",
+    "company": "SmartZip"
+  },
+  {
+    "name": "Collov AI",
+    "domain": "collov.com",
+    "category": "Real Estate",
+    "pricing": "Freemium",
+    "description": "Photorealistic AI staging for listing photos",
+    "tags": "virtual-staging, listings, design",
+    "company": "Collov"
+  },
+  {
+    "name": "BoxBrownie",
+    "domain": "boxbrownie.com",
+    "category": "Real Estate",
+    "pricing": "Paid",
+    "description": "Virtual staging and photo editing for listings",
+    "tags": "virtual-staging, photo-editing, listings",
+    "company": "BoxBrownie"
+  },
+  {
+    "name": "Matterport",
+    "domain": "matterport.com",
+    "category": "Real Estate",
+    "pricing": "Freemium",
+    "description": "3D virtual tours and digital twins of spaces",
+    "tags": "3d-tours, digital-twin, listings",
+    "company": "Matterport"
+  },
+  {
+    "name": "Reonomy",
+    "domain": "reonomy.com",
+    "category": "Real Estate",
+    "pricing": "Paid",
+    "description": "AI property data for commercial real estate",
+    "tags": "commercial, data, investing",
+    "company": "Reonomy"
+  },
+  {
+    "name": "Localize",
+    "domain": "localize.city",
+    "category": "Real Estate",
+    "pricing": "Freemium",
+    "description": "Matches buyers with homes by lifestyle fit",
+    "tags": "home-matching, buyers, search",
+    "company": "Localize"
+  },
+  {
+    "name": "Alta",
+    "domain": "alta.app",
+    "category": "Fashion",
+    "pricing": "Freemium",
+    "description": "AI stylist with digital closet and avatar try-ons",
+    "tags": "styling, wardrobe, avatar",
+    "company": "Alta"
+  },
+  {
+    "name": "Whering",
+    "domain": "whering.co.uk",
+    "category": "Fashion",
+    "pricing": "Free",
+    "description": "Free digital wardrobe with outfit suggestions",
+    "tags": "wardrobe, outfits, styling",
+    "company": "Whering"
+  },
+  {
+    "name": "Acloset",
+    "domain": "acloset.app",
+    "category": "Fashion",
+    "pricing": "Freemium",
+    "description": "Smart closet with AI try-on and color analysis",
+    "tags": "wardrobe, try-on, color",
+    "company": "Acloset"
+  },
+  {
+    "name": "Cladwell",
+    "domain": "cladwell.com",
+    "category": "Fashion",
+    "pricing": "Freemium",
+    "description": "Daily outfits from clothes you already own",
+    "tags": "wardrobe, outfits, planning",
+    "company": "Cladwell"
+  },
+  {
+    "name": "Daydream",
+    "domain": "daydream.ing",
+    "category": "Fashion",
+    "pricing": "Free",
+    "description": "AI shopping agent that finds fashion for you",
+    "tags": "shopping, stylist, chat",
+    "company": "Daydream"
+  },
+  {
+    "name": "The New Black",
+    "domain": "thenewblack.ai",
+    "category": "Fashion",
+    "pricing": "Freemium",
+    "description": "Design garments from text or sketches",
+    "tags": "fashion-design, garments, ai-design",
+    "company": "The New Black"
+  },
+  {
+    "name": "FASHN",
+    "domain": "fashn.ai",
+    "category": "Fashion",
+    "pricing": "Freemium",
+    "description": "Virtual try-on for real garments and models",
+    "tags": "virtual-try-on, fashion, photos",
+    "company": "FASHN"
+  },
+  {
+    "name": "Botika",
+    "domain": "botika.io",
+    "category": "Fashion",
+    "pricing": "Freemium",
+    "description": "On-model product photos for fashion brands",
+    "tags": "product-photos, models, ecommerce",
+    "company": "Botika"
+  },
+  {
+    "name": "Raspberry AI",
+    "domain": "raspberry.ai",
+    "category": "Fashion",
+    "pricing": "Freemium",
+    "description": "AI fashion design for brand teams",
+    "tags": "fashion-design, brands, ai-design",
+    "company": "Raspberry AI"
+  },
+  {
+    "name": "Refabric",
+    "domain": "refabric.ai",
+    "category": "Fashion",
+    "pricing": "Freemium",
+    "description": "Fashion design, photoshoots and tech packs",
+    "tags": "fashion-design, tech-packs, photos",
+    "company": "Refabric"
+  },
+  {
+    "name": "Style3D",
+    "domain": "style3d.com",
+    "category": "Fashion",
+    "pricing": "Freemium",
+    "description": "3D garment design and style boards",
+    "tags": "3d-fashion, garments, design",
+    "company": "Style3D"
+  },
+  {
+    "name": "MyEdit",
+    "domain": "myedit.online",
+    "category": "Fashion",
+    "pricing": "Freemium",
+    "description": "Instant outfit swaps on your own photos",
+    "tags": "outfit-swap, try-on, photos",
+    "company": "MyEdit"
+  },
+  {
+    "name": "ChefGPT",
+    "domain": "chefgpt.xyz",
+    "category": "Food",
+    "pricing": "Freemium",
+    "description": "AI personal chef for recipes and meal plans",
+    "tags": "recipes, meal-plans, pantry",
+    "company": "ChefGPT"
+  },
+  {
+    "name": "SuperCook",
+    "domain": "supercook.com",
+    "category": "Food",
+    "pricing": "Free",
+    "description": "Recipes from ingredients already in your kitchen",
+    "tags": "recipes, ingredients, leftovers",
+    "company": "SuperCook"
+  },
+  {
+    "name": "Mealime",
+    "domain": "mealime.com",
+    "category": "Food",
+    "pricing": "Freemium",
+    "description": "Weekly meal plans with grocery lists built in",
+    "tags": "meal-plans, groceries, families",
+    "company": "Mealime"
+  },
+  {
+    "name": "Plant Jammer",
+    "domain": "plantjammer.com",
+    "category": "Food",
+    "pricing": "Freemium",
+    "description": "Plant-based recipes matched to your ingredients",
+    "tags": "recipes, plant-based, flavor",
+    "company": "Plant Jammer"
+  },
+  {
+    "name": "DishGen",
+    "domain": "dishgen.com",
+    "category": "Food",
+    "pricing": "Freemium",
+    "description": "Generates recipes from any ingredients or ideas",
+    "tags": "recipes, generator, cooking",
+    "company": "DishGen"
+  },
+  {
+    "name": "SideChef",
+    "domain": "sidechef.com",
+    "category": "Food",
+    "pricing": "Freemium",
+    "description": "Guided cooking with recipes and smart kitchen",
+    "tags": "recipes, guided-cooking, groceries",
+    "company": "SideChef"
+  },
+  {
+    "name": "Mr. Cook",
+    "domain": "mrcook.app",
+    "category": "Food",
+    "pricing": "Freemium",
+    "description": "Recipe manager with weekly meal planning",
+    "tags": "recipes, meal-plans, organizer",
+    "company": "Mr. Cook"
+  },
+  {
+    "name": "MealPractice",
+    "domain": "mealpractice.com",
+    "category": "Food",
+    "pricing": "Freemium",
+    "description": "Simple AI recipes for everyday home cooking",
+    "tags": "recipes, meal-prep, cooking",
+    "company": "MealPractice"
+  },
+  {
+    "name": "Let's Foodie",
+    "domain": "letsfoodie.com",
+    "category": "Food",
+    "pricing": "Freemium",
+    "description": "Personalized recipes from what you have",
+    "tags": "recipes, ingredients, personalization",
+    "company": "Let's Foodie"
+  },
+  {
+    "name": "Yummly",
+    "domain": "yummly.com",
+    "category": "Food",
+    "pricing": "Freemium",
+    "description": "Personalized recipes with smart recommendations",
+    "tags": "recipes, recommendations, cooking",
+    "company": "Yummly"
+  },
+  {
+    "name": "Eat This Much",
+    "domain": "eatthismuch.com",
+    "category": "Food",
+    "pricing": "Freemium",
+    "description": "Automatic meal plans matched to your goals",
+    "tags": "meal-plans, macros, nutrition",
+    "company": "Eat This Much"
+  },
+  {
+    "name": "Samsung Food",
+    "domain": "samsungfood.com",
+    "category": "Food",
+    "pricing": "Freemium",
+    "description": "Meal planning, recipes and pantry management",
+    "tags": "meal-plans, recipes, pantry",
+    "company": "Samsung"
+  },
+  {
+    "name": "Be My Eyes",
+    "domain": "bemyeyes.com",
+    "category": "Accessibility",
+    "pricing": "Free",
+    "description": "AI describes the world through your camera",
+    "tags": "blind, vision, description",
+    "company": "Be My Eyes"
+  },
+  {
+    "name": "Envision",
+    "domain": "letsenvision.com",
+    "category": "Accessibility",
+    "pricing": "Freemium",
+    "description": "Reads text and describes scenes for low vision",
+    "tags": "blind, vision, reading",
+    "company": "Envision"
+  },
+  {
+    "name": "OrCam MyEye",
+    "domain": "orcam.com",
+    "category": "Accessibility",
+    "pricing": "Paid",
+    "description": "Wearable device that reads text and faces aloud",
+    "tags": "blind, wearable, reading",
+    "company": "OrCam"
+  },
+  {
+    "name": "Ava",
+    "domain": "ava.me",
+    "category": "Accessibility",
+    "pricing": "Freemium",
+    "description": "Live captions for conversations and meetings",
+    "tags": "deaf, captions, live",
+    "company": "Ava"
+  },
+  {
+    "name": "Voiceitt",
+    "domain": "voiceitt.com",
+    "category": "Accessibility",
+    "pricing": "Freemium",
+    "description": "Understands non-standard speech and speaks it",
+    "tags": "speech, communication, assistive",
+    "company": "Voiceitt"
+  },
+  {
+    "name": "Goblin Tools",
+    "domain": "goblin.tools",
+    "category": "Accessibility",
+    "pricing": "Free",
+    "description": "Breaks overwhelming tasks into small steps",
+    "tags": "neurodivergent, tasks, planning",
+    "company": "Goblin Tools"
+  },
+  {
+    "name": "AccessNow",
+    "domain": "accessnow.com",
+    "category": "Accessibility",
+    "pricing": "Free",
+    "description": "Maps accessibility of places around the world",
+    "tags": "accessibility, maps, places",
+    "company": "AccessNow"
+  },
+  {
+    "name": "Read&Write",
+    "domain": "texthelp.com",
+    "category": "Accessibility",
+    "pricing": "Freemium",
+    "description": "Reading and writing support for dyslexia",
+    "tags": "dyslexia, reading, writing",
+    "company": "Texthelp"
+  },
+  {
+    "name": "Aira",
+    "domain": "aira.io",
+    "category": "Accessibility",
+    "pricing": "Freemium",
+    "description": "On-demand visual interpreters for blind users",
+    "tags": "blind, assistance, live",
+    "company": "Aira"
+  },
+  {
+    "name": "Speechify",
+    "domain": "speechify.com",
+    "category": "Accessibility",
+    "pricing": "Freemium",
+    "description": "Text-to-speech reader for dyslexia and focus",
+    "tags": "text-to-speech, reading, dyslexia",
+    "company": "Speechify"
+  },
+  {
+    "name": "Poe",
+    "domain": "poe.com",
+    "category": "Open models",
+    "pricing": "Freemium",
+    "description": "Chat with many AI models in one app",
+    "tags": "multi-model, chat, bots",
+    "company": "Quora"
+  },
+  {
+    "name": "DeepInfra",
+    "domain": "deepinfra.com",
+    "category": "Open models",
+    "pricing": "Freemium",
+    "description": "Serverless inference for open-source models",
+    "tags": "inference, open-models, api",
+    "company": "DeepInfra"
+  },
+  {
+    "name": "OpenRouter",
+    "domain": "openrouter.ai",
+    "category": "Open models",
+    "pricing": "Freemium",
+    "description": "One API and playground for hundreds of models",
+    "tags": "api, multi-model, playground",
+    "company": "OpenRouter"
+  },
+  {
+    "name": "Together AI",
+    "domain": "together.ai",
+    "category": "Open models",
+    "pricing": "Freemium",
+    "description": "Fast inference playground for open models",
+    "tags": "inference, open-models, playground",
+    "company": "Together AI"
+  },
+  {
+    "name": "Replicate",
+    "domain": "replicate.com",
+    "category": "Open models",
+    "pricing": "Freemium",
+    "description": "Run open-source AI models via simple API",
+    "tags": "api, open-models, hosting",
+    "company": "Replicate"
+  },
+  {
+    "name": "Groq",
+    "domain": "groq.com",
+    "category": "Open models",
+    "pricing": "Freemium",
+    "description": "Ultra-fast inference playground for open models",
+    "tags": "inference, speed, playground",
+    "company": "Groq"
+  },
+  {
+    "name": "LM Studio",
+    "domain": "lmstudio.ai",
+    "category": "Open models",
+    "pricing": "Free",
+    "description": "Run LLMs locally on your own computer",
+    "tags": "local-llm, desktop, privacy",
+    "company": "LM Studio"
+  },
+  {
+    "name": "GPT4All",
+    "domain": "gpt4all.io",
+    "category": "Open models",
+    "pricing": "Free",
+    "description": "Free local AI chat with open models",
+    "tags": "local-llm, desktop, privacy",
+    "company": "Nomic AI"
+  },
+  {
+    "name": "Ollama",
+    "domain": "ollama.com",
+    "category": "Open models",
+    "pricing": "Free",
+    "description": "Run open models locally from one command",
+    "tags": "local-llm, cli, open-models",
+    "company": "Ollama"
+  },
+  {
+    "name": "Yupp",
+    "domain": "yupp.ai",
+    "category": "Open models",
+    "pricing": "Free",
+    "description": "Side-by-side model comparison with rewards",
+    "tags": "comparison, voting, rewards",
+    "company": "Yupp"
+  },
+  {
+    "name": "1min.AI",
+    "domain": "1min.ai",
+    "category": "Open models",
+    "pricing": "Paid",
+    "description": "Many AI models behind one credit balance",
+    "tags": "multi-model, credits, all-in-one",
+    "company": "1min.AI"
+  },
+  {
+    "name": "LLM Stats",
+    "domain": "llm-stats.com",
+    "category": "Open models",
+    "pricing": "Free",
+    "description": "Compare models by benchmarks, price and speed",
+    "tags": "benchmarks, comparison, pricing",
+    "company": "LLM Stats"
+  },
+  {
+    "name": "Mistral Le Chat",
+    "domain": "mistral.ai",
+    "category": "Open models",
+    "pricing": "Freemium",
+    "description": "Mistral's chat with fast open models",
+    "tags": "chat, open-models, mistral",
+    "company": "Mistral AI"
+  },
+  {
+    "name": "Fireworks AI",
+    "domain": "fireworks.ai",
+    "category": "Open models",
+    "pricing": "Freemium",
+    "description": "Fast inference for open models and fine-tuning",
+    "tags": "inference, open-models, fine-tuning",
+    "company": "Fireworks AI"
+  },
+  {
+    "name": "PromptBase",
+    "domain": "promptbase.com",
+    "category": "Prompts",
+    "pricing": "Paid",
+    "description": "Marketplace to buy and sell proven prompts",
+    "tags": "marketplace, prompts, buy-sell",
+    "company": "PromptBase"
+  },
+  {
+    "name": "AIPRM",
+    "domain": "aiprm.com",
+    "category": "Prompts",
+    "pricing": "Freemium",
+    "description": "Prompt library inside ChatGPT and Claude",
+    "tags": "prompts, extension, seo",
+    "company": "AIPRM"
+  },
+  {
+    "name": "PromptHero",
+    "domain": "prompthero.com",
+    "category": "Prompts",
+    "pricing": "Freemium",
+    "description": "Searchable prompts for image and video AI",
+    "tags": "prompts, images, video",
+    "company": "PromptHero"
+  },
+  {
+    "name": "FlowGPT",
+    "domain": "flowgpt.com",
+    "category": "Prompts",
+    "pricing": "Freemium",
+    "description": "Community library of chat prompts and characters",
+    "tags": "prompts, community, chat",
+    "company": "FlowGPT"
+  },
+  {
+    "name": "Snack Prompt",
+    "domain": "snackprompt.com",
+    "category": "Prompts",
+    "pricing": "Freemium",
+    "description": "Community marketplace for prompts and GPTs",
+    "tags": "prompts, community, gpts",
+    "company": "Snack Prompt"
+  },
+  {
+    "name": "God of Prompt",
+    "domain": "godofprompt.ai",
+    "category": "Prompts",
+    "pricing": "Paid",
+    "description": "Curated prompt library for business workflows",
+    "tags": "prompts, business, library",
+    "company": "God of Prompt"
+  },
+  {
+    "name": "PromptLayer",
+    "domain": "promptlayer.com",
+    "category": "Prompts",
+    "pricing": "Freemium",
+    "description": "Version and manage prompts like code",
+    "tags": "prompt-management, developers, versioning",
+    "company": "PromptLayer"
+  },
+  {
+    "name": "prompts.chat",
+    "domain": "prompts.chat",
+    "category": "Prompts",
+    "pricing": "Free",
+    "description": "Free open-source prompt library and templates",
+    "tags": "prompts, open-source, free",
+    "company": "prompts.chat"
+  },
+  {
+    "name": "GPTZero",
+    "domain": "gptzero.me",
+    "category": "Detection",
+    "pricing": "Freemium",
+    "description": "Detects AI-written text for teachers and editors",
+    "tags": "ai-detection, plagiarism, education",
+    "company": "GPTZero"
+  },
+  {
+    "name": "Originality.ai",
+    "domain": "originality.ai",
+    "category": "Detection",
+    "pricing": "Paid",
+    "description": "AI and plagiarism detection for publishers",
+    "tags": "ai-detection, plagiarism, publishing",
+    "company": "Originality.ai"
+  },
+  {
+    "name": "Pangram",
+    "domain": "pangram.com",
+    "category": "Detection",
+    "pricing": "Paid",
+    "description": "AI detector with near-zero false positives",
+    "tags": "ai-detection, accuracy, enterprise",
+    "company": "Pangram Labs"
+  },
+  {
+    "name": "Copyleaks",
+    "domain": "copyleaks.com",
+    "category": "Detection",
+    "pricing": "Freemium",
+    "description": "AI detection and plagiarism in 30 languages",
+    "tags": "ai-detection, plagiarism, multilingual",
+    "company": "Copyleaks"
+  },
+  {
+    "name": "Winston AI",
+    "domain": "gowinston.ai",
+    "category": "Detection",
+    "pricing": "Freemium",
+    "description": "AI detector with OCR and plagiarism checks",
+    "tags": "ai-detection, ocr, plagiarism",
+    "company": "Winston AI"
+  },
+  {
+    "name": "ZeroGPT",
+    "domain": "zerogpt.com",
+    "category": "Detection",
+    "pricing": "Freemium",
+    "description": "Free AI text detector with quick checks",
+    "tags": "ai-detection, free, text",
+    "company": "ZeroGPT"
+  },
+  {
+    "name": "Turnitin",
+    "domain": "turnitin.com",
+    "category": "Detection",
+    "pricing": "Paid",
+    "description": "Plagiarism and AI detection for institutions",
+    "tags": "ai-detection, plagiarism, schools",
+    "company": "Turnitin"
+  },
+  {
+    "name": "QuillBot",
+    "domain": "quillbot.com",
+    "category": "Detection",
+    "pricing": "Freemium",
+    "description": "Free AI detector inside a writing suite",
+    "tags": "ai-detection, writing, free",
+    "company": "QuillBot"
+  },
+  {
+    "name": "Scribbr",
+    "domain": "scribbr.com",
+    "category": "Detection",
+    "pricing": "Free",
+    "description": "Free AI detector for students and researchers",
+    "tags": "ai-detection, students, free",
+    "company": "Scribbr"
+  },
+  {
+    "name": "Sapling",
+    "domain": "sapling.ai",
+    "category": "Detection",
+    "pricing": "Freemium",
+    "description": "AI detector for content creators and teams",
+    "tags": "ai-detection, content, teams",
+    "company": "Sapling"
+  },
+  {
+    "name": "Hive Moderation",
+    "domain": "hivemoderation.com",
+    "category": "Detection",
+    "pricing": "Freemium",
+    "description": "Detects AI text, images, audio and video",
+    "tags": "ai-detection, moderation, multimodal",
+    "company": "Hive Moderation"
+  },
+  {
+    "name": "Crossplag",
+    "domain": "crossplag.com",
+    "category": "Detection",
+    "pricing": "Freemium",
+    "description": "AI detector with document tracking features",
+    "tags": "ai-detection, documents, education",
+    "company": "Crossplag"
+  }
+]
