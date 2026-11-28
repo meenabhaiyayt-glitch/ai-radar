@@ -27,54 +27,54 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 
 /* ---------- Make your own feed (signed-out home) ---------- */
 #quiz-promo.x-feed { text-align: center; }
-.x-feed__card { position: relative; isolation: isolate; overflow: hidden; max-width: 760px; margin: 0 auto; padding: 40px 22px 34px; border-radius: 28px;
+.x-feed__card { position: relative; isolation: isolate; overflow: hidden; max-width: 760px; margin: 0 auto; padding: 0 12px; border-radius: 28px;
   background: var(--x-glass); border: 1px solid var(--x-line); box-shadow: var(--x-shadow); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
 .x-feed__card::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(60% 70% at 50% 0%, rgb(139 92 246 / 0.22), transparent 70%), radial-gradient(40% 50% at 90% 100%, rgb(34 211 238 / 0.14), transparent 70%); }
+  background: radial-gradient(50% 60% at 50% 50%, rgb(139 92 246 / 0.22), transparent 70%), radial-gradient(40% 50% at 90% 100%, rgb(34 211 238 / 0.12), transparent 70%); }
 .x-feed__grid { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.5;
   background-image: radial-gradient(light-dark(rgb(15 23 42 / 0.16), rgb(255 255 255 / 0.12)) 1px, transparent 1px); background-size: 18px 18px;
-  -webkit-mask-image: radial-gradient(70% 70% at 50% 40%, #000, transparent); mask-image: radial-gradient(70% 70% at 50% 40%, #000, transparent); }
-.x-feed__badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font: var(--type-tag); letter-spacing: 0.06em; text-transform: uppercase;
-  color: var(--text-secondary); background: var(--x-glass-2); border: 1px solid var(--x-line); }
-.x-feed__badge .x-pulse { width: 6px; height: 6px; }
-.x-feed__title { margin: 16px auto 8px; max-width: 18ch; font: var(--weight-bold, 600) clamp(28px, 6vw, 44px)/1.08 var(--sans); letter-spacing: -0.03em; text-wrap: balance; }
-.x-feed__sub { margin: 0 auto 26px; max-width: 46ch; font: var(--type-small); color: var(--text-secondary); }
+  -webkit-mask-image: radial-gradient(65% 65% at 50% 50%, #000, transparent); mask-image: radial-gradient(65% 65% at 50% 50%, #000, transparent); }
+.x-feed__stage { position: relative; height: 260px; display: grid; place-items: center; }
 
 /* the button: rotating edge glow */
-.x-feed__wrap { position: relative; display: inline-block; border-radius: 999px; padding: 1.5px; --x-ang: 0deg;
+.x-feed__wrap { position: relative; z-index: 2; display: inline-block; border-radius: 999px; padding: 1.5px; --x-ang: 0deg;
   background: conic-gradient(from var(--x-ang), var(--x-violet), var(--x-cyan), var(--x-magenta), var(--x-violet));
   animation: x-spin 4s linear infinite; }
-.x-feed__wrap::before { content: ""; position: absolute; inset: -6px; z-index: -1; border-radius: inherit; filter: blur(16px); opacity: 0.65;
-  background: inherit; transition: opacity 0.3s, inset 0.3s; }
-.x-feed__wrap:hover::before { opacity: 0.95; inset: -10px; }
+.x-feed__wrap::before { content: ""; position: absolute; inset: -6px; z-index: -1; border-radius: inherit; filter: blur(18px); opacity: 0.7;
+  background: inherit; transition: opacity 0.3s, inset 0.3s; animation: x-breathe 3s ease-in-out infinite; }
+.x-feed__wrap:hover::before { opacity: 1; inset: -12px; }
 @keyframes x-spin { to { --x-ang: 360deg; } }
-#quiz-promo .x-feed__btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 28px;
-  border: 0; border-radius: 999px; cursor: pointer; font: var(--type-body-strong); letter-spacing: -0.01em;
-  background: var(--fill-primary-on); color: var(--text-primary); flex: none; }
+@keyframes x-breathe { 50% { opacity: 0.4; } }
+#quiz-promo .x-feed__btn { position: relative; overflow: hidden; display: inline-flex; align-items: baseline; gap: 8px; min-height: 60px; padding: 0 30px;
+  border: 0; border-radius: 999px; cursor: pointer; background: var(--fill-primary-on); color: var(--text-primary); flex: none; align-items: center; }
+.x-feed__t1 { font: 600 19px/1 var(--sans); letter-spacing: -0.03em; }
+.x-feed__t2 { font: italic 400 30px/1 "Instrument Serif", Georgia, serif; letter-spacing: -0.01em; padding-right: 2px;
+  background: linear-gradient(90deg, var(--x-violet), var(--x-cyan), var(--x-magenta), var(--x-violet)); background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: x-hue 5s linear infinite; }
+@keyframes x-hue { to { background-position: 300% 0; } }
 #quiz-promo .x-feed__btn::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; pointer-events: none;
   background: linear-gradient(100deg, transparent, light-dark(rgb(139 92 246 / 0.18), rgb(255 255 255 / 0.16)), transparent); transform: skewX(-20deg); animation: x-shine 3.6s ease-in-out infinite; }
 @keyframes x-shine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
 #quiz-promo .x-feed__btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s var(--ease-out); }
 #quiz-promo .x-feed__btn:hover svg { transform: translateX(4px); }
 #quiz-promo .x-feed__btn:active { transform: scale(0.97); }
-#quiz-promo .x-feed__btn .x-feed__spark { color: var(--x-violet); }
 
-/* floating topic chips around it */
-.x-feed__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 26px; list-style: none; padding: 0; }
-.x-feed__chips li { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; font: var(--type-caption); color: var(--text-secondary);
-  background: var(--x-glass-2); border: 1px solid var(--x-line); animation: x-float 6s ease-in-out infinite; }
-.x-feed__chips li:nth-child(2) { animation-delay: -1.2s; } .x-feed__chips li:nth-child(3) { animation-delay: -2.4s; }
-.x-feed__chips li:nth-child(4) { animation-delay: -3.6s; } .x-feed__chips li:nth-child(5) { animation-delay: -4.8s; }
-.x-feed__chips i { width: 6px; height: 6px; border-radius: 50%; background: var(--c, var(--x-violet)); box-shadow: 0 0 8px var(--c, var(--x-violet)); }
-@keyframes x-float { 50% { transform: translateY(-4px); } }
-.x-feed__note { margin-top: 16px; font: var(--type-caption); color: var(--text-secondary); opacity: 0.8; }
+/* chips that keep moving to new spots around the button */
+.x-feed__chips { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; z-index: 1; }
+.x-feed__chips li { position: absolute; left: var(--x, 50%); top: var(--y, 50%); translate: -50% -50%; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px; font: 500 13px/1 var(--sans); letter-spacing: -0.01em;
+  color: var(--text-primary); background: var(--x-glass-2); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+  box-shadow: 0 0 18px -6px var(--c); opacity: var(--o, 1); scale: var(--s, 1);
+  transition: left 1.1s cubic-bezier(0.65, 0, 0.35, 1), top 1.1s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.6s, scale 0.6s; }
+.x-feed__chips li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
 .x-feed__orb { position: absolute; z-index: -1; width: 180px; height: 180px; border-radius: 50%; filter: blur(50px); opacity: 0.35; pointer-events: none; animation: x-orb 12s ease-in-out infinite alternate; }
 .x-feed__orb--a { background: var(--x-violet); top: -60px; left: -40px; }
 .x-feed__orb--b { background: var(--x-cyan); bottom: -70px; right: -40px; animation-delay: -6s; }
 @keyframes x-orb { to { transform: translate(40px, 20px) scale(1.15); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .x-feed__wrap, .x-feed__chips li, .x-feed__orb, #quiz-promo .x-feed__btn::after { animation: none; }
+  .x-feed__wrap, .x-feed__wrap::before, .x-feed__t2, .x-feed__orb, #quiz-promo .x-feed__btn::after { animation: none; }
+  .x-feed__chips li { transition: none; }
   .x-card:hover { transform: none; }
 }
 
