@@ -82,7 +82,48 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 
 /* ---------- Theme switch: circular reveal ---------- */
 html.x-vt, html.x-vt *, html.x-vt *::before, html.x-vt *::after { transition: none !important; }
-::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-::view-transition-old(root) { z-index: 1; }
-::view-transition-new(root) { z-index: 2; }
+html.x-vt::view-transition-old(root), html.x-vt::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.x-vt::view-transition-old(root) { z-index: 1; }
+html.x-vt::view-transition-new(root) { z-index: 2; }
 .x-theme svg { transition: opacity 0.45s var(--ease-out), transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) !important; }
+
+
+/* ---------- Typography (v46) ---------- */
+:root { --sans: "Geist", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+body { font-feature-settings: "ss01", "cv11", "calt"; font-optical-sizing: auto; }
+.head h2 { font-weight: 600; letter-spacing: -0.035em; line-height: 1.12; }
+.head__eyebrow { font-family: var(--x-mono); font-weight: 400; font-size: 11.5px; letter-spacing: 0.14em; color: var(--text-secondary); }
+.x-card h3 { font-weight: 600; letter-spacing: -0.015em; }
+.x-card p { line-height: 1.5; }
+.x-brand span { font-weight: 600; letter-spacing: -0.02em; }
+.x-bar nav a { font-weight: 500; letter-spacing: -0.005em; }
+.x-cbtn, .x-copy { font-weight: 600; letter-spacing: -0.01em; }
+.fineprint, .x-co { letter-spacing: 0; }
+p, li { text-wrap: pretty; }
+
+/* ---------- Smoother motion (v46) ---------- */
+:root { --x-ease: cubic-bezier(0.22, 1, 0.36, 1); }
+/* scroll reveal: softer, with a light blur and a small stagger */
+.js .x-rv { opacity: 0; transform: translateY(14px) scale(0.985); filter: blur(4px);
+  transition: opacity 0.7s var(--x-ease), transform 0.8s var(--x-ease), filter 0.7s var(--x-ease); }
+.js .x-rv.is-in { opacity: 1; transform: none; filter: none; }
+.x-grid > .x-rv:nth-child(3n+2) { transition-delay: 60ms; }
+.x-grid > .x-rv:nth-child(3n) { transition-delay: 120ms; }
+/* links: underline draws in */
+a.link { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.35s var(--x-ease); }
+a.link:hover { background-size: 100% 1px; }
+/* nav + buttons share one easing */
+.x-bar nav a, .x-theme, .x-auth__btn, .x-cbtn, .x-copy { transition-timing-function: var(--x-ease); transition-duration: 0.25s; }
+/* page-to-page: soft cross-fade (Chrome/Edge/Android; others just load normally) */
+@view-transition { navigation: auto; }
+html:not(.x-vt)::view-transition-old(root) { animation: x-pg-out 0.22s var(--x-ease) both; }
+html:not(.x-vt)::view-transition-new(root) { animation: x-pg-in 0.38s var(--x-ease) both; }
+@keyframes x-pg-out { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes x-pg-in { from { opacity: 0; transform: translateY(10px); } }
+.x-bar { view-transition-name: x-bar; }
+::view-transition-group(x-bar) { animation-duration: 0s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .x-rv { filter: none; transform: none; transition: opacity 0.3s; }
+  @view-transition { navigation: none; }
+}
