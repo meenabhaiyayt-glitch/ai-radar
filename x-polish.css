@@ -120,7 +120,7 @@ html:not(.x-vt)::view-transition-old(root) { animation: x-pg-out 0.22s var(--x-e
 html:not(.x-vt)::view-transition-new(root) { animation: x-pg-in 0.38s var(--x-ease) both; }
 @keyframes x-pg-out { to { opacity: 0; transform: translateY(-6px); } }
 @keyframes x-pg-in { from { opacity: 0; transform: translateY(10px); } }
-.x-bar { view-transition-name: x-bar; }
+html:not(.x-vt) .x-bar { view-transition-name: x-bar; }
 ::view-transition-group(x-bar) { animation-duration: 0s; }
 
 @media (prefers-reduced-motion: reduce) {
