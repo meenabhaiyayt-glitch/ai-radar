@@ -127,3 +127,36 @@ html:not(.x-vt) .x-bar { view-transition-name: x-bar; }
   .js .x-rv { filter: none; transform: none; transition: opacity 0.3s; }
   @view-transition { navigation: none; }
 }
+
+/* ---------- Loading state: cute radar (v47) ---------- */
+.x-loading.x-ld { display: flex; align-items: center; gap: 14px; padding: 18px 6px; list-style: none; }
+.x-ld__radar { position: relative; flex: none; width: 46px; height: 46px; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle, transparent 30%, light-dark(rgb(139 92 246 / 0.08), rgb(139 92 246 / 0.12)) 31%, transparent 32%, transparent 62%, light-dark(rgb(139 92 246 / 0.1), rgb(139 92 246 / 0.16)) 63%, transparent 64%), var(--x-glass-2);
+  border: 1px solid color-mix(in srgb, var(--x-violet) 40%, transparent); box-shadow: 0 0 22px -6px var(--x-violet); }
+.x-ld__radar::before { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 70%, rgb(34 211 238 / 0.15) 80%, rgb(34 211 238 / 0.7) 100%); animation: x-ld-sweep 1.6s linear infinite; }
+.x-ld__blip { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--c, var(--x-cyan)); box-shadow: 0 0 8px var(--c, var(--x-cyan)); animation: x-ld-blip 1.6s ease-out infinite; opacity: 0; }
+.x-ld__blip:nth-child(1) { top: 10px; left: 28px; --c: var(--x-cyan); animation-delay: 0.25s; }
+.x-ld__blip:nth-child(2) { top: 28px; left: 32px; --c: var(--x-magenta); animation-delay: 0.55s; }
+.x-ld__blip:nth-child(3) { top: 30px; left: 11px; --c: #7ef0c3; animation-delay: 1s; }
+/* cute face in the middle */
+.x-ld__face { position: absolute; inset: 0; margin: auto; width: 18px; height: 18px; border-radius: 50%; z-index: 1;
+  background: linear-gradient(135deg, var(--x-violet), var(--x-cyan)); box-shadow: 0 0 10px rgb(139 92 246 / 0.6); animation: x-ld-bob 1.2s ease-in-out infinite; }
+.x-ld__face::before, .x-ld__face::after { content: ""; position: absolute; top: 6px; width: 3px; height: 4px; border-radius: 2px; background: #fff; animation: x-ld-blink 3.2s infinite; }
+.x-ld__face::before { left: 5px; } .x-ld__face::after { right: 5px; }
+.x-ld__body { min-width: 0; flex: 1; display: grid; gap: 7px; }
+.x-ld__msg { font: 500 14px/1.3 var(--sans); color: var(--text-primary); letter-spacing: -0.01em; transition: opacity 0.35s var(--x-ease), transform 0.35s var(--x-ease); }
+.x-ld__msg.is-out { opacity: 0; transform: translateY(-4px); }
+.x-ld__msg b { font-weight: 600; background: var(--x-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.x-ld__bars { display: grid; gap: 5px; max-width: 280px; }
+.x-ld__bars i { display: block; height: 6px; border-radius: 4px; background: linear-gradient(90deg, var(--x-glass-2) 0 30%, light-dark(rgb(139 92 246 / 0.22), rgb(139 92 246 / 0.32)) 50%, var(--x-glass-2) 70%) 0 0 / 300% 100%; animation: x-ld-shim 1.4s ease-in-out infinite; }
+.x-ld__bars i:nth-child(2) { width: 68%; animation-delay: 0.15s; }
+@keyframes x-ld-sweep { to { transform: rotate(360deg); } }
+@keyframes x-ld-blip { 0% { opacity: 0; transform: scale(0.4); } 15% { opacity: 1; transform: scale(1.2); } 100% { opacity: 0; transform: scale(0.8); } }
+@keyframes x-ld-bob { 50% { transform: translateY(-1.5px) scale(1.04); } }
+@keyframes x-ld-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes x-ld-shim { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .x-ld__radar::before, .x-ld__blip, .x-ld__face, .x-ld__face::before, .x-ld__face::after, .x-ld__bars i { animation: none; }
+  .x-ld__blip { opacity: 1; }
+}

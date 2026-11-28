@@ -72,3 +72,53 @@
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
 })();
+
+/* Loading state (v47): turns each plain "Loading …" into a cute radar with
+   rotating, personal messages. Site code still replaces it when data lands. */
+(function () {
+  var LINES = {
+    releases: ["Scanning today's launches", "Catching fresh drops", "Checking every lab's blog"],
+    models: ["Waking up the models", "Lining up the smartest ones", "Reading the leaderboards"],
+    tools: ["Sharpening the tools", "Finding tools you'll open today", "Sorting the good from the hype"],
+    offers: ["Hunting free offers", "Checking what's still free", "Counting the deals"],
+    alternatives: ["Finding free alternatives", "Skipping the paywalls", "Matching free picks"],
+    apps: ["Spotting new AI apps", "Unboxing fresh apps", "Checking what just shipped"],
+    benchmarks: ["Crunching benchmark scores", "Lining up the numbers", "Running the race"],
+    charts: ["Drawing the charts", "Plotting the scores", "Connecting the dots"],
+    prompts: ["Polishing prompts", "Picking prompts that work", "Warming up the words"],
+    saved: ["Fetching your saved picks", "Opening your stash", "Getting your list"],
+    def: ["Tuning the radar", "Almost there", "Picking up signals"]
+  };
+  var RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function first() {
+    try { var u = window.__radarAuth && window.__radarAuth.getUser(); if (!u) return "";
+      var m = u.user_metadata || {}; var n = (m.full_name || m.name || "").trim().split(" ")[0]; return n; } catch (e) { return ""; }
+  }
+  function key(t) { t = t.toLowerCase(); for (var k in LINES) if (t.indexOf(k) !== -1) return k; if (t.indexOf("alternative") !== -1) return "alternatives"; return "def"; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function upgrade(el) {
+    if (el.classList.contains("x-ld")) return;
+    var label = (el.textContent || "").trim(), lines = LINES[key(label)], i = 0;
+    el.classList.add("x-ld");
+    el.setAttribute("role", "status"); el.setAttribute("aria-label", label || "Loading");
+    el.innerHTML = '<span class="x-ld__radar" aria-hidden="true"><span class="x-ld__blip"></span><span class="x-ld__blip"></span><span class="x-ld__blip"></span><span class="x-ld__face"></span></span>' +
+      '<span class="x-ld__body" aria-hidden="true"><span class="x-ld__msg"></span><span class="x-ld__bars"><i></i><i></i></span></span>';
+    var msg = el.querySelector(".x-ld__msg");
+    function text() { var n = first(), l = lines[i % lines.length] + "…"; return n && i % lines.length === 0 ? "Hey <b>" + esc(n) + "</b>, " + esc(l.charAt(0).toLowerCase() + l.slice(1)) : esc(l); }
+    msg.innerHTML = text();
+    if (RM) return;
+    var t = setInterval(function () {
+      if (!el.isConnected) return clearInterval(t);
+      msg.classList.add("is-out");
+      setTimeout(function () { i++; msg.innerHTML = text(); msg.classList.remove("is-out"); }, 350);
+    }, 1800);
+  }
+  function scan(root) { [].forEach.call((root || document).querySelectorAll(".x-loading:not(.x-ld)"), upgrade); }
+  scan();
+  if (window.MutationObserver) new MutationObserver(function (ms) {
+    for (var a = 0; a < ms.length; a++) for (var b = 0; b < ms[a].addedNodes.length; b++) {
+      var n = ms[a].addedNodes[b]; if (n.nodeType !== 1) continue;
+      if (n.classList.contains("x-loading")) upgrade(n); else if (n.querySelector) scan(n);
+    }
+  }).observe(document.body, { childList: true, subtree: true });
+})();
