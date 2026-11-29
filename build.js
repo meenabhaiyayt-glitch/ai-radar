@@ -39,7 +39,7 @@ if (!cfg.includes("__SUPABASE_URL__") || !cfg.includes("__SUPABASE_ANON_KEY__"))
 cfg = cfg.split("__SUPABASE_URL__").join(url).split("__SUPABASE_ANON_KEY__").join(key);
 fs.writeFileSync(cfgPath, cfg);
 // SEO (v51): absolute canonical/og URLs, sitemap.xml and robots.txt Sitemap line.
-const SITE = String(process.env.SITE_URL || "https://1stinai.vercel.app").replace(/\/+$/, "");
+const SITE = String(process.env.SITE_URL || "https://ai.meenai.in").replace(/\/+$/, "");
 const pages = ["index", "releases", "models", "benchmarks", "tools", "apps", "offers", "alternatives", "prompts", "preferences"];
 const today = new Date().toISOString().slice(0, 10);
 for (const p of pages) {
