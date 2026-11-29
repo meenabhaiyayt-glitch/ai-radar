@@ -1,0 +1,2 @@
+AI Radar content last refreshed from the Google Sheet: 2026-11-29 19:55 IST (pre-render v55).
+This file is only a redeploy trigger: the daily content cron touches it after Sheet updates so Vercel rebuilds and the pre-rendered HTML stays in sync with the Sheet.
