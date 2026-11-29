@@ -62,7 +62,7 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 #quiz-promo .x-feed__btn:active { transform: scale(0.97); }
 
 /* chips that keep moving to new spots around the button */
-.x-feed__chips { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; z-index: 1; }
+.x-feed__chips { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; z-index: 1; pointer-events: none; }
 .x-feed__chips li { position: absolute; left: var(--x, 50%); top: var(--y, 50%); translate: -50% -50%; white-space: nowrap;
   display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px; font: 500 13px/1 var(--sans); letter-spacing: -0.01em;
   color: var(--text-primary); background: var(--x-glass-2); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);

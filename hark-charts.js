@@ -403,7 +403,11 @@
   var LABELS = {
     values: function () {
       return {
-        display: dense(everyPoint), offset: 2, harkRoom: true,
+        /* Every bar gets its value label: display "auto" hid every other
+           label on dense charts. Shrink the font instead when there are
+           many bars, so labels fit without colliding. */
+        display: always(everyPoint), offset: 2, harkRoom: true,
+        font: function (ctx) { var n = (ctx.chart.data.labels || []).length; return { family: cssVar("--chart-mono"), size: n > 14 ? 10 : (n > 10 ? 11 : 12) }; },
         anchor: function (ctx) { return valueOf(ctx) < 0 ? "start" : "end"; },
         align: function (ctx) {
           var negative = valueOf(ctx) < 0;
