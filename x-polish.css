@@ -267,3 +267,9 @@ li.is-done .x-build__dot::before { content: "✓"; }
 .x-faq[open] summary::after { transform: rotate(45deg); }
 .x-faq summary h3 { margin: 0; font-size: 16px; }
 .x-faq p { margin: 10px 0 0; color: var(--text-secondary); }
+.x-author { display: flex; gap: 16px; align-items: center; padding: 16px 18px; margin: 0 0 16px; border: 1px solid var(--x-line, rgba(127,127,127,.2)); border-radius: 18px; }
+.x-author img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex: none; }
+.x-author h3 { margin: 2px 0 4px; font-size: 18px; }
+.x-author p { margin: 0; color: var(--text-secondary); }
+.x-author__by { font: 400 11px/1 var(--x-mono, ui-monospace, monospace); letter-spacing: .14em; text-transform: uppercase; }
+.x-copyright a { color: inherit; }
