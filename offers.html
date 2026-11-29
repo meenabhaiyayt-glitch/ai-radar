@@ -24,6 +24,7 @@
     <script type="application/ld+json" id="x-ld">
       {"@context":"https://schema.org","@type":"WebSite","name":"AI Radar","description":"Free AI offers and promos live now, with how-to-claim steps and end dates.","inLanguage":"en"}
     </script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "__SITE__/"}, {"@type": "ListItem", "position": 2, "name": "Free AI Offers", "item": "__SITE__/offers"}]}</script>
     <meta name="theme-color" content="#07070d" />
     <meta name="color-scheme" content="dark light" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -32,6 +33,8 @@
     <meta name="apple-mobile-web-app-title" content="AI Radar" />
     <link rel="manifest" href="manifest.json" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://mbquzqixnjmdnscvkkgj.supabase.co" crossorigin />
+    <link rel="dns-prefetch" href="https://docs.google.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
@@ -39,7 +42,7 @@
     />
     <link rel="stylesheet" href="hark.css" />
     <link rel="stylesheet" href="hark-hero.css" />
-    <link rel="stylesheet" href="hark-charts.css" />
+    
     <link rel="stylesheet" href="site.css" />
     <link rel="stylesheet" href="x-polish.css" />
     <script>
@@ -74,10 +77,11 @@
       </header>
 
       <main class="main">
+        <nav class="x-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><span aria-current="page">Free AI Offers</span></nav>
 <section class="section" id="free" data-nav="Free">
           <div class="head">
             <p class="head__eyebrow">Free offers &amp; promos · global</p>
-            <h2><span id="offer-live-n"></span> offers live now, <span id="offer-ended-n"></span> already closed.</h2>
+            <h1><span id="offer-live-n"></span> offers live now, <span id="offer-ended-n"></span> already closed.</h1>
             <div class="head__sub x-stamp"><span class="x-src">Checked Nov 2026</span><span class="x-src">Last updated: 26 Nov 2026</span><span class="x-src">Official offer pages</span></div>
           </div>
           <p class="x-soon" id="offer-soon" hidden></p>
@@ -95,6 +99,7 @@
 
       <footer class="foot">
         <p><strong>AI Radar</strong> · Data as of 26 Nov 2026 · Sources: Artificial Analysis, LMArena, Vals AI, ArtificialWatch, BenchLeader, official company blogs. Not affiliated with any AI company.</p>
+        <nav class="x-explore" aria-label="Explore AI Radar"><a href="/">Home</a><a href="/releases">Release Log</a><a href="/models">AI Models</a><a href="/benchmarks">Benchmarks</a><a href="/tools">AI Tools</a><a href="/apps">New Apps</a><a href="/offers">Free Offers</a><a href="/alternatives">Free Alternatives</a><a href="/prompts">Prompts</a></nav>
         <nav aria-label="Site information"><a href="/#about">About</a><a href="/#contact">Contact</a><a href="/#privacy">Privacy Policy</a><a href="/#disclaimer">Disclaimer</a></nav>
         <nav aria-label="Back to sections" data-auto></nav>
         <p class="x-copyright">© 2026 AI Radar</p>
@@ -114,9 +119,6 @@
     <script src="config.js"></script>
     <script src="data-loader.js"></script>
     <script src="hark.js"></script>
-    <script src="chart.js"></script>
-    <script src="datalabels.js"></script>
-    <script src="hark-charts.js"></script>
     <script src="logos.js"></script>
     <script src="site.js"></script>
     <script src="x-polish.js"></script>

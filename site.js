@@ -1137,7 +1137,7 @@ function radarSlug(s) {
         function logo(co, txt, img) {
           var c = CO[co] || [co.slice(0, 2).toUpperCase(), "#8b5cf6", "#22d3ee"];
           var svg = (typeof LOGO_SVG !== "undefined" && LOGO_SVG[co]) ? LOGO_SVG[co] : "";
-          var inner = img ? '<img src="' + esc(img) + '" alt="">' : (svg || esc(txt || c[0]));
+          var inner = img ? '<img src="' + esc(img) + '" alt="' + esc(co) + ' logo" width="24" height="24" loading="lazy" decoding="async">' : (svg || esc(txt || c[0]));
           return '<span class="x-logo" style="--a:' + c[1] + ";--b:" + c[2] + '" aria-hidden="true">' + inner + "</span>";
         }
 
@@ -1774,8 +1774,9 @@ function radarSlug(s) {
         if (CONFIG.SITE_URL) {
           var base = String(CONFIG.SITE_URL).replace(/\/+$/, ""), home = base + "/", img = base + "/hero-ai.webp";
           var setMeta = function (sel, v) { var m = d.querySelector(sel); if (m) m.setAttribute("content", v); };
-          $("#x-canonical").setAttribute("href", home);
-          setMeta('meta[property="og:url"]', home); setMeta('meta[property="og:image"]', img); setMeta('meta[name="twitter:image"]', img);
+          var here = base + (location.pathname.replace(/\.html$/, "").replace(/\/index$/, "/") || "/");
+          $("#x-canonical").setAttribute("href", here);
+          setMeta('meta[property="og:url"]', here); setMeta('meta[property="og:image"]', img); setMeta('meta[name="twitter:image"]', img);
           try { var ld = $("#x-ld"), lj = JSON.parse(ld.textContent); lj.url = home; ld.textContent = JSON.stringify(lj); } catch (e) {}
         }
 
