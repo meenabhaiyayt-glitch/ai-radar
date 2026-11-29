@@ -422,7 +422,7 @@
 /* Phase 1 — toast */
 .x-toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 80; max-width: calc(100% - 32px); padding: 10px 16px; border-radius: var(--r-pill); background: var(--fill-primary); color: var(--text-primary-on); font: var(--type-label); box-shadow: var(--x-shadow); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .x-toast[hidden] { display: none; }
-.x-notif-prompt { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 80; width: min(420px, calc(100% - 32px)); padding: 16px; border-radius: var(--r-card, 16px); background: var(--hatch-widget-surface); color: var(--hatch-widget-text); border: 1px solid var(--hatch-widget-border); box-shadow: var(--x-shadow); font: var(--type-body); }
+.x-notif-prompt { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 80; width: min(420px, calc(100% - 32px)); padding: 16px; border-radius: var(--r-card, 16px); background: var(--fill-primary-on); color: var(--text-primary); border: 1px solid var(--x-line); box-shadow: var(--x-shadow); font: var(--type-body); }
 .x-notif-prompt p { margin: 0 0 12px; }
 .x-notif-prompt__btns { display: flex; gap: 8px; }
 @media (max-width: 899px) { .x-toast { bottom: calc(var(--x-tabbar) + 14px); } .x-notif-prompt { bottom: calc(var(--x-tabbar) + 14px); } }
@@ -451,6 +451,11 @@
 .x-cmp-tray__actions { display: flex; gap: 8px; flex: none; }
 .x-cmp-tray__actions .x-cbtn { flex: none; }
 @media (max-width: 899px) { .x-cmp-tray { bottom: calc(var(--x-tabbar) + 10px); } }
+/* Compare tray: while it is visible, pad the models grid so the fixed tray
+   never covers the bottom row's Save/Follow buttons (body class toggled
+   in cmpSync). Desktop tray ~60px + 16px offset; mobile adds the tab bar. */
+body.has-cmp-tray #model-grid { padding-bottom: 110px; }
+@media (max-width: 899px) { body.has-cmp-tray #model-grid { padding-bottom: 170px; } }
 .x-cmp-card { width: min(920px, 100%); }
 .x-cmp-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .x-cmp-head h2 { font: var(--type-heading); }

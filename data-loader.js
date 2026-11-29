@@ -30,8 +30,42 @@ var PCATS = ["All", "ChatGPT", "Gemini", "Claude", "Image", "Video", "Coding", "
 
 var PH = "https://www.producthunt.com";
 
-/* Offer countdown deadlines, by offer index (0-based, same order as the Offers tab). Config, not content. */
-var OFFER_TIME = { 0: { end: "2026-12-31T23:59:59+05:30" }, 1: { opens: "2026-11-30T00:00:00+05:30" }, 2: { end: "2026-12-04T23:59:59+05:30" } };
+/* Offer countdown deadlines, by offer index (0-based, same order as the Offers tab). Config, not content.
+   Every date below is copied from that offer's own Sheet description/steps — never invented:
+   0 Google AI Plus "Redeem by 31 Dec 2026" · 1 ChatGPT Academic "Applications open 30 Nov 2026"
+   · 2 SWE-2 Flash "until 4 Dec 2026" · 8 HeyGen Voice Turbo "Ends 30 Nov 2026"
+   · 9 Muse Glimmer "through 30 Nov 2026" · 37 Kiroween "Request by 1 Dec 2026, 12:00 PM PT"
+   · 39 JetBrains Junie Lite "valid until 31 Dec 2026" · 65 Z.ai AutoClaw "tokens expire 29 Nov 2026, 23:59 UTC+8" (= 21:29 IST)
+   · 66 Kimi for Science "applications close 8 Dec 2026" · 67 PolyAI "sign-ups before 1 Dec 2026"
+   · 80 ZCode "Expires 30 Nov 2026 ~8:00 AM" (approximate, as the Sheet states).
+   Offers with no determinable date get no entry and show no countdown. */
+var OFFER_TIME = { 0: { end: "2026-12-31T23:59:59+05:30" }, 1: { opens: "2026-11-30T00:00:00+05:30" }, 2: { end: "2026-12-04T23:59:59+05:30" }, 8: { end: "2026-11-30T23:59:59+05:30" }, 9: { end: "2026-11-30T23:59:59+05:30" }, 37: { end: "2026-12-01T12:00:00-08:00" }, 39: { end: "2026-12-31T23:59:59+05:30" }, 65: { end: "2026-11-29T23:59:00+08:00" }, 66: { end: "2026-12-08T23:59:59+05:30" }, 67: { end: "2026-11-30T23:59:59+05:30" }, 80: { end: "2026-11-30T08:00:00+05:30" } };
+
+/* General month-name date parser: "Nov 27", "27 Nov", "Dec 1", "2026-11-27" -> UTC ms.
+   Plain numbers are legacy Apps days (November). Months Sep-Dec are 2026,
+   Jan-Aug are 2027 (site content starts Sep 2026). Used by buildLog/buildApps
+   sorting and by site.js (log dates, NEW badge). */
+var RADAR_MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+function radarDateMs(s) {
+  s = String(s == null ? "" : s).trim();
+  if (!s) return NaN;
+  var m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return Date.UTC(+m[1], +m[2] - 1, +m[3]);
+  m = s.match(/([A-Za-z]{3,9})\s+(\d{1,2})(?:\s*,?\s*(\d{4}))?/);
+  if (m) { var mo = RADAR_MONTHS[m[1].slice(0, 3).toLowerCase()]; if (mo === undefined) return NaN; return Date.UTC(m[3] ? +m[3] : (mo >= 8 ? 2026 : 2027), mo, +m[2]); }
+  m = s.match(/^(\d{1,2})\s+([A-Za-z]{3,9})(?:\s*,?\s*(\d{4}))?/);
+  if (m) { var mo2 = RADAR_MONTHS[m[2].slice(0, 3).toLowerCase()]; if (mo2 === undefined) return NaN; return Date.UTC(m[3] ? +m[3] : (mo2 >= 8 ? 2026 : 2027), mo2, +m[1]); }
+  if (/^\d+$/.test(s)) return Date.UTC(2026, 10, +s); /* legacy plain number = Nov day */
+  var d = Date.parse(s);
+  return isNaN(d) ? NaN : d;
+}
+function radarDateSort(a, b) { /* descending by parsed date; unparseable sorts last */
+  var ma = radarDateMs(a), mb = radarDateMs(b);
+  if (isNaN(ma) && isNaN(mb)) return 0;
+  if (isNaN(ma)) return 1;
+  if (isNaN(mb)) return -1;
+  return mb - ma;
+}
 
 (function () {
   "use strict";
@@ -94,9 +128,12 @@ var OFFER_TIME = { 0: { end: "2026-12-31T23:59:59+05:30" }, 1: { opens: "2026-11
     }).filter(function (t) { return t[0] !== ""; });
   }
   function buildApps(rows) {
-    return rows.map(function (r) {
+    var apps = rows.map(function (r) {
       return [s(r[0]), s(r[1]), s(r[2]), s(r[3]), s(r[4]), s(r[5]), s(r[6]), s(r[7]) || PH, s(r[8])]; /* Day is a date string (e.g. "Oct 6"); Logo URL */
     }).filter(function (a) { return a[0] !== ""; });
+    /* Newest launch first by parsed Day (the Sheet is not in date order — Nov 23 "Claude Ship" sat last). */
+    apps.sort(function (a, b) { return radarDateSort(a[2], b[2]); });
+    return apps;
   }
   function buildOffers(rows) {
     return rows.map(function (r) {
@@ -112,9 +149,12 @@ var OFFER_TIME = { 0: { end: "2026-12-31T23:59:59+05:30" }, 1: { opens: "2026-11
       .filter(function (p) { return p[0] !== "" && p[1] !== ""; });
   }
   function buildLog(rows) {
-    return rows.map(function (r) {
+    var log = rows.map(function (r) {
       return [s(r[0]), s(r[1]), s(r[2]), s(r[3]), s(r[4]), s(r[5])];
     }).filter(function (l) { return l[0] !== "" && l[2] !== ""; });
+    /* Release Log is newest-first: the Sheet is not in date order (Nov 27 rows sit after Nov 20). */
+    log.sort(function (a, b) { return radarDateSort(a[0], b[0]); });
+    return log;
   }
   function buildBench(rows) {
     /* rows: [source, label, meta, chartTitle, unit, tall, model, score] */
@@ -234,8 +274,11 @@ var OFFER_TIME = { 0: { end: "2026-12-31T23:59:59+05:30" }, 1: { opens: "2026-11
     var timeout = new Promise(function (_, rej) {
       setTimeout(function () { rej(new Error("sheet timeout")); }, SHEET_TIMEOUT_MS);
     });
+    /* Sheet data is fetched fresh on every load (the SW is network-first too,
+       but a first visit has no SW yet, so the browser HTTP cache must not
+       serve a stale Sheet either). */
     var all = Promise.all(TABS.map(function (tab) {
-      return fetch(gvizUrl(tab), { cache: "default" }).then(function (resp) {
+      return fetch(gvizUrl(tab), { cache: "no-store" }).then(function (resp) {
         if (!resp.ok) throw new Error("HTTP " + resp.status + " for " + tab);
         return resp.text();
       }).then(parseGviz);

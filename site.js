@@ -27,12 +27,26 @@ function loadAds() {
 
 /* cookie consent (ported from the GitHub redesign, commit de1e833):
    first visit shows the banner; ads load only if advertising is accepted.
-   Runs only on pages that carry the #consent banner (the home page). */
+   The banner + modal are built here when the page has none, so consent
+   (and the footer "Cookie settings" button) works on every page. */
 (function () {
   var d = document;
   var bar = d.querySelector("#consent");
   var modal = d.querySelector("#consent-modal");
-  if (!bar || !modal) return;
+  /* The banner + modal markup lived only in index.html, so "Cookie settings"
+     was dead on every other page. Build them here (same markup as home). */
+  if (!bar) {
+    bar = d.createElement("div");
+    bar.className = "x-consent"; bar.id = "consent"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Cookie consent"); bar.hidden = true;
+    bar.innerHTML = '<p>We use cookies to improve your experience, measure traffic and show ads. <a class="link" href="#privacy">Privacy Policy</a></p><div class="x-consent__btns"><button type="button" class="x-cbtn x-cbtn--main" data-consent="all">Accept all</button><button type="button" class="x-cbtn" data-consent="none">Reject non-essential</button><button type="button" class="x-cbtn x-cbtn--ghost" data-consent="custom">Customize</button></div>';
+    d.body.appendChild(bar);
+  }
+  if (!modal) {
+    modal = d.createElement("div");
+    modal.className = "x-cmodal"; modal.id = "consent-modal"; modal.hidden = true;
+    modal.innerHTML = '<div class="x-cmodal__card" role="dialog" aria-modal="true" aria-labelledby="cm-title" tabindex="-1"><h2 id="cm-title">Cookie preferences</h2><p class="fineprint">Choose which cookies AI Radar may use. You can change this any time from the footer.</p><label class="x-tog"><span><b>Necessary</b><small>Theme, votes and this choice. Always on.</small></span><input type="checkbox" checked disabled /><i aria-hidden="true"></i></label><label class="x-tog"><span><b>Analytics</b><small>Anonymous traffic measurement.</small></span><input type="checkbox" id="cm-analytics" /><i aria-hidden="true"></i></label><label class="x-tog"><span><b>Advertising</b><small>Google AdSense ads, which may use cookies.</small></span><input type="checkbox" id="cm-ads" /><i aria-hidden="true"></i></label><div class="x-consent__btns"><button type="button" class="x-cbtn x-cbtn--main" id="cm-save">Save preferences</button><button type="button" class="x-cbtn x-cbtn--ghost" id="cm-close">Cancel</button></div></div>';
+    d.body.appendChild(modal);
+  }
   var $ = function (s) { return d.querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); };
   var KEY = "air_consent", card = modal.querySelector(".x-cmodal__card"), lastFocus = null;
@@ -187,7 +201,7 @@ function radarSlug(s) {
     .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80) || "item";
 }
 
-/* Phase 1 — onboarding quiz + personal prefs. First login shows a 5-question
+/* Phase 1 — onboarding quiz + personal prefs. First login shows a 4-question
    quiz (country first, "where did you hear about us" last); answers save to
    Supabase user_preferences. Runs on every page, independent of Sheet data.
    Any failure hides the quiz — the site must never break because of it. */
@@ -199,7 +213,6 @@ function radarSlug(s) {
     var INTERESTS = ["Free Alternatives", "Best AI Models", "Free Offers", "New Tools", "Prompts & Tricks"];
     var USES = ["Coding", "Images / Video", "Writing", "Business", "Study", "Bas explore karna hai"];
     var REFERRALS = ["Google", "YouTube", "Instagram", "Friend", "Other"];
-    var CURR = { India: "₹", USA: "$", UK: "£", UAE: "AED ", Canada: "C$", Australia: "A$" };
     /* Phase 1 fix — icons on every quiz option: country flags, referral
        platform logos (Google = inline G, YouTube/Instagram = self-hosted
        Simple Icons in logos/), emoji for the rest. data-v stays the plain
@@ -338,6 +351,10 @@ function radarSlug(s) {
         '<button type="button" class="x-cbtn x-cbtn--main" id="x-quiz-next">Next</button></div></div>';
       d.body.appendChild(modal);
       modal.querySelector("#x-quiz-close").addEventListener("click", skipAll);
+      /* Escape + backdrop click close the quiz, like the compare modal (and
+         the × button). Closing counts as skipping: partial answers save. */
+      modal.addEventListener("click", function (e) { if (e.target === modal) skipAll(); });
+      modal.addEventListener("keydown", function (e) { if (e.key === "Escape") skipAll(); });
       modal.querySelector("#x-quiz-back").addEventListener("click", function () { if (step > 0) { step--; renderStep(); } });
       modal.querySelector("#x-quiz-skip").addEventListener("click", function () { next(true); });
       modal.querySelector("#x-quiz-next").addEventListener("click", function () { next(false); });
@@ -1068,6 +1085,11 @@ function radarSlug(s) {
         /* Phase 3 — Follow button. The id uses slug() (the anonymous votes
            id), so a follow and a vote share one item identity. */
         function followBtn(type, id, name) { return '<button type="button" class="x-follow" data-follow-type="' + type + '" data-follow-id="' + esc(id) + '" data-follow-name="' + esc(name) + '" aria-pressed="false">+ Follow</button>'; }
+        /* Price units: LLMs are per 1M tokens, image models per image, video
+           models per minute — the Sheet price already carries the unit
+           ("$0.21 / image"); the old "Price / 1M" label was wrong for 14 models. */
+        function priceUnit(m) { var t = String(m[6] || ""); return /\bimage\b/.test(t) ? "/ image" : /\bvideo\b/.test(t) ? "/ min" : "/ 1M"; }
+        function priceVal(m) { var v = String(m[3] || ""), t = String(m[6] || ""); if (/\bimage\b/.test(t)) v = v.replace(/\s*\/\s*image\s*$/i, ""); else if (/\bvideo\b/.test(t)) v = v.replace(/\s*\/\s*min\s*$/i, ""); return v; }
         /* a grid with data-limit="N" (home-page previews) renders only its first N items */
         function lim(arr, sel) { var g = $(sel), n = g ? +g.dataset.limit || 0 : 0; return n ? arr.slice(0, n) : arr; }
 
@@ -1145,8 +1167,12 @@ function radarSlug(s) {
         if ($("#ticker")) $("#ticker").innerHTML = tick.concat(tick).map(function (t, i) { return "<li" + (i >= tick.length ? ' aria-hidden="true"' : "") + ">" + esc(t) + "</li>"; }).join("");
 
         /* release log: date, lab, model, note, tag, price */
-        function renderLogList() { if ($("#log-list")) $("#log-list").innerHTML = persList(LOG, "log").map(function (r, i) {
-          return '<li class="' + (i >= 10 ? "is-more" : "") + '"><time>' + r[0].replace("Nov ", "11-").replace(/-(\d)$/, "-0$1") + "</time><div><span class=\"lab\">" + esc(r[1]) + "</span> <span class=\"mdl\">" + esc(r[2]) + "</span>" +
+        /* Date helper (bug 12): "Nov 27" / "Dec 1" -> "11-27" / "12-01". The old
+           code only converted "Nov ", so December dates rendered raw. */
+        function rdm(s) { try { return (typeof radarDateMs === "function") ? radarDateMs(s) : Date.parse(s); } catch (e) { return NaN; } }
+        function logTime(s) { var ms = rdm(s); if (isNaN(ms)) return esc(s); var dt = new Date(ms); return ("0" + (dt.getUTCMonth() + 1)).slice(-2) + "-" + ("0" + dt.getUTCDate()).slice(-2); }
+        function renderLogList() { if ($("#log-list")) $("#log-list").innerHTML = persList(LOG.slice().sort(function (a, b) { var ma = rdm(a[0]), mb = rdm(b[0]); return (isNaN(mb) ? 0 : mb) - (isNaN(ma) ? 0 : ma); }), "log").map(function (r, i) {
+          return '<li class="' + (i >= 10 ? "is-more" : "") + '"><time>' + logTime(r[0]) + "</time><div><span class=\"lab\">" + esc(r[1]) + "</span> <span class=\"mdl\">" + esc(r[2]) + "</span>" +
             (NEWD[r[0]] ? ' <span class="x-new">NEW</span>' : "") + (r[3] ? '<span class="note">' + esc(r[3]) + "</span>" : "") + '</div><div class="side"><span class="tag">#' + esc(r[4]) + "</span>" +
             (r[5] ? '<span class="price">' + esc(r[5]) + "</span>" : "") + "</div></li>";
         }).join(""); } renderLogList();
@@ -1164,7 +1190,7 @@ function radarSlug(s) {
           return '<article class="x-card x-rv" data-tags="' + m[6] + '" data-q="' + esc((m[0] + " " + m[1] + " " + m[2] + " " + m[5] + " " + m[6]).toLowerCase()) + '">' +
             '<div class="x-top">' + logo(m[1], null, m[8]) + "<div><h3>" + esc(m[0]) + '</h3><p class="x-co">' + esc(m[1]) + (/open/.test(m[6]) ? " · Open-weights" : "") + "</p></div>" + (m[7] ? '<span class="x-new">NEW</span>' : "") + "</div>" +
             "<p>" + esc(m[2]) + '</p><ul class="x-scores">' + m[4].map(function (s) { return "<li><b>" + esc(s[0]) + "</b>" + esc(s[1]) + "</li>"; }).join("") + "</ul>" +
-            '<dl class="x-meta">' + (m[3] ? "<dt>Price / 1M</dt><dd>" + esc(m[3]) + "</dd>" : "") + "<dt>Best for</dt><dd>" + esc(m[5]) + "</dd></dl>" +
+            '<dl class="x-meta">' + (m[3] ? "<dt>Price " + priceUnit(m) + "</dt><dd>" + esc(priceVal(m)) + "</dd>" : "") + "<dt>Best for</dt><dd>" + esc(m[5]) + "</dd></dl>" +
             (_canCmp ? '<button type="button" class="x-cmp-btn" data-cmp="' + esc(m[0]) + '" aria-pressed="false">+ Compare</button>' : "") + uvoteBtn("model", slug(m[0]), m[0]) + saveBtn("model", m[0]) + followBtn("model", slug(m[0]), m[0]) + "</article>";
         }).join("") + '<p class="x-empty" hidden>No models match. Try another filter.</p>'; } renderModels();
 
@@ -1182,13 +1208,19 @@ function radarSlug(s) {
               b.disabled = !on && cmpSel.length >= CMP_MAX;
             });
             tray.hidden = cmpSel.length === 0;
+            /* Bottom padding (site.css) keeps the fixed tray from covering
+               the bottom row's Save/Follow buttons while it is visible. */
+            document.body.classList.toggle("has-cmp-tray", cmpSel.length > 0);
             cmpList.innerHTML = cmpSel.map(function (n) {
               return '<span class="x-cmp-chip">' + esc(n) + '<button type="button" data-cmp-x="' + esc(n) + '" aria-label="Remove ' + esc(n) + '">×</button></span>';
             }).join("");
             cmpGo.disabled = cmpSel.length < 2;
             cmpGo.textContent = cmpSel.length < 2 ? "Pick " + (2 - cmpSel.length) + " more" : "Compare " + cmpSel.length + " models";
           }
-          function cmpNum(v) { var n = parseFloat(String(v).replace(/[%#,]/g, "")); return isNaN(n) ? null : n; }
+          /* Prices arrive as "$8 / $40" (input/output per 1M) or "$0.21 / image":
+             parse the FIRST number, so the price row can be compared at all
+             (parseFloat("$8…") is NaN, so the old code never highlighted it). */
+          function cmpNum(v) { var t = String(v).replace(/,/g, ""), m = t.match(/-?\d+(?:\.\d+)?/); if (!m) return null; var n = parseFloat(m[0]); return isNaN(n) ? null : n; }
           function cmpOpen() {
             var ms = cmpSel.map(function (n) { return MODELS.filter(function (m) { return m[0] === n; })[0]; }).filter(Boolean);
             if (ms.length < 2) return;
@@ -1197,18 +1229,23 @@ function radarSlug(s) {
             var head = "<tr><th></th>" + ms.map(function (m) {
               return '<th><div class="x-cmp-m">' + logo(m[1], null, m[8]) + "<div><b>" + esc(m[0]) + "</b><span>" + esc(m[1]) + "</span></div></div></th>";
             }).join("") + "</tr>";
-            function row(label, get) {
+            function row(label, get, minBest) {
               var vals = ms.map(function (m) { return get(m); });
               var nums = vals.map(function (v) { return v == null ? null : cmpNum(v); });
-              /* highlight the max only when every present value is a plain number/% (never a rank like "#1") */
+              /* highlight the best only when every present value is a plain number/% (never a rank like "#1"):
+                 highest wins for benchmark scores, LOWEST wins for prices. */
               var allNum = vals.every(function (v, i) { return v == null || (nums[i] !== null && String(v).charAt(0) !== "#"); });
               var best = null;
-              if (allNum) { var present = nums.filter(function (n) { return n !== null; }); if (present.length > 1) best = Math.max.apply(null, present); }
+              if (allNum) { var present = nums.filter(function (n) { return n !== null; }); if (present.length > 1) best = minBest ? Math.min.apply(null, present) : Math.max.apply(null, present); }
               return "<tr><th>" + esc(label) + "</th>" + vals.map(function (v, i) {
                 return "<td" + ((best !== null && nums[i] === best) ? ' class="x-best"' : "") + ">" + (v == null ? "—" : esc(v)) + "</td>";
               }).join("") + "</tr>";
             }
-            var rows = row("Price / 1M", function (m) { return m[3] || null; });
+            /* Price row: label follows the compared models' unit (all image -> "/ image",
+               all video -> "/ min", all LLM -> "/ 1M"; mixed -> plain "Price" with the
+               unit kept in each cell). Cheapest wins. */
+            var _pu = ms.map(priceUnit), _sameUnit = _pu.every(function (u) { return u === _pu[0]; });
+            var rows = row(_sameUnit ? "Price " + _pu[0] : "Price", function (m) { return _sameUnit ? priceVal(m) : (m[3] || null); }, true);
             rows += row("Best for", function (m) { return m[5] || null; });
             labels.forEach(function (lb) {
               rows += row(lb, function (m) {
@@ -1287,7 +1324,9 @@ function radarSlug(s) {
         /* new assistants, apps & websites: name, maker, day (Nov), date note, category, description, pricing, url */
         var NGROUP = { Assistant: "agents", Agent: "agents", App: "apps", Website: "apps", Browser: "browsers", Creative: "creative", Study: "study", Dev: "dev" };
         function appDate(d) { d = String(d); return /^\d+$/.test(d) ? "Nov " + d : d; } /* plain number = Nov day (legacy/fallback); otherwise a full date like "Oct 6" */
-        function appIsNew(d) { d = String(d); var m = d.match(/(\d+)/); var n = m ? +m[1] : 0; var isNov = d.indexOf("Nov") > -1 || /^\d+$/.test(d); return isNov && n >= 17 && n <= 24; }
+        /* NEW badge: rolling 14-day window from the launch date (the old
+           code hardcoded the Nov 17–24 window, so the badge died on Nov 25). */
+        function appIsNew(d) { var ms = rdm(d); if (isNaN(ms)) return false; var age = Date.now() - ms; return age >= 0 && age <= 14 * 864e5; }
         function tier(p) { return /^free$/i.test(p) ? "free" : /paid/i.test(p) ? "paid" : "freemium"; }
         function host(u) { var h = u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, ""); return h === "producthunt.com" ? "Product Hunt" : h; }
         if ($("#new-grid")) $("#new-grid").innerHTML = lim(APPS, "#new-grid").map(function (a) {
@@ -1361,7 +1400,11 @@ function radarSlug(s) {
           var id = box.dataset.vid, up = !!VS.v[id], r = VS.r[id] || 0, b = box.querySelector(".x-up"), n = upCount(id);
           b.setAttribute("aria-pressed", up); b.querySelector("span").textContent = n;
           b.setAttribute("aria-label", "Upvote " + box.dataset.vname + ", " + n + (n === 1 ? " vote" : " votes"));
-          $$(".x-star", box).forEach(function (s, i) { s.classList.toggle("is-on", i < r); s.setAttribute("aria-pressed", i + 1 === r); });
+          /* Stars show the community average (rounded) until the user rates;
+             after that they show the user's own rating. Before this fix a
+             "5.0 ★ (2)" card showed 5 empty stars. */
+          var show = r || Math.round(avgRating(id));
+          $$(".x-star", box).forEach(function (s, i) { s.classList.toggle("is-on", i < show); s.setAttribute("aria-pressed", r ? i + 1 === r : false); });
           var l = box.querySelector(".x-rated");
           if (G) { var g = gs(id); l.hidden = !g.c; l.textContent = g.c ? (g.s / g.c).toFixed(1) + " ★ (" + g.c + ")" : ""; l.title = r ? "Your rating: " + r + "/5" : ""; }
           else { l.hidden = !r; l.textContent = r ? "Your rating: " + r + "/5" : ""; }
@@ -1376,9 +1419,10 @@ function radarSlug(s) {
             c.querySelector(".x-open").insertAdjacentHTML("beforebegin", '<div class="x-vote" data-vid="' + esc(id) + '" data-vname="' + esc(names[i]) + '"><button type="button" class="x-up" aria-pressed="false">' + THUMB + "<span>0</span></button>" +
               '<div class="x-stars" role="group" aria-label="Rate ' + esc(names[i]) + '">' + [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" class="x-star" data-n="' + n + '" aria-pressed="false" aria-label="Rate ' + n + " out of 5 star" + (n > 1 ? "s" : "") + '">' + STAR + "</button>"; }).join("") +
               '</div><span class="x-rated" hidden></span></div>');
-            /* Phase 2 — per-user vote button, right after the anonymous vote
-               box; same slug id, separate count (never mixed). */
-            c.querySelector(".x-vote").insertAdjacentHTML("afterend", uvoteBtn(key === "new" ? "app" : "tool", id, names[i]));
+            /* No second vote button here: the .x-vote box above IS the upvote
+               control (count + stars). The separate "▲ Upvote" button made
+               every tool/app card show two upvote controls; it stays only on
+               model cards, which have no .x-vote box. */
             paintVote(c.querySelector(".x-vote"));
           });
         }
@@ -1480,7 +1524,13 @@ function radarSlug(s) {
           } else return;
           vsave(); paintId(id);
         });
-        if (SB) {
+        /* Vote totals load async: a sort picked before they arrive ("Most
+           upvoted") sorted on local-only counts and looked broken. Re-sort
+           the moment totals land, and retry once if the fetch fails so a
+           hiccup can't leave totals unloaded forever. */
+        var _votesTries = 0;
+        function loadVotes() {
+          if (!SB) return;
           try {
             fetch(SB_URL + "/rest/v1/item_stats?select=item_id,upvotes,rating_sum,rating_count", { headers: sbHeaders() })
               .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -1494,9 +1544,10 @@ function radarSlug(s) {
                 var ns = $("#new-sort");
                 if (ns && ns.value !== "default") sortGrid("#new-grid", ns.value);
               })
-              .catch(function () {});
+              .catch(function () { if (++_votesTries < 2) setTimeout(loadVotes, 4000); });
           } catch (e) {}
         }
+        loadVotes();
         d.addEventListener("keydown", function (e) {
           var st = e.target.closest && e.target.closest(".x-star"); if (!st || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
           var nx = e.key === "ArrowRight" ? st.nextElementSibling : st.previousElementSibling;
@@ -1564,14 +1615,17 @@ function radarSlug(s) {
         /* Phase 2 — claimCur lives here (before the first renderOfferGrid
            call) so the filter never sees it undefined. */
         var claimCur = "all";
-        function claimBtn(name) { return '<button type="button" class="x-claim" data-claim-id="' + esc(radarSlug(name)) + '" data-claim-name="' + esc(name) + '" aria-pressed="false">Claim</button>'; }
+        /* Effective live state: Sheet live AND not past its OFFER_TIME end
+           (auto-END — the Sheet marks it 0 on the next daily run). */
+        function offerLive(o, i) { var t = OFFER_TIME[i]; return !!o[0] && !(t && t.end && Date.parse(t.end) <= Date.now()); }
+        function claimBtn(name, hidden) { return '<button type="button" class="x-claim" data-claim-id="' + esc(radarSlug(name)) + '" data-claim-name="' + esc(name) + '" aria-pressed="false"' + (hidden ? " hidden" : "") + '>Claim</button>'; }
         function renderOfferGrid() {
           var grid = $("#offer-grid"); if (!grid) return;
           var _off = OFFERS.map(function (o, i) { return { o: o, i: i }; });
           var _pc = (window.__radarPrefs && window.__radarPrefs.country) || "";
           var _pw = window.__radarPrefs ? persWords(window.__radarPrefs) : [];
           _off.sort(function (a, b) {
-            var live = (b.o[0] ? 1 : 0) - (a.o[0] ? 1 : 0);
+            var live = (offerLive(b.o, b.i) ? 1 : 0) - (offerLive(a.o, a.i) ? 1 : 0);
             if (live) return live;
             var rg = _pc ? ((((b.o[6] || "Global") === _pc) ? 1 : 0) - (((a.o[6] || "Global") === _pc) ? 1 : 0)) : 0;
             if (rg) return rg;
@@ -1581,9 +1635,14 @@ function radarSlug(s) {
           });
           grid.innerHTML = lim(_off, "#offer-grid").map(function (x) {
             var o = x.o, i = x.i;
-            return '<article class="x-card x-offer x-rv' + (o[0] ? "" : " is-ended") + '" data-o="' + i + '"><div class="x-top"><div><h3>' + esc(o[1]) + '</h3><p class="x-co">' + esc(o[2]) + '</p></div><span class="x-state' + (o[0] ? "" : " x-state--ended") + '"><span class="x-pulse"></span>' + (o[0] ? "LIVE" : "ENDED") + "</span>" + (o[6] && o[6] !== "Global" ? '<span class="x-badge">' + esc(o[6]) + " only</span>" : "") + "</div>" +
+            var _ot = OFFER_TIME[i] || {};
+            var _live = offerLive(o, i);
+            /* No Claim on ended offers, and none before an offer opens
+               (ChatGPT Academic showed "Opens in 10h" while claimable). */
+            var _notOpen = !!(_ot.opens && Date.parse(_ot.opens) > Date.now());
+            return '<article class="x-card x-offer x-rv' + (_live ? "" : " is-ended") + (_notOpen ? " is-not-open" : "") + '" data-o="' + i + '"><div class="x-top"><div><h3>' + esc(o[1]) + '</h3><p class="x-co">' + esc(o[2]) + '</p></div><span class="x-state' + (_live ? "" : " x-state--ended") + '"><span class="x-pulse"></span>' + (_live ? "LIVE" : "ENDED") + "</span>" + (o[6] && o[6] !== "Global" ? '<span class="x-badge">' + esc(o[6]) + " only</span>" : "") + "</div>" +
               (OFFER_TIME[i] ? '<p><span class="x-cd"></span></p>' : "") + "<p>" + esc(o[3]) + "</p>" +
-              (o[4].length ? "<details><summary>How to claim</summary><ol>" + o[4].map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ol>" + (o[5] ? '<a class="link" href="https://' + o[5] + '" target="_blank" rel="noopener">' + o[5] + "</a>" : "") + "</details>" : "") + saveBtn("offer", o[1]) + claimBtn(o[1]) + "</article>";
+              (o[4].length ? "<details><summary>How to claim</summary><ol>" + o[4].map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ol>" + (o[5] ? '<a class="link" href="https://' + o[5] + '" target="_blank" rel="noopener">' + o[5] + "</a>" : "") + "</details>" : "") + saveBtn("offer", o[1]) + claimBtn(o[1], !_live || _notOpen) + "</article>";
           }).join("");
           applyOfferFilter();
         }
@@ -1595,10 +1654,12 @@ function radarSlug(s) {
           Object.keys(OFFER_TIME).forEach(function (k) {
             var t = OFFER_TIME[k], card = $('#offer-grid [data-o="' + k + '"]'); if (!card) return;
             var b = card.querySelector(".x-cd"), cls = "", txt, ms;
-            if (t.opens) { ms = Date.parse(t.opens) - now; if (ms > 0) txt = "Opens in " + left(ms); else { txt = "Open now"; cls = "open"; } }
+            var cb = card.querySelector(".x-claim");
+            if (t.opens) { ms = Date.parse(t.opens) - now; if (ms > 0) txt = "Opens in " + left(ms); else { txt = "Open now"; cls = "open"; } card.classList.toggle("is-not-open", ms > 0); if (cb) cb.hidden = ms > 0; }
             else {
               ms = Date.parse(t.end) - now; var ended = ms <= 0, st = card.querySelector(".x-state");
               card.classList.toggle("is-ended", ended); st.classList.toggle("x-state--ended", ended); st.lastChild.textContent = ended ? "ENDED" : "LIVE";
+              if (cb) cb.hidden = ended;
               if (ended) { txt = "Ended"; cls = "ended"; }
               else { txt = left(ms) + " left"; cls = ms < 7 * 864e5 ? "urgent" : ms < 30 * 864e5 ? "amber" : ""; if (!soon || ms < soon.ms) soon = { ms: ms, name: OFFERS[k][1], cls: cls, txt: txt }; }
             }
@@ -1615,6 +1676,9 @@ function radarSlug(s) {
             OFFERS.forEach(function (o, i) {
               if (!o[0]) return;
               var t = OFFER_TIME[i]; if (!t || !t.end) return;
+              /* Dedupe: #offer-soon already names the soonest-ending offer;
+                 the alert names the next one instead of repeating it. */
+              if (soon && o[1] === soon.name) return;
               var ms = Date.parse(t.end) - now; if (ms <= 0 || ms > 48 * 864e5) return;
               var oid = radarSlug(o[1]);
               var sv = !!(window.__radarSaves && window.__radarSaves.isSaved("offer", oid));
@@ -1637,7 +1701,9 @@ function radarSlug(s) {
           var n = 0;
           $$("#offer-grid .x-offer").forEach(function (c) {
             var claimed = c.dataset.claimed === "1";
-            var ok = claimCur === "all" || (claimCur === "claimed" ? claimed : !claimed);
+            /* Ended / not-yet-open offers are not claimable, so they never appear under "To claim". */
+            var ended = c.classList.contains("is-ended") || c.classList.contains("is-not-open");
+            var ok = claimCur === "all" || (claimCur === "claimed" ? claimed : (!claimed && !ended));
             c.hidden = !ok; if (ok) n++;
           });
           var empty = $("#offer-empty");
@@ -1848,10 +1914,13 @@ function radarSlug(s) {
            The hardcoded strings stay as the no-JS fallback. */
         try {
           var _d = new Date().toLocaleDateString("en-GB", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric" });
+          var _m = new Date().toLocaleDateString("en-GB", { timeZone: "Asia/Kolkata", month: "short", year: "numeric" });
           var _re = /(Last updated:|Data as of) \d{1,2} [A-Z][a-z]{2} \d{4}/g;
           var _w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), _n, _nodes = [];
           while ((_n = _w.nextNode())) _nodes.push(_n);
-          _nodes.forEach(function (t) { var v = t.nodeValue.replace(_re, "$1 " + _d); if (v !== t.nodeValue) t.nodeValue = v; });
+          /* "Checked Nov 2026" has no day number, so it needs its own
+             month-year stamp alongside the day stamps above. */
+          _nodes.forEach(function (t) { var v = t.nodeValue.replace(_re, "$1 " + _d).replace(/Checked [A-Z][a-z]{2} \d{4}/g, "Checked " + _m); if (v !== t.nodeValue) t.nodeValue = v; });
         } catch (e) { /* keep the hardcoded fallback stamps */ }
 
         /* Phase 1 — personalisation: For You strip + home section order + offers

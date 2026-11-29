@@ -24,7 +24,9 @@
 })();
 
 /* "Make your own feed": chips hop to new spots around the button every few seconds,
-   never overlapping each other or the button. */
+   never overlapping each other or the button. The button already stacks above
+   the chips (z-index 2 vs 1) and the chips take no pointer events (CSS), so
+   even a chip gliding past the button mid-transition can never cover it. */
 (function () {
   var stage = document.querySelector("#quiz-promo .x-feed__stage");
   if (!stage) return;
@@ -39,12 +41,12 @@
     var placed = [], out = [];
     for (var i = 0; i < chips.length; i++) {
       var w = chips[i].offsetWidth, h = chips[i].offsetHeight, ok = false;
-      for (var n = 0; n < 80 && !ok; n++) {
+      for (var n = 0; n < 120 && !ok; n++) {
         var x = pad + Math.random() * Math.max(0, W - w - pad * 2), y = pad + Math.random() * Math.max(0, H - h - pad * 2);
         var r = { l: x, r: x + w, t: y, b: y + h };
-        if (hit(r, bx, 14)) continue;
+        if (hit(r, bx, 24)) continue;
         ok = true;
-        for (var k = 0; k < placed.length; k++) if (hit(r, placed[k], 10)) { ok = false; break; }
+        for (var k = 0; k < placed.length; k++) if (hit(r, placed[k], 12)) { ok = false; break; }
         if (ok) { placed.push(r); out.push([x + w / 2, y + h / 2]); }
       }
       if (!ok) return null;
@@ -53,7 +55,7 @@
   }
   function place() {
     var pos = null;
-    for (var tries = 0; tries < 30 && !pos; tries++) pos = layout();
+    for (var tries = 0; tries < 40 && !pos; tries++) pos = layout();
     if (!pos) return; /* keep the last good layout */
     chips.forEach(function (li, i) {
       li.style.setProperty("--x", pos[i][0] + "px");
