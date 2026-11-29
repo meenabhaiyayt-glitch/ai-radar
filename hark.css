@@ -495,7 +495,7 @@ tbody th .dot { display: flex; width: fit-content; }
   margin-bottom: clamp(24px, 3vw, 36px);
 }
 .head__eyebrow { grid-column: 1 / -1; font: var(--type-label); color: var(--text-secondary); }
-.head h2 { font: var(--type-title); }
+.head h2, .head h1 { font: var(--type-title); }
 .head__sub { justify-self: end; font-size: var(--size-body); color: var(--text-secondary); max-width: 44ch; text-align: right; }
 @media (max-width: 899px) { .head { grid-template-columns: 1fr; } .head__sub { justify-self: start; text-align: left; } }
 /* @component table */
