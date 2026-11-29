@@ -17,7 +17,7 @@ const out = path.join(root, "dist");
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 
-const skip = new Set(["build.js", "vercel.json", "dist", "extract-data.js", "append-to-sheet.js", "data-extract", "logo-source"]);
+const skip = new Set(["build.js", "vercel.json", "dist", "extract-data.js", "append-to-sheet.js", "data-extract", "logo-source", "prerender.js", "content-updated.txt"]);
 for (const name of fs.readdirSync(root)) {
   if (skip.has(name)) continue;
   const src = path.join(root, name);
@@ -59,4 +59,16 @@ const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://w
   "\n</urlset>\n";
 fs.writeFileSync(path.join(out, "sitemap.xml"), sitemap);
 fs.writeFileSync(path.join(out, "robots.txt"), "User-agent: *\nAllow: /\n\nSitemap: " + SITE + "/sitemap.xml\n");
-console.log("Build OK: dist/ ready, Supabase keys injected from env vars, sitemap.xml for " + SITE + ".");
+// Pre-render (v55): bake the Sheet listings into dist/ HTML at build time so
+// crawlers/AdSense see real content in the raw HTML. prerender() never throws
+// and never fails the build — on any Sheet error it logs a warning and leaves
+// the "Loading..." placeholders, so the site works exactly as before.
+(async function () {
+  try {
+    var summary = await require("./prerender.js").prerender(out);
+    console.log("Pre-render: " + summary + ".");
+  } catch (e) {
+    console.warn("Pre-render skipped: " + (e && e.message));
+  }
+  console.log("Build OK: dist/ ready, Supabase keys injected from env vars, sitemap.xml for " + SITE + ".");
+})();
