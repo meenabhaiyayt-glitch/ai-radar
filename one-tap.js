@@ -101,7 +101,7 @@
               cancel_on_tap_outside: true,
               context: "signin",
               nonce: hashedNonce,
-              use_fedcm_for_prompt: false,
+              use_fedcm_for_prompt: true,
               itp_support: true
             });
             var promptHandled = false;
@@ -111,12 +111,12 @@
                 if (notification.isDisplayed() ||
                     notification.isSkippedMoment() ||
                     notification.isDismissedMoment()) { promptHandled = true; markShown(); return; }
-                if (notification.isNotDisplayed()) { promptHandled = true; showFallbackButton(); }
+                if (notification.isNotDisplayed()) { promptHandled = true; }
               } catch (e) {}
             });
             /* Google sometimes never calls back (no Google session,
                suppressed prompt): fall back to the button card anyway. */
-            setTimeout(function () { if (!promptHandled) showFallbackButton(); }, 4000);
+            
           } catch (e) {}
         }
         if (window.google && google.accounts && google.accounts.id) return init();
