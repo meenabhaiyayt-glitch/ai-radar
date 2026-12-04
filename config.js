@@ -7,6 +7,7 @@ var CONFIG = {
         FORM_ENDPOINT: "", // URL that accepts a JSON POST for "Suggest an AI tool" (e.g. a Formspree endpoint). Empty = the form opens an email instead.
         SUGGEST_EMAIL: "dreampathai.in@gmail.com", // Where suggestions are emailed when FORM_ENDPOINT is empty.
         SITE_URL: "", // Canonical site URL, e.g. "https://airadar.vercel.app". Sets the canonical link, og:url and absolute og:image / twitter:image at load.
+        GOOGLE_CLIENT_ID: "420366606528-mfvajpnvslm96c12flf7n1tuj85l0sp1.apps.googleusercontent.com", // Public OAuth client ID for Google One Tap. Empty = One Tap off; header sign-in still works.
         SUPABASE_URL: "__SUPABASE_URL__", // Supabase project URL, e.g. "https://abcd1234.supabase.co". With SUPABASE_ANON_KEY set, votes and ratings become global totals.
         SUPABASE_ANON_KEY: "__SUPABASE_ANON_KEY__" // Supabase public anon key (safe in the browser with row level security). Empty = votes stay on this device only.
       };
