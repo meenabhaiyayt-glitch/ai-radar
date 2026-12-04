@@ -46,6 +46,7 @@
     function handleCredential(response, rawNonce) {
       if (!client || busy || !response || !response.credential) return;
       busy = true;
+      markShown();
       client.auth.signInWithIdToken({
         provider: "google",
         token: response.credential,
@@ -73,7 +74,13 @@
               use_fedcm_for_prompt: true,
               itp_support: true
             });
-            google.accounts.id.prompt();
+            google.accounts.id.prompt(function (notification) {
+              try {
+                if (notification && (notification.isDisplayed() ||
+                    notification.isSkippedMoment() ||
+                    notification.isDismissedMoment())) markShown();
+              } catch (e) {}
+            });
           } catch (e) {}
         }
         if (window.google && google.accounts && google.accounts.id) return init();
@@ -96,7 +103,6 @@
       client.auth.getSession().then(function (r) {
         var user = r && r.data && r.data.session && r.data.session.user;
         if (user) return;
-        markShown();
         setTimeout(start, 1200);
       }).catch(function () {});
     }
