@@ -1964,51 +1964,130 @@ function radarSlug(s) {
           var fy = $("#foryou"), fyg = $("#foryou-grid");
           if (fy && fyg) {
             var cards = [];
-            function fyCard(name, sub, desc, link, linkText) {
-              return '<article class="x-card x-rv"><div class="x-top"><div><h3>' + esc(name) + '</h3><p class="x-co">' + esc(sub) + "</p></div></div>" + (desc ? "<p>" + esc(desc) + "</p>" : "") + '<a class="x-open" href="' + esc(link) + '"' + (/^https?:/.test(link) ? ' target="_blank" rel="noopener"' : "") + ">" + esc(linkText || "Open") + " ↗</a></article>";
+            /* v-next (2026-12-04): ranked, deduped For You feed.
+               Every candidate gets a score from (1) which interest it serves,
+               (2) keyword hits on the user's use case, (3) recency (new
+               launches, new models, offers ending soon / just opened),
+               (4) the user's own follows and votes, and (5) quality (AA Index).
+               Slots are filled round-robin across the picked interests so one
+               interest never crowds out the rest, and an item is shown once
+               even when it fits two interests. Each card says why it is here. */
+            function fyCard(c) {
+              var ext = /^https?:/.test(c.link);
+              return '<article class="x-card x-rv x-fy" data-fy-kind="' + esc(c.kind) + '"><div class="x-fy__meta"><span class="x-fy__kind">' + esc(c.kindLabel) + "</span>" +
+                (c.badge ? '<span class="x-fy__badge">' + esc(c.badge) + "</span>" : "") + "</div>" +
+                '<div class="x-top"><div><h3>' + esc(c.name) + '</h3><p class="x-co">' + esc(c.sub) + "</p></div></div>" + (c.desc ? "<p>" + esc(c.desc) + "</p>" : "") +
+                (c.why ? '<p class="x-why"><span aria-hidden="true">✦</span> ' + esc(c.why) + "</p>" : "") +
+                '<a class="x-open" href="' + esc(c.link) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" + esc(c.linkText || "Open") + " ↗</a></article>";
             }
             function aaScore(m) { var s = (m[4] || []).filter(function (x) { return (x[1] || "").indexOf("AA Index") > -1; })[0]; return s ? parseFloat(s[0]) || 0 : 0; }
-            var _ints = p.interests || [], _per = _ints.length <= 3 ? 2 : 1;
-            var _ucAlt = { "Coding": ["code", "coding", "cursor", "copilot", "dev", "ide"], "Images / Video": ["image", "video", "midjourney", "design", "photo"], "Writing": ["writ", "chatgpt", "grammar", "content"], "Business": ["meeting", "notion", "business", "chatgpt"], "Study": ["study", "notebook", "chatgpt", "research"] };
+            function fyCut(t, n) { t = String(t || ""); return t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : t; }
+            function fyIst(s) { var m = String(s || "").match(/(\d{4})-(\d{1,2})-(\d{1,2})(?:\s+(\d{1,2}):(\d{2})\s*(AM|PM)?)?/i); if (!m) return NaN; var h = +(m[4] || 23), mi = +(m[5] || 59); if (m[6]) { h = h % 12 + (/pm/i.test(m[6]) ? 12 : 0); } return Date.UTC(+m[1], +m[2] - 1, +m[3], h, mi) - 330 * 60000; }
+            var _now = Date.now(), _DAY = 864e5;
+            var _ints = (p.interests || []).filter(function (x) { return ["Free Offers", "Best AI Models", "New Tools", "Free Alternatives", "Prompts & Tricks"].indexOf(x) > -1; });
+            var _ucs = p.use_case || [], _ucLbl = _ucs.length ? _ucs[0] : "";
+            var _ucAlt = { "Coding": ["code", "coding", "cursor", "copilot", "dev", "ide"], "Images / Video": ["image", "video", "midjourney", "design", "photo"], "Writing": ["writ", "chatgpt", "grammar", "content"], "Business": ["meeting", "notion", "business", "chatgpt", "slides"], "Study": ["study", "notebook", "chatgpt", "research"] };
             var _ucPrompt = { "Coding": ["Coding"], "Images / Video": ["Image", "Video"], "Writing": ["Content"], "Business": ["Business", "Career"], "Study": ["Study"] };
-            function _ucHit(hay, map) { var h = String(hay || "").toLowerCase(), n = 0; (p.use_case || []).forEach(function (u) { (map[u] || []).forEach(function (w) { if (h.indexOf(String(w).toLowerCase()) > -1) n++; }); }); return n; }
-            _ints.forEach(function (it) {
-              if (it === "Free Offers") {
-                var live = OFFERS.filter(function (o) { return o[0]; });
-                live.sort(function (a, b) {
-                  var am = ((a[6] || "Global") === p.country) ? 1 : 0, bm = ((b[6] || "Global") === p.country) ? 1 : 0;
-                  return bm - am;
-                });
-                live.slice(0, _per).forEach(function (o) { cards.push(fyCard(o[1], o[2] + " · Free offer", o[3], o[5] ? "https://" + o[5] : "offers", o[5] ? "Claim" : "See offer")); });
-              } else if (it === "Best AI Models") {
-                MODELS.slice().sort(function (a, b) { return aaScore(b) - aaScore(a); }).slice(0, _per).forEach(function (m) { cards.push(fyCard(m[0], m[1] + " · AA Index " + (aaScore(m) || "—"), m[2], "models", "See model")); });
-              } else if (it === "New Tools") {
-                var catMap = { "Coding": "dev", "Images / Video": "creative", "Writing": "apps", "Business": "apps", "Study": "study" };
-                var want = (p.use_case || []).map(function (u) { return catMap[u]; }).filter(Boolean);
-                var apps = APPS.filter(function (a) { return !want.length || want.indexOf(NGROUP[a[4]] || a[4]) > -1; });
-                (apps.length ? apps : APPS).slice(0, _per).forEach(function (a) { cards.push(fyCard(a[0], (a[1] ? a[1] + " · " : "") + appDate(a[2]), a[5], "apps", "See launch")); });
-              } else if (it === "Free Alternatives") {
-                /* v49: real free alternatives, the ones matching the user's use case first */
-                var _alts = [];
-                (window.SWAPS || []).forEach(function (g, gi) { (g.alts || []).forEach(function (a, ai) { _alts.push({ g: g, a: a, i: gi * 100 + ai, s: _ucHit(g.paid + " " + a.name + " " + (a.category || "") + " " + (a.tagline || ""), _ucAlt) }); }); });
-                var _seenPaid = {};
-                _alts.sort(function (x, y) { return y.s - x.s || x.i - y.i; }).filter(function (x) { if (_seenPaid[x.g.paid]) return false; _seenPaid[x.g.paid] = 1; return true; })
-                  .slice(0, _per).forEach(function (x) { var yr = (String(x.g.price || "").split("·")[1] || "").trim(); cards.push(fyCard(x.a.name, "Free alternative to " + x.g.paid + (yr ? " · save " + yr : ""), x.a.tagline || x.a.description || "", x.a.site || "alternatives", x.a.site ? "Open" : "See alternative")); });
-                if (!_alts.length) cards.push(fyCard("Free alternatives", "Free ways to do the same job", "Paid tools you use daily — free ways to do the same job.", "alternatives", "Browse alternatives"));
-              } else if (it === "Prompts & Tricks") {
-                /* v49: real prompts from the vault, matching the user's use case first */
-                var _pr = (window.PROMPTS || []).map(function (q, i) { var cats = []; (p.use_case || []).forEach(function (u) { cats = cats.concat(_ucPrompt[u] || []); }); return { q: q, i: i, s: cats.indexOf(q[0]) > -1 ? 1 : 0 }; });
-                _pr.sort(function (x, y) { return y.s - x.s || x.i - y.i; }).slice(0, _per).forEach(function (x) { var t = String(x.q[3] || ""); cards.push(fyCard(x.q[1], (x.q[2] ? x.q[2] + " · " : "") + x.q[0] + " prompt", t.length > 140 ? t.slice(0, 137) + "…" : t, "prompts", "Open prompt")); });
-                if (!_pr.length) cards.push(fyCard("Prompt Vault", "Copy-paste prompts that work", "Ready prompts for ChatGPT, Gemini, Claude and more.", "prompts", "Browse prompts"));
-              }
+            var _ucModel = { "Coding": ["coding", "code", "agent", "swe"], "Images / Video": ["image", "video", "vision", "multimodal"], "Writing": ["writing", "chat", "creative"], "Business": ["chat", "reasoning", "agent", "long"], "Study": ["reasoning", "research", "math", "long"] };
+            var _catMap = { "Coding": "dev", "Images / Video": "creative", "Writing": "apps", "Business": "apps", "Study": "study" };
+            /* which use case a piece of text matches (first hit wins), for the reason line */
+            function _ucMatch(hay, map) { var h = " " + String(hay || "").toLowerCase(); for (var i = 0; i < _ucs.length; i++) { var ws = map[_ucs[i]] || []; for (var j = 0; j < ws.length; j++) if (new RegExp("[^a-z0-9]" + String(ws[j]).toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(h)) return _ucs[i]; } return ""; }
+            function _voted(type, name) { try { return !!(window.__radarVotes && window.__radarVotes.hasVote(type, slug(name))); } catch (e) { return false; } }
+            var pool = {}; _ints.forEach(function (it) { pool[it] = []; });
+            function _add(it, c) { if (pool[it]) { c.key = c.kind + ":" + slug(c.name); c.nameKey = slug(c.name); pool[it].push(c); } }
+
+            if (pool["Free Offers"]) OFFERS.forEach(function (o, i) {
+              var t = (typeof OFFER_TIME !== "undefined" && OFFER_TIME[i]) || {}, end = fyIst(t.end), opens = fyIst(t.opens);
+              if (!o[0] || (!isNaN(end) && end <= _now)) return;
+              var s = 50, why = "Because you picked Free Offers", badge = "";
+              var reg = o[6] || "Global";
+              if (p.country && reg === p.country) { s += 18; why = "Free offer for " + p.country; }
+              else if (p.country && reg !== "Global") s -= 25;
+              if (!isNaN(end)) { var dl = (end - _now) / _DAY; if (dl <= 7) { s += 14 - dl; badge = dl < 1 ? "Ends today" : "Ends in " + Math.ceil(dl) + "d"; } }
+              if (!isNaN(opens) && _now - opens < 10 * _DAY && opens <= _now) { s += 8; badge = badge || "Just opened"; }
+              var u = _ucMatch(o[1] + " " + o[2] + " " + o[3], _ucAlt); if (u) { s += 8; why = "Free offer · fits " + u; }
+              if (persHayHasFollow(o[1] + " " + o[2])) { s += 20; why = "From a lab you follow"; }
+              s -= i * 0.05; /* Sheet order breaks ties */
+              _add("Free Offers", { kind: "offer", kindLabel: "Free offer", badge: badge, name: o[1], sub: o[2], desc: fyCut(o[3], 150), link: o[5] ? "https://" + o[5] : "offers", linkText: o[5] ? "Claim" : "See offer", score: s, why: why });
             });
-            /* v49: "Just exploring" / no interests still gets a real feed */
-            if (!cards.length && (window.__radarAuth && window.__radarAuth.getUser())) {
-              MODELS.slice().sort(function (a, b) { return aaScore(b) - aaScore(a); }).slice(0, 2).forEach(function (m) { cards.push(fyCard(m[0], m[1] + " · AA Index " + (aaScore(m) || "—"), m[2], "models", "See model")); });
-              OFFERS.filter(function (o) { return o[0]; }).slice(0, 2).forEach(function (o) { cards.push(fyCard(o[1], o[2] + " · Free offer", o[3], o[5] ? "https://" + o[5] : "offers", o[5] ? "Claim" : "See offer")); });
-              APPS.slice(0, 2).forEach(function (a) { cards.push(fyCard(a[0], (a[1] ? a[1] + " · " : "") + appDate(a[2]), a[5], "apps", "See launch")); });
+            if (pool["Best AI Models"]) MODELS.forEach(function (m, i) {
+              var aa = aaScore(m), s = 40 + aa / 4, why = "Because you picked Best AI Models", badge = m[7] ? "New" : "";
+              if (m[7]) s += 10;
+              var u = _ucMatch(m[2] + " " + m[5] + " " + m[6], _ucModel); if (u) { s += 10; why = "Strong for " + u; }
+              if (persIsFollowed("model", m[0])) { s += 25; why = "You follow " + m[0]; }
+              else if (_voted("model", m[0])) { s += 6; why = "You upvoted this"; }
+              s -= i * 0.01;
+              _add("Best AI Models", { kind: "model", kindLabel: "Model", badge: badge, name: m[0], sub: m[1] + (aa ? " · AA Index " + aa : ""), desc: fyCut(m[2], 150), link: "models", linkText: "See model", score: s, why: why });
+            });
+            if (pool["New Tools"]) {
+              var _want = _ucs.map(function (u) { return _catMap[u]; }).filter(Boolean);
+              APPS.forEach(function (a, i) {
+                var ms = rdm(a[2]), age = isNaN(ms) ? 60 : Math.max(0, (_now - ms) / _DAY);
+                var s = 40 + 22 * Math.exp(-age / 14), why = "Because you picked New Tools", badge = age <= 7 ? "This week" : "";
+                var grp = NGROUP[a[4]] || a[4];
+                if (_want.length && _want.indexOf(grp) > -1) { s += 12; why = "New for " + _ucs[_want.indexOf(grp)]; }
+                if (persHayHasFollow(a[0] + " " + a[1])) { s += 20; why = "From a lab you follow"; }
+                s -= i * 0.01;
+                _add("New Tools", { kind: "app", kindLabel: "New launch", badge: badge, name: a[0], sub: (a[1] ? a[1] + " · " : "") + appDate(a[2]), desc: fyCut(a[5], 150), link: "apps", linkText: "See launch", score: s, why: why });
+              });
             }
-            if (cards.length) { fyg.innerHTML = cards.slice(0, 6).join(""); fy.hidden = false; }
+            if (pool["Free Alternatives"]) (window.SWAPS || []).forEach(function (g, gi) {
+              (g.alts || []).forEach(function (a, ai) {
+                var hay = g.paid + " " + a.name + " " + (a.category || "") + " " + (a.tagline || "");
+                var s = 40 - gi * 0.1 - ai * 0.5, why = "Free swap for " + g.paid;
+                var u = _ucMatch(hay, _ucAlt); if (u) { s += 12; why = "Free " + u.toLowerCase() + " swap for " + g.paid; }
+                if (persIsFollowed("tool", g.paid)) s += 10;
+                var yr = (String(g.price || "").split("·")[1] || "").trim();
+                _add("Free Alternatives", { kind: "alt", kindLabel: "Free alternative", badge: yr ? "Save " + yr : "", paid: g.paid, name: a.name, sub: "Instead of " + g.paid, desc: fyCut(a.tagline || a.description || "", 150), link: a.site || "alternatives", linkText: a.site ? "Open" : "See alternative", score: s, why: why });
+              });
+            });
+            if (pool["Prompts & Tricks"]) {
+              var _cats = []; _ucs.forEach(function (u) { _cats = _cats.concat(_ucPrompt[u] || []); });
+              (window.PROMPTS || []).forEach(function (q, i) {
+                var hit = _cats.indexOf(q[0]) > -1, s = 40 + (hit ? 14 : 0) - i * 0.05;
+                _add("Prompts & Tricks", { kind: "prompt", kindLabel: "Prompt", badge: "", name: q[1], sub: (q[2] ? q[2] + " · " : "") + q[0], desc: fyCut(q[3], 140), link: "prompts", linkText: "Open prompt", score: s, why: hit ? "Prompt for " + (_ucs.filter(function (u) { return (_ucPrompt[u] || []).indexOf(q[0]) > -1; })[0] || q[0]) : "Because you picked Prompts & Tricks" });
+              });
+            }
+            /* round-robin across interests, best first, one card per item and per paid tool */
+            Object.keys(pool).forEach(function (k) { pool[k].sort(function (x, y) { return y.score - x.score; }); });
+            var _max = 6, _picked = [], _seen = {}, _seenPaid = {}, _ptr = {};
+            var _lanes = _ints.filter(function (k) { return pool[k].length; });
+            for (var _round = 0; _picked.length < _max && _lanes.length && _round < 40; _round++) {
+              var _any = false;
+              for (var _li = 0; _li < _lanes.length && _picked.length < _max; _li++) {
+                var lane = pool[_lanes[_li]], k0 = _ptr[_lanes[_li]] || 0;
+                while (k0 < lane.length) {
+                  var c = lane[k0++];
+                  if (_seen[c.nameKey] || (c.paid && _seenPaid[c.paid])) continue;
+                  _seen[c.nameKey] = 1; if (c.paid) _seenPaid[c.paid] = 1; _picked.push(c); _any = true; break;
+                }
+                _ptr[_lanes[_li]] = k0;
+              }
+              if (!_any) break;
+            }
+            _picked.forEach(function (c) { cards.push(fyCard(c)); });
+            /* empty states: an interest with no live items still gets a door in */
+            if (!_picked.length && _ints.length) {
+              if (pool["Free Alternatives"]) cards.push(fyCard({ kind: "alt", kindLabel: "Free alternative", name: "Free alternatives", sub: "Free ways to do the same job", desc: "Paid tools you use daily — free ways to do the same job.", link: "alternatives", linkText: "Browse alternatives", why: "Because you picked Free Alternatives" }));
+              if (pool["Prompts & Tricks"]) cards.push(fyCard({ kind: "prompt", kindLabel: "Prompt", name: "Prompt Vault", sub: "Copy-paste prompts that work", desc: "Ready prompts for ChatGPT, Gemini, Claude and more.", link: "prompts", linkText: "Browse prompts", why: "Because you picked Prompts & Tricks" }));
+              if (pool["Free Offers"]) cards.push(fyCard({ kind: "offer", kindLabel: "Free offer", name: "Free offers", sub: "No live offer right now", desc: "New free AI offers land here first — check back soon.", link: "offers", linkText: "See all offers", why: "Because you picked Free Offers" }));
+            }
+            /* v49: "Just exploring" / no interests still gets a real feed: the top
+               model, newest launch and a live offer, labelled as what's popular */
+            if (!cards.length && (window.__radarAuth && window.__radarAuth.getUser())) {
+              var _fb = [];
+              MODELS.slice().sort(function (a, b) { return aaScore(b) - aaScore(a); }).slice(0, 2).forEach(function (m) { _fb.push({ kind: "model", kindLabel: "Model", badge: m[7] ? "New" : "", name: m[0], sub: m[1] + " · AA Index " + (aaScore(m) || "—"), desc: fyCut(m[2], 150), link: "models", linkText: "See model", why: "Top rated on AI Radar" }); });
+              APPS.slice(0, 2).forEach(function (a) { _fb.push({ kind: "app", kindLabel: "New launch", name: a[0], sub: (a[1] ? a[1] + " · " : "") + appDate(a[2]), desc: fyCut(a[5], 150), link: "apps", linkText: "See launch", why: "Newest on AI Radar" }); });
+              OFFERS.filter(function (o) { return o[0]; }).slice(0, 2).forEach(function (o) { _fb.push({ kind: "offer", kindLabel: "Free offer", name: o[1], sub: o[2], desc: fyCut(o[3], 150), link: o[5] ? "https://" + o[5] : "offers", linkText: o[5] ? "Claim" : "See offer", why: "Popular free offer" }); });
+              /* interleave so the first row mixes kinds */
+              [0, 2, 4, 1, 3, 5].forEach(function (ix) { if (_fb[ix]) cards.push(fyCard(_fb[ix])); });
+              if (!_ints.length) cards.push('<article class="x-card x-rv x-fy x-fy--tune"><div class="x-top"><div><h3>Sharpen this feed</h3><p class="x-co">Takes 20 seconds</p></div></div><p>Pick a few interests and what you use AI for — this strip will rank models, launches and free offers around you.</p><button type="button" class="x-cbtn x-cbtn--main x-fy-tune">Pick interests</button></article>');
+            }
+            if (cards.length) {
+              fyg.innerHTML = cards.slice(0, 7).join(""); fy.hidden = false;
+              var _tb = fyg.querySelector(".x-fy-tune");
+              if (_tb) _tb.addEventListener("click", function () { var q = window.__radarQuiz; if (q && q.openEdit) q.openEdit(); else location.href = "preferences"; });
+            }
             else fy.hidden = true;
             /* Phase 1 fix — quiz CTA: signed-in users who skipped or never
                finished the quiz get a one-tap card to start it (the
@@ -2064,7 +2143,7 @@ function radarSlug(s) {
           var ctx = cv.getContext("2d"), P = [], W, H, dpr = Math.min(devicePixelRatio || 1, 2), vis = true;
           function size() { W = hero.clientWidth; H = hero.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
           size(); addEventListener("resize", size);
-          for (var i = 0, n = Math.min(70, Math.round(W * H / 9000)); i < n; i++) P.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3, r: Math.random() * 1.6 + 0.4, c: Math.random() < 0.5 ? "139,92,246" : "34,211,238" });
+          for (var i = 0, n = Math.min(70, Math.round(W * H / 9000)); i < n; i++) P.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3, r: Math.random() * 1.6 + 0.4, c: Math.random() < 0.5 ? "255,106,31" : "168,162,150" });
           new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) requestAnimationFrame(draw); }).observe(hero);
           function draw() {
             if (!vis) return;

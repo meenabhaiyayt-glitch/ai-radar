@@ -218,13 +218,20 @@
     if (!p || !u) { if (old) { old.remove(); var hd = fy.querySelector(".head"); if (hd) hd.hidden = false; } return; }
     var head = fy.querySelector(".head"); if (!head) return;
     var n = firstName(), tags = [];
-    if (p.country) tags.push((FLAG[p.country] || "") + " " + esc(p.country));
-    (p.interests || []).forEach(function (i) { tags.push((INT_ICON[i] || "") + " " + esc(i)); });
-    (p.use_case || []).forEach(function (x) { tags.push((USE_ICON[x] || "") + " " + esc(USE_LBL[x] || x)); });
+    /* v-next: interests read as the strong chips (they drive the ranking),
+       use case and country as quiet ones; Edit opens the existing quiz. */
+    (p.interests || []).forEach(function (i) { tags.push('<span class="is-int">' + (INT_ICON[i] || "") + " " + esc(i) + "</span>"); });
+    (p.use_case || []).forEach(function (x) { tags.push("<span>" + (USE_ICON[x] || "") + " " + esc(USE_LBL[x] || x) + "</span>"); });
+    if (p.country) tags.push("<span>" + (FLAG[p.country] || "") + " " + esc(p.country) + "</span>");
+    var _real = (p.interests || []).filter(function (i) { return ["Free Offers", "Best AI Models", "New Tools", "Free Alternatives", "Prompts & Tricks"].indexOf(i) > -1; });
+    var sub = _real.length ? "Ranked for you by your interests, what you use AI for, and what's new." : "A starter mix of what's popular. Pick interests to make it yours.";
     var html = '<p class="head__eyebrow">Your feed</p><h2 class="x-me__hi">' + greet() + (n ? ", <em>" + esc(n) + "</em>" : "") + ".</h2>" +
-      '<div class="x-me__tags">' + tags.slice(0, 7).map(function (t) { return "<span>" + t + "</span>"; }).join("") + '<a href="preferences">Edit ›</a></div>';
+      '<p class="x-me__sub">' + sub + "</p>" +
+      '<div class="x-me__tags">' + tags.slice(0, 8).join("") + '<a class="x-me__edit" href="preferences">Edit picks</a></div>';
     var box = old || d.createElement("div");
     box.className = "x-me"; box.innerHTML = html;
+    var eb = box.querySelector(".x-me__edit");
+    if (eb) eb.addEventListener("click", function (e) { var q = window.__radarQuiz; if (q && q.openEdit) { e.preventDefault(); q.openEdit(); } });
     if (!old) head.parentNode.insertBefore(box, head);
     head.hidden = true;
     if (fresh && !RM) { fy.classList.remove("x-feed-new"); void fy.offsetWidth; fy.classList.add("x-feed-new"); }
