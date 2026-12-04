@@ -58,6 +58,36 @@
       });
     }
 
+
+    /* If Google suppresses the automatic prompt (cooldown, browser
+       settings, origin still propagating), show Google's personalized
+       button in a small card so one-tap sign-in is still available. */
+    function showFallbackButton() {
+      try {
+        if (d.getElementById("air-one-tap-card")) return;
+        if (window.__radarAuth && window.__radarAuth.getUser()) return;
+        var card = d.createElement("div");
+        card.id = "air-one-tap-card";
+        card.setAttribute("style", "position:fixed;right:16px;bottom:16px;z-index:9999;background:#fff;color:#111;border:1px solid #ddd;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:16px;max-width:320px;font-family:system-ui,sans-serif");
+        card.innerHTML = '<button type="button" aria-label="Close" style="position:absolute;top:6px;right:10px;border:0;background:none;font-size:18px;cursor:pointer;color:#555">&times;</button>' +
+          '<div style="font-weight:600;margin:0 24px 4px 0">Sign in to AI Radar</div>' +
+          '<div style="font-size:13px;color:#555;margin-bottom:12px">Save tools, track offers and personalize your home.</div>' +
+          '<div id="air-one-tap-btn"></div>';
+        card.style.position = "fixed";
+        d.body.appendChild(card);
+        card.querySelector("button").addEventListener("click", function () {
+          markShown();
+          card.remove();
+        });
+        google.accounts.id.renderButton(d.getElementById("air-one-tap-btn"), {
+          type: "standard", theme: "outline", size: "large",
+          text: "continue_with", shape: "pill", logo_alignment: "left",
+          width: 280
+        });
+        markShown();
+      } catch (e) {}
+    }
+
     function start() {
       makeNonce(function (rawNonce, hashedNonce) {
         function init() {
@@ -71,14 +101,16 @@
               cancel_on_tap_outside: true,
               context: "signin",
               nonce: hashedNonce,
-              use_fedcm_for_prompt: true,
+              use_fedcm_for_prompt: false,
               itp_support: true
             });
             google.accounts.id.prompt(function (notification) {
               try {
-                if (notification && (notification.isDisplayed() ||
+                if (!notification) return;
+                if (notification.isDisplayed() ||
                     notification.isSkippedMoment() ||
-                    notification.isDismissedMoment())) markShown();
+                    notification.isDismissedMoment()) { markShown(); return; }
+                if (notification.isNotDisplayed()) showFallbackButton();
               } catch (e) {}
             });
           } catch (e) {}
