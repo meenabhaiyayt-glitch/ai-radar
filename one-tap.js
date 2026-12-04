@@ -104,15 +104,19 @@
               use_fedcm_for_prompt: false,
               itp_support: true
             });
+            var promptHandled = false;
             google.accounts.id.prompt(function (notification) {
               try {
                 if (!notification) return;
                 if (notification.isDisplayed() ||
                     notification.isSkippedMoment() ||
-                    notification.isDismissedMoment()) { markShown(); return; }
-                if (notification.isNotDisplayed()) showFallbackButton();
+                    notification.isDismissedMoment()) { promptHandled = true; markShown(); return; }
+                if (notification.isNotDisplayed()) { promptHandled = true; showFallbackButton(); }
               } catch (e) {}
             });
+            /* Google sometimes never calls back (no Google session,
+               suppressed prompt): fall back to the button card anyway. */
+            setTimeout(function () { if (!promptHandled) showFallbackButton(); }, 4000);
           } catch (e) {}
         }
         if (window.google && google.accounts && google.accounts.id) return init();
