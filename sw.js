@@ -1,4 +1,4 @@
-const C='ai-radar-v59';
+const C='ai-radar-v60';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/models','/tools','/apps','/offers','/alternatives','/preferences','/benchmarks','/prompts','/releases','/config.js','/data-loader.js','/data-fallback.js','/logos.js','/site.js','/one-tap.js','/site.css','/x-polish.css','/x-polish.js','/hark.css','/hark-hero.css','/hark-charts.css','/hark.js','/hark-charts.js','/chart.js','/datalabels.js','/hero-ai.webp','/manifest.json','/icon-192.webp','/icon-512.webp'])))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x))))));
 self.addEventListener('fetch',e=>{
