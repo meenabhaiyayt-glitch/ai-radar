@@ -1570,7 +1570,7 @@ function radarSlug(s) {
         var built = {};
         if ($("#bench-tabs")) $("#bench-tabs").innerHTML = BENCH.map(function (b, i) { return '<button type="button" role="tab" id="t-' + b.id + '" aria-controls="p-' + b.id + '" aria-selected="' + (i === 0) + '">' + esc(b.label) + "</button>"; }).join("");
         if ($("#bench-panels")) $("#bench-panels").innerHTML = BENCH.map(function (b, i) {
-          return '<div class="x-panel" role="tabpanel" id="p-' + b.id + '" aria-labelledby="t-' + b.id + '"' + (i ? " hidden" : "") + '><div class="x-panel__meta"><span>' + esc(b.meta) + "</span><span>Last updated: 26 Nov 2026</span></div>" +
+          return '<div class="x-panel" role="tabpanel" id="p-' + b.id + '" aria-labelledby="t-' + b.id + '"' + (i ? " hidden" : "") + '><div class="x-panel__meta"><span>' + esc(b.meta) + "</span><span>Last updated: " + (window.__radarDataDate || "26 Nov 2026") + "</span></div>" +
             '<div class="' + (b.charts.length > 1 ? "x-mini" : "") + '">' + b.charts.map(function (c, j) {
               var top = c.rows[0];
               return '<figure class="chart"><figcaption class="chart__cap">' + esc(c.title) + "<small>" + (b.charts.length > 1 ? esc(c.unit ? "Score, %" : "Elo rating") : esc(b.label)) + '</small></figcaption><div class="chart__canvas' + (c.tall ? " chart__canvas--tall" : "") + '"><canvas id="c-' + b.id + j + '" role="img" aria-label="' + esc(c.title + ": " + top[0] + " " + top[1] + c.unit) + '"></canvas></div></figure>';
@@ -1908,20 +1908,27 @@ function radarSlug(s) {
         function onScroll() { if (topBtn) topBtn.classList.toggle("is-on", scrollY > innerHeight); }
         addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
-        /* "Last updated" stamps are automatic: the site refreshes from the Sheet
-           every day, so stamp the render date (IST) over any hardcoded date.
-           Placed before the particle field so a canvas failure can't skip it.
-           The hardcoded strings stay as the no-JS fallback. */
+        /* "Last updated" / "Data as of" stamps (fixed 30 Dec 2026): show the
+           newest date in the data the page actually loaded (release log),
+           not today's date (which claimed an update even when nothing
+           changed) and not a hardcoded day (the stale "26 Nov 2026"). Build
+           time bakes the same date into the HTML (meta x-data-date) as the
+           no-JS fallback. Placed before the particle field so a canvas
+           failure can't skip it. */
         try {
-          var _d = new Date().toLocaleDateString("en-GB", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric" });
-          var _m = new Date().toLocaleDateString("en-GB", { timeZone: "Asia/Kolkata", month: "short", year: "numeric" });
-          var _re = /(Last updated:|Data as of) \d{1,2} [A-Z][a-z]{2} \d{4}/g;
-          var _w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), _n, _nodes = [];
-          while ((_n = _w.nextNode())) _nodes.push(_n);
-          /* "Checked Nov 2026" has no day number, so it needs its own
-             month-year stamp alongside the day stamps above. */
-          _nodes.forEach(function (t) { var v = t.nodeValue.replace(_re, "$1 " + _d).replace(/Checked [A-Z][a-z]{2} \d{4}/g, "Checked " + _m); if (v !== t.nodeValue) t.nodeValue = v; });
-        } catch (e) { /* keep the hardcoded fallback stamps */ }
+          var _iso = (typeof radarNewestDataDate === "function" && window.LOG ? radarNewestDataDate(window.LOG) : "") ||
+            ((d.querySelector('meta[name="x-data-date"]') || {}).content || "");
+          if (/^\d{4}-\d{2}-\d{2}$/.test(_iso)) {
+            var _dt = new Date(_iso + "T12:00:00Z");
+            var _d = _dt.toLocaleDateString("en-GB", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" });
+            var _m = _dt.toLocaleDateString("en-GB", { timeZone: "UTC", month: "short", year: "numeric" });
+            var _re = /(Last updated:|Data as of) \d{1,2} [A-Z][a-z]{2} \d{4}/g;
+            var _w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), _n, _nodes = [];
+            while ((_n = _w.nextNode())) _nodes.push(_n);
+            _nodes.forEach(function (t) { if (t.parentNode && t.parentNode.closest && t.parentNode.closest("[data-fixed-date]")) return; var v = t.nodeValue.replace(_re, "$1 " + _d).replace(/Checked [A-Z][a-z]{2} \d{4}/g, "Checked " + _m); if (v !== t.nodeValue) t.nodeValue = v; });
+            window.__radarDataDate = _d;
+          }
+        } catch (e) { /* keep the build-time stamps */ }
 
         /* Phase 1 — personalisation: For You strip + home section order + offers
            re-render (country). Runs once at init and again whenever prefs publish
