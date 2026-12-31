@@ -524,6 +524,20 @@ function injectAll(outDir, d, now) {
   return warnings;
 }
 
+
+/* Benchmarks H1: leader of the newest Artificial Analysis Intelligence Index
+   version in the Benchmarks tab (same rule as site.js). Returns "" if none. */
+function benchLead(rows) {
+  var best = null, ver = -1;
+  (rows || []).forEach(function (r) {
+    var lab = s(r[1]) + " " + s(r[2]), model = s(r[6]), score = num(r[7], NaN);
+    if (!model || isNaN(score) || !/Intelligence Index/i.test(lab) || /Decision|Health|Coding|Speech/i.test(lab)) return;
+    var vm = lab.match(/v(\d+(?:\.\d+)*)/), v = vm ? vm[1].split(".").reduce(function (a, n, k) { return a + (+n) / Math.pow(100, k); }, 0) : 0;
+    if (v > ver) { ver = v; best = null; }
+    if (v === ver && (!best || score > best[1])) best = [model, score];
+  });
+  return best ? best[0].replace(/\s*\((?:max|xhigh|high|medium)\)/ig, "").replace(/\s+AA v[\d.]+$/i, "").trim() + " leads the Intelligence Index" : "";
+}
 /* ---- main entry: fetch Sheet, build data, inject. Never throws. ---- */
 async function prerender(outDir) {
   var now = Date.now();
@@ -561,6 +575,11 @@ async function prerender(outDir) {
     OFFER_TIME = radarNormalizeOfferTime(d.OFFERS, now);
     module.exports.dataDate = radarNewestDataDate(d.LOG, now);
     var warnings = injectAll(outDir, d, now);
+    var lead = benchLead(rows("Benchmarks"));
+    if (lead) {
+      var bp = path.join(outDir, "benchmarks.html");
+      try { var bh = fs.readFileSync(bp, "utf8"); fs.writeFileSync(bp, bh.replace(/(<span id="bench-lead">)[^<]*(<\/span>)/, "$1" + esc(lead) + "$2")); } catch (e) { warnings.push("benchmarks.html: bench-lead not updated"); }
+    }
     var summary = "pre-rendered " + d.MODELS.length + " models, " + Math.min(d.TOOLS.length, TOOLS_PRERENDER_LIMIT) + "/" + d.TOOLS.length + " tools, " +
       d.APPS.length + " apps, " + d.OFFERS.length + " offers, " + d.LOG.length + " log entries, " +
       d.SWAPS.reduce(function (n, g) { return n + g.alts.length; }, 0) + " alternatives, " + d.PROMPTS.length + " prompts, " +

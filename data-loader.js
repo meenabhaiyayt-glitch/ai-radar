@@ -244,7 +244,7 @@ function radarDateSort(a, b) { /* descending by parsed date; unparseable sorts l
       if (!src || !title || !model || isNaN(score)) return;
       if (!bySource[src]) { bySource[src] = { id: src, label: label, meta: meta, charts: [], _map: {} }; order.push(bySource[src]); }
       var b = bySource[src];
-      if (!b._map[title]) { b._map[title] = { title: title, unit: unit, tall: tall, rows: [] }; b.charts.push(b._map[title]); }
+      if (!b._map[title]) { b._map[title] = { title: title, unit: unit, tall: tall, rows: [], label: label, meta: meta }; b.charts.push(b._map[title]); }
       b._map[title].rows.push([model, score]);
     });
     order.forEach(function (b) {

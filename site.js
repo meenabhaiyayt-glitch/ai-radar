@@ -146,7 +146,7 @@ function loadAds() {
       if (menu) { closeMenu(); return; }
       menu = d.createElement("div");
       menu.className = "x-auth__menu";
-      menu.innerHTML = '<p class="x-auth__mail">' + esc(user.email || "") + '</p><a class="x-auth__pref" href="preferences">My Preferences</a><button type="button" class="x-auth__out">Sign out</button>';
+      menu.innerHTML = '<p class="x-auth__mail">' + esc(user.email || "") + '</p><a class="x-auth__pref" href="/preferences">My Preferences</a><button type="button" class="x-auth__out">Sign out</button>';
       menu.querySelector(".x-auth__out").addEventListener("click", function () { signOut(); });
       wrap.appendChild(menu);
       btn.setAttribute("aria-expanded", "true");
@@ -1566,6 +1566,21 @@ function radarSlug(s) {
         if ($("#tool-sort")) $("#tool-sort").addEventListener("change", function () { applyTools(); });
         if ($("#new-sort")) $("#new-sort").addEventListener("change", function () { sortGrid("#new-grid", this.value); });
 
+        /* benchmarks H1: leader of the newest Artificial Analysis Intelligence Index version in the data (never hard-coded) */
+        try {
+          if ($("#bench-lead") && window.BENCH) {
+            var biBest = null, biVer = -1;
+            BENCH.forEach(function (b) {
+              (b.charts || []).forEach(function (c) {
+                var lab = String(c.label || "") + " " + String(c.meta || "");
+                if (!/Intelligence Index/i.test(lab) || /Decision|Health|Coding|Speech/i.test(lab)) return;
+                var vm = lab.match(/v(\d+(?:\.\d+)*)/), v = vm ? vm[1].split(".").reduce(function (a, n, k) { return a + (+n) / Math.pow(100, k); }, 0) : 0;
+                c.rows.forEach(function (r) { if (v > biVer || (v === biVer && (!biBest || r[1] > biBest[1]))) { if (v > biVer) { biVer = v; biBest = null; } if (!biBest || r[1] > biBest[1]) biBest = r; } });
+              });
+            });
+            if (biBest) $("#bench-lead").textContent = String(biBest[0]).replace(/\s*\((?:max|xhigh|high|medium)\)/ig, "").replace(/\s+AA v[\d.]+$/i, "").trim() + " leads the Intelligence Index";
+          }
+        } catch (e) {}
         /* benchmarks: Chart.js, built when first seen */
         var built = {};
         if ($("#bench-tabs")) $("#bench-tabs").innerHTML = BENCH.map(function (b, i) { return '<button type="button" role="tab" id="t-' + b.id + '" aria-controls="p-' + b.id + '" aria-selected="' + (i === 0) + '">' + esc(b.label) + "</button>"; }).join("");
@@ -1838,7 +1853,7 @@ function radarSlug(s) {
 
         /* SEO: absolute canonical, og:url and images from CONFIG.SITE_URL */
         if (CONFIG.SITE_URL) {
-          var base = String(CONFIG.SITE_URL).replace(/\/+$/, ""), home = base + "/", img = base + "/hero-ai.webp";
+          var base = String(CONFIG.SITE_URL).replace(/\/+$/, ""), home = base + "/", img = base + "/og-image.jpg";
           var setMeta = function (sel, v) { var m = d.querySelector(sel); if (m) m.setAttribute("content", v); };
           var here = base + (location.pathname.replace(/\.html$/, "").replace(/\/index$/, "/") || "/");
           $("#x-canonical").setAttribute("href", here);

@@ -222,7 +222,7 @@
     (p.interests || []).forEach(function (i) { tags.push((INT_ICON[i] || "") + " " + esc(i)); });
     (p.use_case || []).forEach(function (x) { tags.push((USE_ICON[x] || "") + " " + esc(USE_LBL[x] || x)); });
     var html = '<p class="head__eyebrow">Your feed</p><h2 class="x-me__hi">' + greet() + (n ? ", <em>" + esc(n) + "</em>" : "") + ".</h2>" +
-      '<div class="x-me__tags">' + tags.slice(0, 7).map(function (t) { return "<span>" + t + "</span>"; }).join("") + '<a href="preferences">Edit ›</a></div>';
+      '<div class="x-me__tags">' + tags.slice(0, 7).map(function (t) { return "<span>" + t + "</span>"; }).join("") + '<a href="/preferences">Edit ›</a></div>';
     var box = old || d.createElement("div");
     box.className = "x-me"; box.innerHTML = html;
     if (!old) head.parentNode.insertBefore(box, head);
