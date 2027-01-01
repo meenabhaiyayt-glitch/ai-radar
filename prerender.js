@@ -52,9 +52,76 @@ var NF = [["all", "All"], ["agents", "Assistants & Agents"], ["apps", "Apps"], [
 var FILTERS = [["all", "All"], ["llm", "LLM"], ["coding", "Coding"], ["image", "Image"], ["video", "Video"], ["open", "Open-weights"]];
 var PCATS = ["All", "ChatGPT", "Gemini", "Claude", "Image", "Video", "Coding", "Study", "Content", "Career", "Business"];
 var PH = "https://www.producthunt.com";
-/* Offer countdown deadlines, by offer index — copied from data-loader.js
-   OFFER_TIME (keep in sync). Dates come from each offer's own Sheet text. */
-var OFFER_TIME = { 0: { end: "2026-12-31T23:59:59+05:30" }, 1: { opens: "2026-11-30T00:00:00+05:30" }, 2: { end: "2026-12-04T23:59:59+05:30" }, 8: { end: "2026-11-30T23:59:59+05:30" }, 9: { end: "2026-11-30T23:59:59+05:30" }, 37: { end: "2026-12-01T12:00:00-08:00" }, 39: { end: "2026-12-31T23:59:59+05:30" }, 65: { end: "2026-11-29T23:59:00+08:00" }, 66: { end: "2026-12-08T23:59:59+05:30" }, 67: { end: "2026-11-30T23:59:59+05:30" }, 80: { end: "2026-11-30T08:00:00+05:30" } };
+/* Offer deadlines + auto-END — copied from data-loader.js (keep in sync).
+   OFFER_TIME is rebuilt from the live Sheet in prerender() below. */
+var OFFER_TIME = {};
+var OFFER_DEADLINES = [
+  { match: "Google AI Plus free for 12 months", needs: "31 Dec 2026", end: "2026-12-31T23:59:00+05:30" },
+  { match: "ChatGPT for Academic Researchers", needs: "30 Nov 2026", opens: "2026-11-30T00:00:00+05:30" },
+  { match: "SWE-2 Flash", needs: "4 Dec 2026", end: "2026-12-04T23:59:00+05:30" },
+  { match: "HeyGen Voice Turbo", needs: "30 Nov 2026", end: "2026-11-30T23:59:00+05:30" },
+  { match: "Muse Glimmer 30B", needs: "30 Nov 2026", end: "2026-11-30T23:59:00+05:30" },
+  { match: "Kiroween", needs: "1 Dec 2026", end: "2026-12-01T12:00:00-08:00" },
+  { match: "JetBrains Junie Lite", needs: "31 Dec 2026", end: "2026-12-31T23:59:00+05:30" },
+  { match: "Z.ai AutoClaw", needs: "29 Nov 2026", end: "2026-11-29T23:59:00+08:00" },
+  { match: "Kimi for Science", needs: "8 Dec 2026", end: "2026-12-08T23:59:00+05:30" },
+  { match: "PolyAI", needs: "1 Dec 2026", end: "2026-11-30T23:59:00+05:30" },
+  { match: "ZCode Weekend Build", needs: "30 Nov 2026", end: "2026-11-30T08:00:00+05:30" }
+];
+var RADAR_MON = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+/* Parse a deadline string to UTC ms. Accepts ISO ("2026-12-31T23:59:00+05:30")
+   and the legacy "Thu 2026-12-31 11:59 PM IST (UTC+05:30)" form. */
+function radarParseWhen(str) {
+  str = String(str == null ? "" : str);
+  var iso = Date.parse(str);
+  if (!isNaN(iso) && /^\d{4}-\d{2}-\d{2}T/.test(str)) return iso;
+  var m = str.match(/(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T]+(\d{1,2}):(\d{2})\s*(AM|PM)?)?/i);
+  if (!m) return NaN;
+  var h = m[4] ? +m[4] : 23, mi = m[5] ? +m[5] : 59;
+  if (m[6]) { var pm = /pm/i.test(m[6]); if (h === 12) h = pm ? 12 : 0; else if (pm) h += 12; }
+  var off = str.match(/UTC\s*([+-])(\d{1,2}):?(\d{2})?/i), offMin = 330; /* default IST */
+  if (off) offMin = (off[1] === "-" ? -1 : 1) * (+off[2] * 60 + (off[3] ? +off[3] : 0));
+  return Date.UTC(+m[1], +m[2] - 1, +m[3], h, mi) - offMin * 60000;
+}
+/* Latest "until/through/by/... <date>" in an offer's own text, as UTC ms
+   (23:59 at UTC-08:00 that day), or NaN when the text names no end date. */
+function radarOfferTextEnd(o) {
+  var txt = [o[1], o[2], o[3], (o[4] || []).join(" ")].join(" ");
+  var W = "(?:until|till|through|thru|by|before|ends?|ending|expires?|expiring|closes?|closing|deadline|to)";
+  var best = NaN, m;
+  var a = new RegExp("\\b" + W + "\\s+(?:on\\s+)?(\\d{1,2})\\s+([A-Za-z]{3,9})\\.?,?\\s+(20\\d\\d)", "gi");
+  var b = new RegExp("\\b" + W + "\\s+([A-Za-z]{3,9})\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(20\\d\\d)", "gi");
+  function add(d, mon, y) { var mo = RADAR_MON[String(mon).slice(0, 3).toLowerCase()]; if (mo === undefined || +d < 1 || +d > 31) return; var ms = Date.UTC(+y, mo, +d, 23, 59) + 8 * 3600000; if (isNaN(best) || ms > best) best = ms; }
+  while ((m = a.exec(txt))) add(m[1], m[2], m[3]);
+  while ((m = b.exec(txt))) add(m[2], m[1], m[3]);
+  return best;
+}
+function radarNormalizeOfferTime(offers, now) {
+  var out = {};
+  if (!offers || !offers.length) return out;
+  now = now || Date.now();
+  offers.forEach(function (o, i) {
+    var txt = [o[1], o[2], o[3], (o[4] || []).join(" ")].join(" "), t = null;
+    for (var k = 0; k < OFFER_DEADLINES.length; k++) {
+      var e = OFFER_DEADLINES[k];
+      if (String(o[1]).indexOf(e.match) !== -1 && txt.indexOf(e.needs) !== -1) { t = e.end ? { end: e.end } : { opens: e.opens }; break; }
+    }
+    if (!t && o[0]) { var ms = radarOfferTextEnd(o); if (!isNaN(ms)) t = { end: new Date(ms).toISOString(), auto: 1 }; }
+    if (!t) return;
+    out[i] = t;
+    if (t.end && o[0] && radarParseWhen(t.end) <= now) o[0] = 0; /* ended: closed everywhere */
+  });
+  return out;
+}
+/* Newest dated entry in the release log (YYYY-MM-DD), never in the future:
+   drives the "Last updated" / "Data as of" stamps instead of a hardcoded date. */
+function radarNewestDataDate(log, now) {
+  now = now || Date.now();
+  var best = NaN;
+  (log || []).forEach(function (r) { var ms = radarDateMs(r[0]); if (!isNaN(ms) && ms <= now + 864e5 && (isNaN(best) || ms > best)) best = ms; });
+  return isNaN(best) ? "" : new Date(best).toISOString().slice(0, 10);
+}
+
 var NGROUP = { Assistant: "agents", Agent: "agents", App: "apps", Website: "apps", Browser: "browsers", Creative: "creative", Study: "study", Dev: "dev" };
 var ALT_CAT = { "Claude Code": "Coding", "Cursor": "Coding", "GitHub Copilot": "Coding", "ElevenLabs": "Voice", "Speechify": "Voice", "Gamma": "Slides", "Granola": "Meeting notes", "Higgsfield": "Images / Video", "Midjourney": "Images / Video", "Skylight Calendar": "Calendar" };
 var ALT_CAT_ICON = { "Coding": "logos/gh-cline.webp", "Voice": "logos/gh-resemble-ai.webp", "Slides": "logos/gh-slidevjs.webp", "Meeting notes": "logos/gh-openwhispr.webp", "Images / Video": "logos/gh-comfy-org.webp", "Calendar": "logos/gh-magicmirrororg.webp" };
@@ -457,6 +524,20 @@ function injectAll(outDir, d, now) {
   return warnings;
 }
 
+
+/* Benchmarks H1: leader of the newest Artificial Analysis Intelligence Index
+   version in the Benchmarks tab (same rule as site.js). Returns "" if none. */
+function benchLead(rows) {
+  var best = null, ver = -1;
+  (rows || []).forEach(function (r) {
+    var lab = s(r[1]) + " " + s(r[2]), model = s(r[6]), score = num(r[7], NaN);
+    if (!model || isNaN(score) || !/Intelligence Index/i.test(lab) || /Decision|Health|Coding|Speech/i.test(lab)) return;
+    var vm = lab.match(/v(\d+(?:\.\d+)*)/), v = vm ? vm[1].split(".").reduce(function (a, n, k) { return a + (+n) / Math.pow(100, k); }, 0) : 0;
+    if (v > ver) { ver = v; best = null; }
+    if (v === ver && (!best || score > best[1])) best = [model, score];
+  });
+  return best ? best[0].replace(/\s*\((?:max|xhigh|high|medium)\)/ig, "").replace(/\s+AA v[\d.]+$/i, "").trim() + " leads the Intelligence Index" : "";
+}
 /* ---- main entry: fetch Sheet, build data, inject. Never throws. ---- */
 async function prerender(outDir) {
   var now = Date.now();
@@ -490,7 +571,15 @@ async function prerender(outDir) {
     var ok = d.MODELS.length && d.TOOLS.length && d.APPS.length && d.OFFERS.length &&
              d.PICKS.length && d.LOG.length && d.PROMPTS.length && d.TRICKS.length && d.SWAPS.length;
     if (!ok) throw new Error("sheet data incomplete");
+    /* deadlines by title + text dates; flips ended offers to not-live */
+    OFFER_TIME = radarNormalizeOfferTime(d.OFFERS, now);
+    module.exports.dataDate = radarNewestDataDate(d.LOG, now);
     var warnings = injectAll(outDir, d, now);
+    var lead = benchLead(rows("Benchmarks"));
+    if (lead) {
+      var bp = path.join(outDir, "benchmarks.html");
+      try { var bh = fs.readFileSync(bp, "utf8"); fs.writeFileSync(bp, bh.replace(/(<span id="bench-lead">)[^<]*(<\/span>)/, "$1" + esc(lead) + "$2")); } catch (e) { warnings.push("benchmarks.html: bench-lead not updated"); }
+    }
     var summary = "pre-rendered " + d.MODELS.length + " models, " + Math.min(d.TOOLS.length, TOOLS_PRERENDER_LIMIT) + "/" + d.TOOLS.length + " tools, " +
       d.APPS.length + " apps, " + d.OFFERS.length + " offers, " + d.LOG.length + " log entries, " +
       d.SWAPS.reduce(function (n, g) { return n + g.alts.length; }, 0) + " alternatives, " + d.PROMPTS.length + " prompts, " +
@@ -502,4 +591,4 @@ async function prerender(outDir) {
   }
 }
 
-module.exports = { prerender: prerender };
+module.exports = { prerender: prerender, dataDate: "" };

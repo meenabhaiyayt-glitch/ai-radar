@@ -30,16 +30,91 @@ var PCATS = ["All", "ChatGPT", "Gemini", "Claude", "Image", "Video", "Coding", "
 
 var PH = "https://www.producthunt.com";
 
-/* Offer countdown deadlines, by offer index (0-based, same order as the Offers tab). Config, not content.
-   Every date below is copied from that offer's own Sheet description/steps — never invented:
-   0 Google AI Plus "Redeem by 31 Dec 2026" · 1 ChatGPT Academic "Applications open 30 Nov 2026"
-   · 2 SWE-2 Flash "until 4 Dec 2026" · 8 HeyGen Voice Turbo "Ends 30 Nov 2026"
-   · 9 Muse Glimmer "through 30 Nov 2026" · 37 Kiroween "Request by 1 Dec 2026, 12:00 PM PT"
-   · 39 JetBrains Junie Lite "valid until 31 Dec 2026" · 65 Z.ai AutoClaw "tokens expire 29 Nov 2026, 23:59 UTC+8" (= 21:29 IST)
-   · 66 Kimi for Science "applications close 8 Dec 2026" · 67 PolyAI "sign-ups before 1 Dec 2026"
-   · 80 ZCode "Expires 30 Nov 2026 ~8:00 AM" (approximate, as the Sheet states).
-   Offers with no determinable date get no entry and show no countdown. */
-var OFFER_TIME = { 0: { end: "2026-12-31T23:59:59+05:30" }, 1: { opens: "2026-11-30T00:00:00+05:30" }, 2: { end: "2026-12-04T23:59:59+05:30" }, 8: { end: "2026-11-30T23:59:59+05:30" }, 9: { end: "2026-11-30T23:59:59+05:30" }, 37: { end: "2026-12-01T12:00:00-08:00" }, 39: { end: "2026-12-31T23:59:59+05:30" }, 65: { end: "2026-11-29T23:59:00+08:00" }, 66: { end: "2026-12-08T23:59:59+05:30" }, 67: { end: "2026-11-30T23:59:59+05:30" }, 80: { end: "2026-11-30T08:00:00+05:30" } };
+/* Offer deadlines (fixed 30 Dec 2026).
+   The old table was keyed by row index into the Offers tab, and its dates
+   were strings like "Fri 2026-12-04 11:59 PM IST (UTC+05:30)" that
+   Date.parse() can't read (NaN in Node/Firefox/Safari, guesswork in
+   Chrome) — so ended offers kept a LIVE badge and a bogus countdown, and a
+   re-ordered Sheet pinned dates on the wrong offer. Now:
+   - OFFER_DEADLINES binds each exact time to an offer by title AND by the
+     date phrase copied from that offer's own Sheet text ("needs"); if the
+     Sheet text no longer contains it (offer extended/edited), the entry is
+     ignored, so the Sheet always wins.
+   - Any other LIVE offer whose text says "until / through / by / before /
+     ends / expires / to <date>" gets that date as its end (end of the day,
+     Pacific time — the latest common zone — so nothing closes early).
+   - radarNormalizeOfferTime() rebuilds OFFER_TIME (by current index, ISO
+     strings Date.parse can read) and flips the live flag (o[0]) to 0 for
+     any offer whose end has passed, so every count, badge, For-You card and
+     alert agrees. Runs in the browser (data-loader ready()) and at build
+     time (prerender.js keeps a copy — keep the two in sync). */
+var OFFER_DEADLINES = [
+  { match: "Google AI Plus free for 12 months", needs: "31 Dec 2026", end: "2026-12-31T23:59:00+05:30" },
+  { match: "ChatGPT for Academic Researchers", needs: "30 Nov 2026", opens: "2026-11-30T00:00:00+05:30" },
+  { match: "SWE-2 Flash", needs: "4 Dec 2026", end: "2026-12-04T23:59:00+05:30" },
+  { match: "HeyGen Voice Turbo", needs: "30 Nov 2026", end: "2026-11-30T23:59:00+05:30" },
+  { match: "Muse Glimmer 30B", needs: "30 Nov 2026", end: "2026-11-30T23:59:00+05:30" },
+  { match: "Kiroween", needs: "1 Dec 2026", end: "2026-12-01T12:00:00-08:00" },
+  { match: "JetBrains Junie Lite", needs: "31 Dec 2026", end: "2026-12-31T23:59:00+05:30" },
+  { match: "Z.ai AutoClaw", needs: "29 Nov 2026", end: "2026-11-29T23:59:00+08:00" },
+  { match: "Kimi for Science", needs: "8 Dec 2026", end: "2026-12-08T23:59:00+05:30" },
+  { match: "PolyAI", needs: "1 Dec 2026", end: "2026-11-30T23:59:00+05:30" },
+  { match: "ZCode Weekend Build", needs: "30 Nov 2026", end: "2026-11-30T08:00:00+05:30" }
+];
+var OFFER_TIME = {};
+var RADAR_MON = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+/* Parse a deadline string to UTC ms. Accepts ISO ("2026-12-31T23:59:00+05:30")
+   and the legacy "Thu 2026-12-31 11:59 PM IST (UTC+05:30)" form. */
+function radarParseWhen(str) {
+  str = String(str == null ? "" : str);
+  var iso = Date.parse(str);
+  if (!isNaN(iso) && /^\d{4}-\d{2}-\d{2}T/.test(str)) return iso;
+  var m = str.match(/(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T]+(\d{1,2}):(\d{2})\s*(AM|PM)?)?/i);
+  if (!m) return NaN;
+  var h = m[4] ? +m[4] : 23, mi = m[5] ? +m[5] : 59;
+  if (m[6]) { var pm = /pm/i.test(m[6]); if (h === 12) h = pm ? 12 : 0; else if (pm) h += 12; }
+  var off = str.match(/UTC\s*([+-])(\d{1,2}):?(\d{2})?/i), offMin = 330; /* default IST */
+  if (off) offMin = (off[1] === "-" ? -1 : 1) * (+off[2] * 60 + (off[3] ? +off[3] : 0));
+  return Date.UTC(+m[1], +m[2] - 1, +m[3], h, mi) - offMin * 60000;
+}
+/* Latest "until/through/by/... <date>" in an offer's own text, as UTC ms
+   (23:59 at UTC-08:00 that day), or NaN when the text names no end date. */
+function radarOfferTextEnd(o) {
+  var txt = [o[1], o[2], o[3], (o[4] || []).join(" ")].join(" ");
+  var W = "(?:until|till|through|thru|by|before|ends?|ending|expires?|expiring|closes?|closing|deadline|to)";
+  var best = NaN, m;
+  var a = new RegExp("\\b" + W + "\\s+(?:on\\s+)?(\\d{1,2})\\s+([A-Za-z]{3,9})\\.?,?\\s+(20\\d\\d)", "gi");
+  var b = new RegExp("\\b" + W + "\\s+([A-Za-z]{3,9})\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(20\\d\\d)", "gi");
+  function add(d, mon, y) { var mo = RADAR_MON[String(mon).slice(0, 3).toLowerCase()]; if (mo === undefined || +d < 1 || +d > 31) return; var ms = Date.UTC(+y, mo, +d, 23, 59) + 8 * 3600000; if (isNaN(best) || ms > best) best = ms; }
+  while ((m = a.exec(txt))) add(m[1], m[2], m[3]);
+  while ((m = b.exec(txt))) add(m[2], m[1], m[3]);
+  return best;
+}
+function radarNormalizeOfferTime(offers, now) {
+  var out = {};
+  if (!offers || !offers.length) return out;
+  now = now || Date.now();
+  offers.forEach(function (o, i) {
+    var txt = [o[1], o[2], o[3], (o[4] || []).join(" ")].join(" "), t = null;
+    for (var k = 0; k < OFFER_DEADLINES.length; k++) {
+      var e = OFFER_DEADLINES[k];
+      if (String(o[1]).indexOf(e.match) !== -1 && txt.indexOf(e.needs) !== -1) { t = e.end ? { end: e.end } : { opens: e.opens }; break; }
+    }
+    if (!t && o[0]) { var ms = radarOfferTextEnd(o); if (!isNaN(ms)) t = { end: new Date(ms).toISOString(), auto: 1 }; }
+    if (!t) return;
+    out[i] = t;
+    if (t.end && o[0] && radarParseWhen(t.end) <= now) o[0] = 0; /* ended: closed everywhere */
+  });
+  return out;
+}
+/* Newest dated entry in the release log (YYYY-MM-DD), never in the future:
+   drives the "Last updated" / "Data as of" stamps instead of a hardcoded date. */
+function radarNewestDataDate(log, now) {
+  now = now || Date.now();
+  var best = NaN;
+  (log || []).forEach(function (r) { var ms = radarDateMs(r[0]); if (!isNaN(ms) && ms <= now + 864e5 && (isNaN(best) || ms > best)) best = ms; });
+  return isNaN(best) ? "" : new Date(best).toISOString().slice(0, 10);
+}
 
 /* General month-name date parser: "Nov 27", "27 Nov", "Dec 1", "2026-11-27" -> UTC ms.
    Plain numbers are legacy Apps days (November). Months Sep-Dec are 2026,
@@ -77,6 +152,9 @@ function radarDateSort(a, b) { /* descending by parsed date; unparseable sorts l
   function ready() {
     if (window.__radarDataReady) return;
     window.__radarDataReady = true;
+    /* offer deadlines + auto-END (see OFFER_DEADLINES above); the fallback
+       file may have replaced OFFER_TIME with its legacy table, rebuild it. */
+    try { window.OFFER_TIME = OFFER_TIME = radarNormalizeOfferTime(window.OFFERS); } catch (e) {}
     document.dispatchEvent(new CustomEvent("airadar:dataready"));
   }
 
@@ -166,7 +244,7 @@ function radarDateSort(a, b) { /* descending by parsed date; unparseable sorts l
       if (!src || !title || !model || isNaN(score)) return;
       if (!bySource[src]) { bySource[src] = { id: src, label: label, meta: meta, charts: [], _map: {} }; order.push(bySource[src]); }
       var b = bySource[src];
-      if (!b._map[title]) { b._map[title] = { title: title, unit: unit, tall: tall, rows: [] }; b.charts.push(b._map[title]); }
+      if (!b._map[title]) { b._map[title] = { title: title, unit: unit, tall: tall, rows: [], label: label, meta: meta }; b.charts.push(b._map[title]); }
       b._map[title].rows.push([model, score]);
     });
     order.forEach(function (b) {
@@ -265,7 +343,7 @@ function radarDateSort(a, b) { /* descending by parsed date; unparseable sorts l
   function loadFallback() {
     if (window.__radarFallbackLoaded) { ready(); return; }
     var sc = document.createElement("script");
-    sc.src = "data-fallback.js";
+    sc.src = "/data-fallback.js"; /* absolute: pages under /blog/ must not resolve it to /blog/data-fallback.js */
     sc.onload = function () { window.__radarFallbackLoaded = true; ready(); };
     sc.onerror = function () { ready(); }; /* nothing else to try */
     document.head.appendChild(sc);

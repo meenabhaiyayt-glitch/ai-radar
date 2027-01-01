@@ -1,0 +1,34 @@
+# AI Radar
+
+> AI Radar (https://www.airadar.cv) is a free, independent tracker for new AI models, AI benchmarks, AI tools, new AI apps and free AI offers. Listings are checked against official company pages and public leaderboards (Artificial Analysis, LMArena, Vals AI) and updated from a live data sheet. It is built and maintained by Anil Kumar Meena and is not affiliated with any AI company.
+
+Each listing page is rebuilt from the data on every deploy and shows a "Last updated" date. Prices for language models are US dollars per 1M tokens (input / output). Free offers show who qualifies, how to claim and any end date; ended offers are marked closed.
+
+## Key pages
+
+- [Home](https://www.airadar.cv/): latest releases, top picks, models, tools and live free offers
+- [AI Models](https://www.airadar.cv/models): AI models with benchmark scores and API prices
+- [AI Benchmarks](https://www.airadar.cv/benchmarks): charts from Artificial Analysis, LMArena, Vals AI and more
+- [AI Tools](https://www.airadar.cv/tools): directory of 1,500+ AI tools, marked free, freemium or paid
+- [Free AI Offers](https://www.airadar.cv/offers): free AI plans, API credits, student deals and trials with claim steps
+- [Free Alternatives](https://www.airadar.cv/alternatives): free and open-source alternatives to paid AI tools
+- [New AI Apps](https://www.airadar.cv/apps): newly launched AI assistants, agents and apps
+- [Release Log](https://www.airadar.cv/releases): every AI launch, newest first
+- [Prompt Vault](https://www.airadar.cv/prompts): copy-paste prompts for ChatGPT, Gemini and Claude
+
+## Blog
+
+- [AI Radar Blog](https://www.airadar.cv/blog): guides written from AI Radar's tracker data
+- [Best free AI tools in 2026](https://www.airadar.cv/blog/best-free-ai-tools-2026)
+- [Free AI offers you can claim right now (Dec 2026)](https://www.airadar.cv/blog/free-ai-offers-december-2026)
+- [Best AI model for coding (Dec 2026)](https://www.airadar.cv/blog/best-ai-model-for-coding-december-2026)
+- [ChatGPT vs Gemini vs Claude: which to use (Dec 2026)](https://www.airadar.cv/blog/chatgpt-vs-gemini-vs-claude-december-2026)
+- [December 2026 AI launches recap](https://www.airadar.cv/blog/december-2026-ai-launches-recap)
+
+## About
+
+- [About AI Radar](https://www.airadar.cv/about)
+- [Contact](https://www.airadar.cv/contact)
+- [Privacy Policy](https://www.airadar.cv/privacy)
+- [Terms of Use](https://www.airadar.cv/terms)
+- [Sitemap](https://www.airadar.cv/sitemap.xml)
